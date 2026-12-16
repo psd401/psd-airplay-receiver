@@ -9,7 +9,7 @@ import java.util.Locale
  * RAOP callbacks. Every method returns the lines to log under [TAG]; callers pass a monotonic clock in ms.
  * UxPlay's httpd runs one thread, so a request line, the handler's lines and its callbacks arrive in order.
  * Device names (FERPA: iPad names often carry a student's name) never enter: only whitelisted log lines come in,
- * free text is cut to its first line before any quote or '=', and the model and agent must look like identifiers.
+ * an error line is written only as one of UxPlay's constant messages, and the model and agent must look like identifiers.
  */
 class PsdConnectionLog {
     private class Conn(val ip: String, val acceptMs: Long) {
@@ -74,7 +74,7 @@ class PsdConnectionLog {
             conns[streamSocket]?.let { it.ntpTimeouts++ }
             return emptyList()
         }
-        if (level <= LEVEL_ERR) return fail(conns[currentSocket], nowMs, clean(text), null)
+        if (level <= LEVEL_ERR) return fail(conns[currentSocket], nowMs, KNOWN_ERRORS.firstOrNull { text.startsWith(it) } ?: "uxplay error", null)
         return emptyList()
     }
 
@@ -99,10 +99,10 @@ class PsdConnectionLog {
         val socket = pendingSocket
         pendingSocket = -1
         if (socket < 0) return emptyList()
-        val out = close(socket, nowMs, "unknown")
+        val out = close(socket, nowMs, "unknown").toMutableList()
         // the video player's own HLS fetches come from loopback
         if (ip.startsWith("127.") || ip == "::1" || ip.startsWith("::ffff:127.")) return out
-        while (conns.size >= MAX_CONNS) conns.remove(conns.keys.first())
+        while (conns.size >= MAX_CONNS) out += close(conns.keys.first(), nowMs, "evicted")
         conns[socket] = Conn(clean(ip), pendingAcceptMs)
         return out
     }
@@ -177,6 +177,16 @@ class PsdConnectionLog {
         // Apple hardware ids (iPad8,1, MacBookPro18,3) and sender versions (AirPlay/695.5.1)
         private val MODEL = Regex("""^[A-Za-z]+\d+,\d+$""")
         private val AGENT = Regex("""^[A-Za-z]+/\d[\d.]*$""")
+
+        // UxPlay error messages whose text up to here is constant; any other error line is written as "uxplay error"
+        private val KNOWN_ERRORS = listOf(
+            "Invalid pair-setup data", "Invalid pair-verify data", "Incorrect pair-verify signature",
+            "Error initializing pair-verify handshake", "Error getting ECDH public key", "Error getting ED25519 signature",
+            "Invalid fp-setup data length", "Client Authentication Failure", "pair-pin-setup (step 3): client authentication failed",
+            "Mirroring not initialized at SETUP", "RAOP not initialized at SETUP", "httpd error in sending data",
+            "httpd error in parsing", "raop_ntp error sending request", "failed to set video codec",
+            "invalid video codec change", "rejecting request with overlong headers", "rejecting request with invalid CSeq value",
+        )
 
         private fun identifier(s: String, pattern: Regex): String? = if (pattern.matches(s)) s else null
 

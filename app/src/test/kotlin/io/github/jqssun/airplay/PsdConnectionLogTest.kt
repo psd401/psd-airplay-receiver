@@ -184,9 +184,34 @@ class PsdConnectionLogTest {
         assertTrue(out.last(), out.last().contains(" model=unknown agent=unknown "))
     }
 
-    @Test fun onlyTheVideoFrameAfterASetupIsWanted() {
+    @Test fun onlyTheFirstVideoFrameAfterASetupIsWanted() {
         assertFalse(log.wantsVideoFrame)
-        mirrorSession()
+        accept(0, 41, "192.0.2.10")
+        req(10, 41, "GET", "/info")
+        assertFalse("no stream before SETUP", log.wantsVideoFrame)
+        req(20, 41, "SETUP", "rtsp://192.0.2.20/1")
+        assertTrue(log.wantsVideoFrame)
+        log.onVideoFrame(30)
         assertFalse("first frame already recorded", log.wantsVideoFrame)
+    }
+
+    // only constant UxPlay error text is written; anything else could carry a name unquoted
+    @Test fun anUnknownErrorLineIsWrittenWithoutItsText() {
+        accept(0, 41, "192.0.2.10")
+        req(10, 41, "POST", "/pair-setup")
+        line(11, "client Jane Doe sent something odd", ERR)
+        line(12, "rejecting request with invalid CSeq value Jane", ERR)
+        assertEquals(listOf(
+            "fail client=192.0.2.10 at_ms=11 reason=\"uxplay error\"",
+            "fail client=192.0.2.10 at_ms=12 reason=\"rejecting request with invalid CSeq value\"",
+        ), out)
+    }
+
+    @Test fun aFullTableEvictsTheOldestConnectionWithASummary() {
+        for (s in 0 until 32) accept(s.toLong(), 100 + s, "192.0.2.10")
+        assertTrue(out.toString(), out.isEmpty())
+        accept(50, 200, "192.0.2.11")
+        assertEquals(1, out.size)
+        assertTrue(out.single(), out.single().endsWith(" connected_s=0.1 end=evicted"))
     }
 }

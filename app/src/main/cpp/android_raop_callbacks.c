@@ -123,7 +123,7 @@ void android_callbacks_forward_log(android_callback_ctx_t *ctx, int level, const
     /* first line only, printable ascii only: NewStringUTF aborts on invalid modified utf-8 */
     char line[256];
     size_t n = 0;
-    for (; msg[n] && msg[n] != '\n' && n < sizeof(line) - 1; n++) {
+    for (; n < sizeof(line) - 1 && msg[n] && msg[n] != '\n'; n++) {
         unsigned char c = (unsigned char) msg[n];
         line[n] = (c >= 0x20 && c < 0x7f) ? (char) c : '?';
     }
@@ -351,7 +351,7 @@ static void _report_client_request(void *cls, char *deviceid, char *model, char 
     if (!model || !ctx->on_client_model) return;
     char clean[64];
     size_t n = 0;
-    for (; model[n] && n < sizeof(clean) - 1; n++) {
+    for (; n < sizeof(clean) - 1 && model[n]; n++) {
         unsigned char c = (unsigned char) model[n];
         clean[n] = (c >= 0x20 && c < 0x7f) ? (char) c : '?';
     }
