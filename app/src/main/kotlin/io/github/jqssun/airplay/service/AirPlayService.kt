@@ -1139,7 +1139,10 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
     private val _psdLaunch = PsdLaunch()
 
     private fun _launchFor(event: PsdLaunch.Event) {
-        if (_psdLaunch.shouldLaunch(event, shouldLaunchOnConnect())) launchMainActivity()
+        if (!_psdLaunch.shouldLaunch(event, shouldLaunchOnConnect())) return
+        // PSD: names what brought the screen over Home, for the reboot check on a panel (T-226)
+        Log.i(TAG, "PSD: raising the receiver screen for $event (${_connectionCount.value} connected)")
+        launchMainActivity()
     }
 
     private fun _buildMediaNotification(): Notification {
