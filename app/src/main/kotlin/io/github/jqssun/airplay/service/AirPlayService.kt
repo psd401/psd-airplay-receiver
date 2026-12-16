@@ -34,6 +34,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.media.app.NotificationCompat as MediaNotificationCompat
 import io.github.jqssun.airplay.MainActivity
 import io.github.jqssun.airplay.Prefs
+import io.github.jqssun.airplay.PsdLaunch
+import io.github.jqssun.airplay.PsdName
 import io.github.jqssun.airplay.R
 import io.github.jqssun.airplay.changes
 import io.github.jqssun.airplay.get
@@ -367,7 +369,7 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
             _failStart()
             return
         }
-        val effectiveName = prefs[Prefs.SERVER_NAME].ifBlank { Prefs.SERVER_NAME.def }
+        val effectiveName = PsdName.resolve(this, prefs[Prefs.SERVER_NAME], Prefs.SERVER_NAME.def)
 
         val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
         wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "airplay:server").apply { acquire() }
@@ -652,6 +654,7 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
     }
 
     override fun onVideoPlay(location: String, startPositionSeconds: Float) {
+        _launchFor(PsdLaunch.Event.VIDEO)
         _videoLocation.value = location
         _videoPlaySeq.value++
         _videoPollSuppressed = false
@@ -677,6 +680,7 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
     override fun onVideoStop() = _endVideoPlayback("AirPlay Video stopped")
 
     override fun onAudioFormat(ct: Int, spf: Int, usingScreen: Boolean) {
+        _launchFor(PsdLaunch.Event.AUDIO)
         clearPin()
         audioRenderer.start()
         audioRenderer.setFormat(ct, spf)
@@ -794,15 +798,16 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
     }
 
     override fun onConnectionInit() {
-        val firstConnection = _connectionCount.value == 0
         _connectionCount.value++
         log("Sender connected (${_connectionCount.value})")
-        if (firstConnection && shouldLaunchOnConnect()) launchMainActivity()
+        // PSD: fires for every TCP connection to the port, so the screen waits for a PIN or a stream (PsdLaunch)
+        _launchFor(PsdLaunch.Event.CONNECTED)
     }
 
     override fun onConnectionDestroy() {
         _connectionCount.value = (_connectionCount.value - 1).coerceAtLeast(0)
         if (_connectionCount.value == 0) {
+            _launchFor(PsdLaunch.Event.ALL_DISCONNECTED)
             // clients may drop without POST /stop; must run before the poll-state reset
             _endVideoPlayback("AirPlay Video stopped (disconnect)")
             // last client gone: release audio output devices to save power
@@ -838,6 +843,7 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
     override fun onDisplayPin(pin: String) {
         if (_lastPin == pin) return
         _lastPin = pin
+        _launchFor(PsdLaunch.Event.PIN)
         pinCallback?.invoke(pin)
         _updateMediaNotification()
     }
@@ -885,7 +891,10 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
     }
 
     override fun onMirrorRunning(running: Boolean) {
-        if (running) videoRenderer.startSession() else {
+        if (running) {
+            videoRenderer.startSession()
+            _launchFor(PsdLaunch.Event.MIRROR)
+        } else {
             videoRenderer.stopSession()
             _mirroringActive.value = false
         }
@@ -1103,6 +1112,12 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
 
     private fun shouldLaunchOnConnect(): Boolean {
         return prefs[Prefs.LAUNCH_ON_CONNECT]
+    }
+
+    private val _psdLaunch = PsdLaunch()
+
+    private fun _launchFor(event: PsdLaunch.Event) {
+        if (_psdLaunch.shouldLaunch(event, shouldLaunchOnConnect())) launchMainActivity()
     }
 
     private fun _buildMediaNotification(): Notification {
