@@ -25,4 +25,8 @@ interface RaopCallbackHandler {
     fun onVideoStop()
     // fired per sender GET /playback-info poll; polling starts before /play
     fun onVideoSessionPoll()
+    // PSD: UxPlay log lines that PsdConnectionLog reads (filtered and cut to one line in native code)
+    fun onNativeLog(level: Int, msg: String)
+    // PSD: the sender's model from SETUP; the device name is never passed
+    fun onClientModel(model: String)
 }

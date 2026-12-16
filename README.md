@@ -1,6 +1,6 @@
 ## PSD401 fork
 
-This is Peninsula School District's (PSD401) fork of [jqssun/android-airplay-server](https://github.com/jqssun/android-airplay-server). PSD runs it as the AirPlay receiver on its Promethean ActivPanel classroom displays, so a teacher can mirror an iPad or Mac to the panel without extra hardware. Owner: GitHub user `reeseherber`. The license stays upstream's GPL-3.0 (`LICENSE`), and PSD's changes are under it too. Contributor and agent notes are in `AGENTS.md`. Everything below this section is upstream's README, unchanged.
+This is Peninsula School District's (PSD401) fork of [jqssun/android-airplay-server](https://github.com/jqssun/android-airplay-server). PSD runs it as the AirPlay receiver on its Promethean ActivPanel classroom displays, so a teacher can mirror an iPad or Mac to the panel without extra hardware. Owner: GitHub user `reeseherber`. The license stays upstream's GPL-3.0 (`LICENSE`), and PSD's changes are under it too. Contributor and agent notes are in `AGENTS.md`. Each sender connection writes one summary line (client IP, model, the ms each connection step took, and why it ended), plus a line per failure, to logcat under the tag `psd-airplay`: read them with `adb logcat -s psd-airplay`. Everything below this section is upstream's README, unchanged.
 
 # AirPlay Receiver for Android
 

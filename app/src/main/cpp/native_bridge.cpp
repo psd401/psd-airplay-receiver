@@ -34,12 +34,19 @@ typedef struct {
     std::shared_ptr<LogSink> log;
 } server_ctx_t;
 
+/* PSD: UxPlay logs at debug level so PsdConnectionLog can time each request; logcat still gets only what it
+   got before (errors), since the debug dumps carry the sender's device name */
+#define LOGCAT_LEVEL LOGGER_ERR
+
 static void _log_callback(void *cls, int level, const char *msg) {
-    int prio = ANDROID_LOG_DEBUG;
-    if (level <= LOGGER_ERR) prio = ANDROID_LOG_ERROR;
-    else if (level == LOGGER_WARNING) prio = ANDROID_LOG_WARN;
-    else if (level <= LOGGER_INFO) prio = ANDROID_LOG_INFO;
-    __android_log_print(prio, TAG, "%s", msg);
+    if (level <= LOGCAT_LEVEL) {
+        int prio = ANDROID_LOG_DEBUG;
+        if (level <= LOGGER_ERR) prio = ANDROID_LOG_ERROR;
+        else if (level == LOGGER_WARNING) prio = ANDROID_LOG_WARN;
+        else if (level <= LOGGER_INFO) prio = ANDROID_LOG_INFO;
+        __android_log_print(prio, TAG, "%s", msg);
+    }
+    android_callbacks_forward_log((android_callback_ctx_t *)cls, level, msg);
 }
 
 extern "C"
@@ -68,8 +75,8 @@ Java_io_github_jqssun_airplay_bridge_NativeBridge_nativeInit(
     }
     ctx->cb_ctx.raop = ctx->raop;
 
-    raop_set_log_level(ctx->raop, LOGGER_ERR);
-    raop_set_log_callback(ctx->raop, _log_callback, NULL);
+    raop_set_log_level(ctx->raop, LOGGER_DEBUG);
+    raop_set_log_callback(ctx->raop, _log_callback, &ctx->cb_ctx);
 
     const char *keyfile_c = env->GetStringUTFChars(keyFile, NULL);
     const char *name_c = env->GetStringUTFChars(name, NULL);

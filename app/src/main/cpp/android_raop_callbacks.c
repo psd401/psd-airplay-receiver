@@ -10,6 +10,7 @@
 #include <android/log.h>
 #include "android_raop_callbacks.h"
 #include "audio_engine.h"
+#include "logger.h"
 
 #define TAG "AirPlayNative"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, TAG, __VA_ARGS__)
@@ -69,6 +70,8 @@ void android_callbacks_init(android_callback_ctx_t *ctx, JNIEnv *env, jobject ca
     ctx->on_video_rate = (*env)->GetMethodID(env, cls, "onVideoRate", "(F)V");
     ctx->on_video_stop = (*env)->GetMethodID(env, cls, "onVideoStop", "()V");
     ctx->on_video_session_poll = (*env)->GetMethodID(env, cls, "onVideoSessionPoll", "()V");
+    ctx->on_native_log = (*env)->GetMethodID(env, cls, "onNativeLog", "(ILjava/lang/String;)V");
+    ctx->on_client_model = (*env)->GetMethodID(env, cls, "onClientModel", "(Ljava/lang/String;)V");
     (*env)->DeleteLocalRef(env, cls);
 }
 
@@ -98,6 +101,55 @@ void android_callbacks_update_playback_info(android_callback_ctx_t *ctx, double 
         pthread_cond_signal(&ctx->play_ready_cond);
     }
     pthread_mutex_unlock(&ctx->playback_info_lock);
+}
+
+/* PSD: the UxPlay lines PsdConnectionLog reads; everything else (header and plist dumps, which hold the
+   sender's device name) stays in native code */
+static const char *const _forward_prefixes[] = {
+    "Accepted ",
+    "Remote: ",
+    "httpd request received on socket ",
+    "removing connection type ",
+    "httpd closing dead connection on socket ",
+    "client closed connection on socket ",
+    "Removing connection for socket ",
+    "Disconnecting on software request",
+    "Client identified as User-Agent: ",
+    "rejecting new connection request from ",
+};
+
+void android_callbacks_forward_log(android_callback_ctx_t *ctx, int level, const char *msg) {
+    if (!ctx || !ctx->jvm || !ctx->callback_obj || !ctx->on_native_log || !msg) return;
+    /* first line only, printable ascii only: NewStringUTF aborts on invalid modified utf-8 */
+    char line[256];
+    size_t n = 0;
+    for (; msg[n] && msg[n] != '\n' && n < sizeof(line) - 1; n++) {
+        unsigned char c = (unsigned char) msg[n];
+        line[n] = (c >= 0x20 && c < 0x7f) ? (char) c : '?';
+    }
+    line[n] = '\0';
+    int forward = level <= LOGGER_ERR;
+    for (size_t i = 0; !forward && i < sizeof(_forward_prefixes) / sizeof(_forward_prefixes[0]); i++) {
+        forward = strncmp(line, _forward_prefixes[i], strlen(_forward_prefixes[i])) == 0;
+    }
+    if (!forward && strncmp(line, "raop_ntp receive", 16) == 0 && strstr(line, "timeout")) forward = 1;
+    if (!forward) return;
+
+    /* logging threads (ntp, rtp) may not be attached: detach again only what we attached */
+    JNIEnv *env = NULL;
+    int attached = 0;
+    if ((*ctx->jvm)->GetEnv(ctx->jvm, (void **)&env, JNI_VERSION_1_6) == JNI_EDETACHED) {
+        if ((*ctx->jvm)->AttachCurrentThread(ctx->jvm, &env, NULL) != JNI_OK) return;
+        attached = 1;
+    }
+    if ((*env)->ExceptionCheck(env)) (*env)->ExceptionClear(env);
+    jstring jline = (*env)->NewStringUTF(env, line);
+    if (jline) {
+        (*env)->CallVoidMethod(env, ctx->callback_obj, ctx->on_native_log, (jint) level, jline);
+        (*env)->DeleteLocalRef(env, jline);
+    }
+    if ((*env)->ExceptionCheck(env)) { (*env)->ExceptionDescribe(env); (*env)->ExceptionClear(env); }
+    if (attached) (*ctx->jvm)->DetachCurrentThread(ctx->jvm);
 }
 
 /* --- RAOP callback implementations --- */
@@ -291,6 +343,27 @@ static void _register_client(void *cls, const char *device_id, const char *pk_st
     LOGI("registered client pk (slot %d)", ctx->registered_count);
 }
 
+/* PSD: SETUP reports the sender's model and device name; only the model goes on (FERPA: names carry
+   student names). admit is left as UxPlay set it. */
+static void _report_client_request(void *cls, char *deviceid, char *model, char *name, bool *admit) {
+    android_callback_ctx_t *ctx = (android_callback_ctx_t *)cls;
+    (void)deviceid; (void)name; (void)admit;
+    if (!model || !ctx->on_client_model) return;
+    char clean[64];
+    size_t n = 0;
+    for (; model[n] && n < sizeof(clean) - 1; n++) {
+        unsigned char c = (unsigned char) model[n];
+        clean[n] = (c >= 0x20 && c < 0x7f) ? (char) c : '?';
+    }
+    clean[n] = '\0';
+    JNIEnv *env = _get_env(ctx);
+    if (!env) return;
+    jstring jmodel = (*env)->NewStringUTF(env, clean);
+    if (!jmodel) return;
+    (*env)->CallVoidMethod(env, ctx->callback_obj, ctx->on_client_model, jmodel);
+    (*env)->DeleteLocalRef(env, jmodel);
+}
+
 static bool _check_register(void *cls, const char *pk_str) {
     android_callback_ctx_t *ctx = (android_callback_ctx_t *)cls;
     for (int i = 0; i < ctx->registered_count; i++) {
@@ -421,6 +494,7 @@ void android_callbacks_fill(raop_callbacks_t *cbs, android_callback_ctx_t *ctx) 
     cbs->on_video_stop = _video_stop;
     cbs->on_video_acquire_playback_info = _video_acquire_playback_info;
     cbs->on_video_playlist_remove = _video_playlist_remove;
+    cbs->report_client_request = _report_client_request;
     if (ctx->require_pin) {
         cbs->check_register = _check_register;
         cbs->register_client = _register_client;
