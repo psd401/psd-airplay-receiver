@@ -1,0 +1,4 @@
+# ABOUTME: Paths OpenWiki never reads (psd-dev-standards standards/06 §3): the vendored third-party sources and the UxPlay
+# ABOUTME: patches, which are upstream code rather than this repo's own.
+app/src/main/cpp/third_party/**
+app/src/main/cpp/patches/**
