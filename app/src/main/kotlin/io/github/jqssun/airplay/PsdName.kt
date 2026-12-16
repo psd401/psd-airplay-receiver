@@ -33,7 +33,7 @@ object PsdName {
 
     fun wifiMac(file: File = File(WIFI_MAC_PATH)): String? = runCatching { file.readText() }.getOrNull()
 
-    // "e8:ca:c8:65:82:9c" -> "E8CAC865829C"; null for a malformed, all-zero or Android placeholder (02:00:00:00:00:00) address
+    // colon-separated sysfs address -> 12 upper-case hex digits; null for a malformed, all-zero or Android placeholder address
     private fun macHex(mac: String?): String? = mac.clean()?.takeIf { MAC.matches(it) }?.replace(":", "")?.uppercase()
         ?.takeIf { it != "000000000000" && it != "020000000000" }
 
