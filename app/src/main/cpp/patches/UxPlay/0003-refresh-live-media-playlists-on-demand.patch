@@ -1,8 +1,8 @@
 diff --git a/lib/airplay_video.c b/lib/airplay_video.c
-index 87c98aa..6f0d797 100644
+index 24ba41d..bdc7f3e 100644
 --- a/lib/airplay_video.c
 +++ b/lib/airplay_video.c
-@@ -23,10 +23,13 @@
+@@ -23,11 +23,14 @@
  #include <stdbool.h>
  #include <assert.h>
  #include <pthread.h>
@@ -10,13 +10,14 @@ index 87c98aa..6f0d797 100644
  
  #include "raop.h"
  #include "airplay_video.h"
+ #include "logger.h"
  
 +#define MEDIA_PLAYLIST_REFRESH_SECS 5
 +
  typedef enum playlist_type_e {
      NONE,
      VOD,
-@@ -43,6 +46,8 @@
+@@ -44,6 +47,8 @@ struct media_item_s {
      playlist_type_t playlist_type;
      int hls_version;
      int media_sequence;
@@ -25,7 +26,7 @@ index 87c98aa..6f0d797 100644
  };
  
  struct airplay_video_s {
-@@ -64,6 +69,7 @@
+@@ -65,6 +70,7 @@ struct airplay_video_s {
      media_item_t *media_data_store;
      int num_uri;
      pthread_mutex_t media_data_store_lock;
@@ -33,7 +34,7 @@ index 87c98aa..6f0d797 100644
  };
  
  static char *_raw_copy_playlist(const char *s) {
-@@ -593,9 +599,18 @@
+@@ -1016,9 +1022,18 @@ void create_media_data_store(airplay_video_t * airplay_video, char ** uri_list,
      }
      airplay_video->media_data_store = media_data_store;
      airplay_video->num_uri = num_uri;
@@ -49,10 +50,10 @@ index 87c98aa..6f0d797 100644
 +    return airplay_video->initial_fetch_complete;
 +}
 +
- 
- static int parse_media_playlist(media_item_t *media_item) {
-     const char *ptr = media_item->playlist;
-@@ -652,7 +667,7 @@
+ // Parses H.264 hex level to deduce FPS if FRAME-RATE tag is missing
+ float deduce_h264_fps(const char *codec_str) {
+     if (strncmp(codec_str, "avc1", 4) == 0 && strlen(codec_str) >= 11) {
+@@ -1289,12 +1304,12 @@ int store_media_playlist(airplay_video_t *airplay_video, char * media_playlist,
      if ( num < 0 ||  num >= airplay_video->num_uri) {
          pthread_mutex_unlock(&airplay_video->media_data_store_lock);
          return -1;
@@ -61,13 +62,13 @@ index 87c98aa..6f0d797 100644
          pthread_mutex_unlock(&airplay_video->media_data_store_lock);
          return -2;
      }
-@@ -660,4 +675,4 @@
+     /* dont store duplicate media paylists */
 -    for (int i = 0; i < num ; i++) {
 +    for (int i = 0; i < num && !media_data_store[num].fetch_pending; i++) {
          if (strcmp(media_data_store[i].uri, media_data_store[num].uri) == 0) {
              if (strcmp(media_data_store[i].playlist, media_playlist) == 0) {
                  media_data_store[num].num = i;
-@@ -669,16 +684,20 @@
+@@ -1306,16 +1321,20 @@ int store_media_playlist(airplay_video_t *airplay_video, char * media_playlist,
          }
      }
      media_item_t *media_item = &media_data_store[num];
@@ -89,7 +90,7 @@ index 87c98aa..6f0d797 100644
      pthread_mutex_lock(&airplay_video->media_data_store_lock);
      media_item_t *media_data_store = airplay_video->media_data_store;
      if (media_data_store == NULL) {
-@@ -687,12 +706,20 @@
+@@ -1324,12 +1343,20 @@ char * get_media_playlist(airplay_video_t *airplay_video, int *count, float *dur
      }
      for (int i = 0; i < airplay_video->num_uri; i++) {
          if (strstr(media_data_store[i].uri, uri)) {
@@ -115,7 +116,7 @@ index 87c98aa..6f0d797 100644
              }
              pthread_mutex_unlock(&airplay_video->media_data_store_lock);
              return copy;
-@@ -710,6 +737,22 @@
+@@ -1347,6 +1374,22 @@ char * get_media_uri_by_num(airplay_video_t *airplay_video, int num) {
      return NULL;
  }
  
@@ -138,43 +139,11 @@ index 87c98aa..6f0d797 100644
  int analyze_media_playlist(char *playlist, float *duration, bool *endlist) {
      float next;
      int count = 0;
-@@ -963,5 +1006,12 @@
- 	            end = strstr(end, "#EXT");
-             }
-+            if (!end) {
-+                if (i == last) {
-+                    end = old_pos + strlen(old_pos);
-+                } else {
-+                    goto stop_rewriting_chunks;
-+                }
-+            }
-             *new_pos = '/';
-             byte_count++;
-             new_pos++;
-@@ -972,7 +1022,9 @@
-             byte_count++;
-             new_pos++;
- 
--            if (!end) end = old_pos + strlen(old_pos);
-+            if (end < old_pos) {
-+                goto stop_rewriting_chunks;
-+            }
-             len = end - old_pos;
-             end++;
- 
-@@ -985,3 +1037,7 @@
-             }
-         }
-+        if (ptr && old_pos != ptr) {
-+            goto stop_rewriting_chunks;
-+        }
-     }
-+ stop_rewriting_chunks:
 diff --git a/lib/airplay_video.h b/lib/airplay_video.h
-index 95ad87c..77fdcb0 100644
+index 9822fa6..de29b96 100644
 --- a/lib/airplay_video.h
 +++ b/lib/airplay_video.h
-@@ -51,6 +51,9 @@
+@@ -47,6 +47,9 @@ void set_next_media_uri_id(airplay_video_t *airplay_video, int id);
  int get_next_media_uri_id(airplay_video_t *airplay_video);
  int get_num_media_uri(airplay_video_t *airplay_video);
  char *get_media_uri_by_num(airplay_video_t *airplay_video, int num);
@@ -184,7 +153,7 @@ index 95ad87c..77fdcb0 100644
  
  int analyze_media_playlist(char *playlist, float *duration, bool *endlist);
  int create_media_uri_table(const char *url_prefix, const char *master_playlist_data,
-@@ -59,7 +62,7 @@
+@@ -55,7 +58,7 @@ void store_master_playlist(airplay_video_t *airplay_video, char *master_playlist
  char *select_master_playlist_language(airplay_video_t *airplay_video, char *master_playlist);
  int store_media_playlist(airplay_video_t *airplay_video, char *media_playlist, int *count, float *duration, bool*endlist, int num);
  char *get_master_playlist(airplay_video_t *airplay_video);
@@ -194,10 +163,13 @@ index 95ad87c..77fdcb0 100644
  void destroy_media_data_store(airplay_video_t *airplay_video);
  void create_media_data_store(airplay_video_t * airplay_video, char ** media_data_store, int num_uri);
 diff --git a/lib/http_handlers.h b/lib/http_handlers.h
-index 417cc2b..267e50e 100644
+index a4fefba..802cf68 100644
 --- a/lib/http_handlers.h
 +++ b/lib/http_handlers.h
-@@ -681,5 +681,10 @@
+@@ -641,8 +641,13 @@ http_handler_action(raop_conn_t *conn, http_request_t *request, http_response_t
+             int count = analyze_media_playlist(playlist, &duration, &endlist);
+             int uri_num = get_next_media_uri_id(airplay_video);
+             --uri_num;    // (next num is current num + 1)
 +            if (get_initial_fetch_complete(airplay_video)) {
 +                uri_num = get_media_uri_index_by_remote_url(airplay_video, fcup_response_url);
 +            }
@@ -209,7 +181,7 @@ index 417cc2b..267e50e 100644
                  logger_log(raop->logger, LOGGER_DEBUG,"media_playlist is a duplicate: do not store");
              } else if (count) {
                  logger_log(raop->logger, LOGGER_DEBUG,
-@@ -697,7 +702,8 @@
+@@ -660,7 +665,8 @@ http_handler_action(raop_conn_t *conn, http_request_t *request, http_response_t
                                                               apple_session_id,
                                                               get_next_FCUP_RequestID(airplay_video));
              set_next_media_uri_id(airplay_video, ++uri_num);
@@ -219,7 +191,7 @@ index 417cc2b..267e50e 100644
              raop->callbacks.on_video_play(raop->callbacks.cls,
                                                  get_playback_location(airplay_video),
                                                  get_start_position_seconds(airplay_video));
-@@ -979,7 +985,9 @@
+@@ -960,7 +966,9 @@ http_handler_hls(raop_conn_t *conn,  http_request_t *request, http_response_t *r
      } else {
          int chunks = 0;
          float duration = 0.0f;
@@ -228,9 +200,9 @@ index 417cc2b..267e50e 100644
 +        const char *remote_uri = NULL;
 +        char *media_playlist = get_media_playlist(airplay_video, &chunks, &duration, url, &should_fetch, &remote_uri);
          if (media_playlist) {
-             char *data  = adjust_yt_condensed_playlist(media_playlist);
+             char *data  = adjust_yt_condensed_playlist(media_playlist, chunks);
              free(media_playlist);
-@@ -990,7 +998,10 @@
+@@ -975,7 +983,10 @@ http_handler_hls(raop_conn_t *conn,  http_request_t *request, http_response_t *r
          } else {
              logger_log(raop->logger, LOGGER_ERR,"requested media playlist %s not found", url); 
          }

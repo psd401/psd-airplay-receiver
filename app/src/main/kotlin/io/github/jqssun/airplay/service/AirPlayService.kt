@@ -37,6 +37,7 @@ import io.github.jqssun.airplay.Prefs
 import io.github.jqssun.airplay.PsdLaunch
 import io.github.jqssun.airplay.PsdConnectionLog
 import io.github.jqssun.airplay.PsdName
+import io.github.jqssun.airplay.PsdPairing
 import io.github.jqssun.airplay.R
 import io.github.jqssun.airplay.changes
 import io.github.jqssun.airplay.get
@@ -428,6 +429,11 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
         NativeBridge.nativeSetLang(nativeHandle, ConfigurationCompat.getLocales(resources.configuration).toLanguageTags().replace(',', ':'))
         NativeBridge.nativeSetFeature(nativeHandle, NativeBridge.FT_MIRROR, advertiseMirroring)
         NativeBridge.nativeSetFeature(nativeHandle, NativeBridge.FT_AUDIO, advertiseAudio)
+        // PSD: opt-in only; with the prop unset no call is made, so the advertised features stay as they were
+        if (!PsdPairing.advertiseLegacyPairing(requirePin)) {
+            NativeBridge.nativeSetFeature(nativeHandle, PsdPairing.LEGACY_PAIRING_BIT, false)
+            log("Advertising without legacy pairing (${PsdPairing.PROP}=0)")
+        }
         NativeBridge.nativeSetPlist(nativeHandle, "maxFPS", maxFps)
         NativeBridge.nativeSetPlist(nativeHandle, "overscanned", if (overscanned) 1 else 0)
         if (audioLatencyMs >= 0) {
