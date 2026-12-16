@@ -34,6 +34,9 @@ typedef struct {
     jmethodID on_video_rate;
     jmethodID on_video_stop;
     jmethodID on_video_session_poll;
+    /* PSD: connection diagnostics (PsdConnectionLog) */
+    jmethodID on_native_log;
+    jmethodID on_client_model;
     int h265_enabled;
     int require_pin;
     char *registered_keys[16];
@@ -56,6 +59,8 @@ void android_callbacks_destroy(android_callback_ctx_t *ctx, JNIEnv *env);
 void android_callbacks_fill(raop_callbacks_t *cbs, android_callback_ctx_t *ctx);
 void android_callbacks_update_playback_info(android_callback_ctx_t *ctx, double position,
                                              double duration, float rate, int ready);
+/* PSD: passes the UxPlay log lines PsdConnectionLog reads to kotlin; any thread */
+void android_callbacks_forward_log(android_callback_ctx_t *ctx, int level, const char *msg);
 
 #ifdef __cplusplus
 }

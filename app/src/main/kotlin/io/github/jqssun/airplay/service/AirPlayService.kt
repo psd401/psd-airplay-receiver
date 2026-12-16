@@ -35,6 +35,7 @@ import androidx.media.app.NotificationCompat as MediaNotificationCompat
 import io.github.jqssun.airplay.MainActivity
 import io.github.jqssun.airplay.Prefs
 import io.github.jqssun.airplay.PsdLaunch
+import io.github.jqssun.airplay.PsdConnectionLog
 import io.github.jqssun.airplay.PsdName
 import io.github.jqssun.airplay.PsdPairing
 import io.github.jqssun.airplay.R
@@ -191,6 +192,12 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
     private val _clientVolTimeout = Runnable { _clientVolDriveEnd() }
 
     var logCallback: ((String) -> Unit)? = null
+
+    // PSD: one psd-airplay line per sender connection, for telling network slowness from receiver faults
+    private val _connLog = PsdConnectionLog()
+    private fun _connLogEmit(lines: List<String>) {
+        for (line in lines) Log.i(PsdConnectionLog.TAG, line)
+    }
 
     @Volatile private var _lastPin: String? = null
     var pinCallback: ((String?) -> Unit)? = null
@@ -652,8 +659,14 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
     // RaopCallbackHandler (called from native threads)
 
     override fun onVideoData(data: ByteArray, ntpTimeNs: Long, isH265: Boolean) {
+        if (_connLog.wantsVideoFrame) _connLog.onVideoFrame(SystemClock.elapsedRealtime())
         videoRenderer.feedFrame(data, ntpTimeNs, isH265)
     }
+
+    override fun onNativeLog(level: Int, msg: String) =
+        _connLogEmit(_connLog.onNativeLog(level, msg, SystemClock.elapsedRealtime()))
+
+    override fun onClientModel(model: String) = _connLog.onClientModel(model)
 
     override fun onVideoSessionPoll() {
         _lastVideoPollAt = SystemClock.elapsedRealtime()
@@ -844,6 +857,7 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
 
     override fun onConnectionReset(reason: Int) {
         log("Connection reset: $reason")
+        _connLogEmit(_connLog.onConnectionReset(reason, SystemClock.elapsedRealtime()))
     }
 
     override fun onDisplayPin(pin: String) {
