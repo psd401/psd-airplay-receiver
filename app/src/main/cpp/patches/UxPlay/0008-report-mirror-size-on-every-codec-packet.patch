@@ -1,0 +1,30 @@
+diff --git a/lib/raop_rtp_mirror.c b/lib/raop_rtp_mirror.c
+index 3abdda2..afe3c2e 100644
+--- a/lib/raop_rtp_mirror.c
++++ b/lib/raop_rtp_mirror.c
+@@ -650,6 +650,12 @@ raop_rtp_mirror_thread(void *arg)
+                         /* drop connection */
+                         conn_reset = true;
+                         break;
++                    } else {
++                        /* same codec: report the size again, it changes when the client rotates */
++                        raop_rtp_mirror->callbacks.video_set_codec_and_size(raop_rtp_mirror->callbacks.cls, codec,
++                                                                            (unsigned short) width_source, (unsigned short) height_source,
++                                                                            (unsigned short) x_offset, (unsigned short) y_offset,
++                                                                            (unsigned short) width, (unsigned short) height);
+                     }
+                     unsigned char vps_start_code[] = { 0xa0, 0x00, 0x01, 0x00 };
+                     unsigned char sps_start_code[] = { 0xa1, 0x00, 0x01, 0x00 };
+@@ -762,6 +768,12 @@ raop_rtp_mirror_thread(void *arg)
+                         /* drop connection */
+                         conn_reset = true;
+                         break;
++                    } else {
++                        /* same codec: report the size again, it changes when the client rotates */
++                        raop_rtp_mirror->callbacks.video_set_codec_and_size(raop_rtp_mirror->callbacks.cls, codec,
++                                                                            (unsigned short) width_source, (unsigned short) height_source,
++                                                                            (unsigned short) x_offset, (unsigned short) y_offset,
++                                                                            (unsigned short) width, (unsigned short) height);
+                     }
+                     /* sizes come from the client: both NALs must lie inside the payload */
+                     if (payload_size < 11) {

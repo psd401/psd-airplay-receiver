@@ -6,6 +6,8 @@
 #include <string.h>
 #include <stdlib.h>
 #include <memory>
+#include <list>
+#include <string>
 #include <android/log.h>
 
 extern "C" {
@@ -32,6 +34,8 @@ typedef struct {
     raop_callbacks_t callbacks;
     char hw_addr[6];
     std::shared_ptr<LogSink> log;
+    /* raop keeps the lang pointers it is given: every value set stays alive until destroy */
+    std::list<std::string> lang_system;
 } server_ctx_t;
 
 static void _log_callback(void *cls, int level, const char *msg) {
@@ -67,6 +71,9 @@ Java_io_github_jqssun_airplay_bridge_NativeBridge_nativeInit(
         return 0;
     }
     ctx->cb_ctx.raop = ctx->raop;
+    /* HLS language selection needs a system language: keep one until kotlin sets the locale */
+    ctx->lang_system.emplace_back("en");
+    raop_set_lang(ctx->raop, NULL, NULL, ctx->lang_system.back().c_str());
 
     raop_set_log_level(ctx->raop, LOGGER_ERR);
     raop_set_log_callback(ctx->raop, _log_callback, NULL);
@@ -98,7 +105,7 @@ Java_io_github_jqssun_airplay_bridge_NativeBridge_nativeInit(
     /* shim dnssd_init only builds txt records; kotlin does the actual nsd registration */
     int dns_err = 0;
     unsigned char pin_pw = requirePin ? 1 : 0;
-    ctx->dnssd = dnssd_init(name_c, (int)strlen(name_c), ctx->hw_addr, 6, &dns_err, pin_pw);
+    ctx->dnssd = dnssd_init(name_c, (int)strlen(name_c), ctx->hw_addr, 6, pin_pw, &dns_err);
     if (!ctx->dnssd) {
         LOGE("dnssd_init failed: %d", dns_err);
     } else {
@@ -319,8 +326,12 @@ Java_io_github_jqssun_airplay_bridge_NativeBridge_nativeSetLang(
     server_ctx_t *ctx = (server_ctx_t *)(intptr_t)handle;
     if (!ctx || !ctx->raop) return;
     const char *c = env->GetStringUTFChars(lang, NULL);
-    raop_set_lang(ctx->raop, c);
-    env->ReleaseStringUTFChars(lang, c);
+    if (c && strlen(c)) {
+        /* the device locale list is the system language: HLS needs it, and it requests nothing */
+        ctx->lang_system.emplace_back(c);
+        raop_set_lang(ctx->raop, NULL, NULL, ctx->lang_system.back().c_str());
+    }
+    if (c) env->ReleaseStringUTFChars(lang, c);
 }
 
 extern "C"
