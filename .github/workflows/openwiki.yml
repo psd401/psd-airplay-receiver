@@ -1,0 +1,23 @@
+# ABOUTME: The weekly OpenWiki update through the org reusable, which owns the openwiki pin and model. It reads nothing
+# ABOUTME: .openwikiignore lists and follows openwiki/INSTRUCTIONS.md (psd-dev-standards standards/06 §3).
+name: OpenWiki Update
+on:
+  workflow_dispatch:
+  # No push trigger: the reusable skips push runs unless the caller passes
+  # run_on_push: true, so the Monday run rebuilds the wiki.
+  schedule:
+    - cron: "0 8 * * 1"
+permissions:
+  contents: read
+
+jobs:
+  openwiki:
+    permissions:
+      contents: read # the reusable only reads with GITHUB_TOKEN; writes use the psd-automation App
+      pull-requests: read
+    uses: PSD401/.github/.github/workflows/reusable-openwiki.yml@fbd855320864efeb08ada315f1f9b5a9b289a5d7 # v1.19.1
+    with:
+      base_branch: main
+    secrets:
+      BEDROCK_API_KEY: ${{ secrets.BEDROCK_API_KEY }}
+      PSD_AUTOMATION_APP_PRIVATE_KEY: ${{ secrets.PSD_AUTOMATION_APP_PRIVATE_KEY }}

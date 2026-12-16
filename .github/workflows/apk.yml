@@ -3,20 +3,22 @@ name: Generate APK
 env:
   main_project_module: app
 
+# PSD401 fork: run by hand only. Upstream's push triggers signed and published releases with the STORE and LOCAL
+# signing secrets, which this fork doesn't hold. Kept, not deleted, so upstream merges stay clean.
 on:
-  push:
-    branches:
-      - "release/**"
-    tags:
-      - "v*.*.*"
   workflow_dispatch:
+
+permissions: {}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # softprops/action-gh-release creates the release
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           submodules: recursive
 
       - name: Set TAG
@@ -24,11 +26,11 @@ jobs:
           echo "version=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' ${{ env.main_project_module }}/build.gradle.kts)" >> $GITHUB_ENV
 
       - name: Use JDK
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: "zulu"
           java-version: "21"
-          cache: "gradle"
+          # No gradle cache: a release build that restores a cache can be poisoned (zizmor cache-poisoning).
 
       - name: Build
         run: |
@@ -40,7 +42,7 @@ jobs:
           rm upload.jks local.properties
 
       - name: Publish (GitHub)
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           name: v${{ env.version }}

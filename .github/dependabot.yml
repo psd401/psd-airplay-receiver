@@ -1,0 +1,20 @@
+# ABOUTME: Dependabot keeps the SHA pins in .github/workflows (the PSD401/.github reusables by release tag), the gradle
+# ABOUTME: dependencies and the native submodules under app/src/main/cpp/third_party fresh, weekly.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: weekly

@@ -1,0 +1,46 @@
+# ABOUTME: The psd-ci check: the Android unit tests in a gradle job, rolled up through the org reusable, which fails when the
+# ABOUTME: gradle job did not pass (psd-dev-standards standards/06 §2, "Repo-specific gate jobs").
+name: CI
+on:
+  # pull_request only: a check doesn't re-run after the merge (psd-dev-standards standards/06 §4, Runner minutes).
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  # The unit tests need a JDK and the Android SDK, which the org reusable does not set up, so they run here and roll up
+  # into psd-ci. AGP 9 and gradle 9 run on JDK 21, which the GitHub-hosted Ubuntu image ships as JAVA_HOME_21_X64, and
+  # upstream's apk.yml builds with 21 too. testDebugUnitTest runs no CMake task, so it compiles the Kotlin and runs the
+  # JVM tests without the native UxPlay, OpenSSL and FFmpeg build. assembleDebug is left out: that native build covers
+  # three ABIs and would add a long, cache-less build to every PR.
+  android:
+    name: android unit tests
+    # A newer push to the same PR cancels this run, as the reusable does for psd-ci.
+    concurrency:
+      group: android-unit-tests-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Shallow, as .gitmodules asks. The unit tests don't read them yet, but a native build step would.
+          submodules: recursive
+      - name: Unit tests
+        run: JAVA_HOME="${JAVA_HOME_21_X64:?no JDK 21 on this runner}" ./gradlew testDebugUnitTest --no-daemon
+
+  psd-ci:
+    if: always()
+    needs: [android]
+    permissions:
+      contents: read
+    uses: PSD401/.github/.github/workflows/reusable-psd-ci.yml@fbd855320864efeb08ada315f1f9b5a9b289a5d7 # v1.19.1
+    # No secrets: the reusable reads none (psd-dev-standards standards/06 §3).
+    with:
+      runner: ${{ vars.PSD_LINUX_RUNNER || 'github' }}
+      upstream-results: ${{ needs.android.result }}
+      # The repo's only gate is the gradle job above; there is no JS or Python stack for the reusable to run.
+      gate: "off"
