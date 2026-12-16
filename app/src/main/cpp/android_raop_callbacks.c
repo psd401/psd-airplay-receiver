@@ -172,12 +172,11 @@ static void _audio_get_format(void *cls, unsigned char *ct, unsigned short *spf,
                            (jint)*ct, (jint)*spf, (jboolean)*usingScreen);
 }
 
-static void _video_report_size(void *cls, float *w_src, float *h_src, float *w, float *h) {
-    android_callback_ctx_t *ctx = (android_callback_ctx_t *)cls;
+static void _video_report_size(android_callback_ctx_t *ctx, float w_src, float h_src, float w, float h) {
     JNIEnv *env = _get_env(ctx);
     if (!env) return;
     (*env)->CallVoidMethod(env, ctx->callback_obj, ctx->on_video_size,
-                           (jfloat)*w_src, (jfloat)*h_src, (jfloat)*w, (jfloat)*h);
+                           (jfloat)w_src, (jfloat)h_src, (jfloat)w, (jfloat)h);
 }
 
 static void _display_pin(void *cls, char *pin) {
@@ -380,10 +379,14 @@ static float _video_playlist_remove(void *cls) {
     return (float) position;
 }
 
-static int _video_set_codec(void *cls, video_codec_t codec) {
+static int _video_set_codec_and_size(void *cls, video_codec_t codec,
+                                     unsigned short width_source, unsigned short height_source,
+                                     unsigned short x_offset, unsigned short y_offset,
+                                     unsigned short width, unsigned short height) {
     android_callback_ctx_t *ctx = (android_callback_ctx_t *)cls;
-    LOGI("video_set_codec: %d (h265_enabled=%d)", codec, ctx->h265_enabled);
+    LOGI("video_set_codec_and_size: %d (h265_enabled=%d)", codec, ctx->h265_enabled);
     if (codec == VIDEO_CODEC_H265 && !ctx->h265_enabled) return -1;
+    _video_report_size(ctx, (float) width_source, (float) height_source, (float) width, (float) height);
     return 0;
 }
 
@@ -410,10 +413,9 @@ void android_callbacks_fill(raop_callbacks_t *cbs, android_callback_ctx_t *ctx) 
     cbs->audio_remote_control_id = _audio_remote_control_id;
     cbs->audio_set_progress = _audio_set_progress;
     cbs->audio_get_format = _audio_get_format;
-    cbs->video_report_size = _video_report_size;
     cbs->mirror_video_running = _mirror_video_running;
     cbs->display_pin = _display_pin;
-    cbs->video_set_codec = _video_set_codec;
+    cbs->video_set_codec_and_size = _video_set_codec_and_size;
     cbs->on_video_play = _video_play;
     cbs->on_video_wait_ready = _video_wait_ready;
     cbs->on_video_scrub = _video_scrub;
