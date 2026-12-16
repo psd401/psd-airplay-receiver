@@ -1,0 +1,28 @@
+# ABOUTME: The claude-review check on every pull request, through the org reusable. Dependabot's own PRs get the no-op
+# ABOUTME: reusable instead, which reports the same check name (psd-dev-standards standards/03 and 06).
+name: Claude Review
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+permissions:
+  contents: read
+
+jobs:
+  claude-review:
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      id-token: write # caller must grant; org default token is read-only and reusables cannot elevate
+    # Dependabot-triggered callers cannot grant id-token: write to the
+    # reusable (startup_failure). Only a PR Dependabot opened, pushed last, in
+    # this repo goes to the no-op below.
+    if: ${{ !(github.event.pull_request.user.login == 'dependabot[bot]' && github.actor == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository) }}
+    uses: PSD401/.github/.github/workflows/reusable-claude-review.yml@fbd855320864efeb08ada315f1f9b5a9b289a5d7 # v1.19.1
+    secrets:
+      BEDROCK_API_KEY: ${{ secrets.BEDROCK_API_KEY }}
+  claude-review-dependabot:
+    name: claude-review
+    permissions: {}
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.actor == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
+    uses: PSD401/.github/.github/workflows/reusable-claude-review-skip.yml@fbd855320864efeb08ada315f1f9b5a9b289a5d7 # v1.19.1

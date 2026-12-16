@@ -1,0 +1,26 @@
+# ABOUTME: The security-scan check: zizmor, gitleaks over the full history, the LICENSE check and dependency review, all
+# ABOUTME: in the org reusable (psd-dev-standards standards/06 §3 and §4).
+name: Security Scan
+on:
+  pull_request:
+  # The one check that keeps push: a direct push to the default branch gets its
+  # secret scan at once (psd-dev-standards standards/06 §4, Runner minutes).
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security-scan:
+    permissions:
+      contents: read
+    uses: PSD401/.github/.github/workflows/reusable-security-scan.yml@b4d1e73d533e44d2835704f9f46099095fe93725 # v1.24.8
+    with:
+      # This fork keeps upstream's GPL-3.0 (psd-dev-standards standards/01, Licensing & visibility). The license step
+      # splits allowed_spdx on spaces and greps LICENSE for each word, case-insensitively. The file's title is
+      # "GNU GENERAL PUBLIC LICENSE" and it never spells "GPL-3.0", so the identifier is the one word "GNU".
+      allowed_spdx: "GNU"
