@@ -575,6 +575,8 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
         _durationMs.value = 0
         _serverState.value = ServerState.STOPPED
         _connectionCount.value = 0
+        // PSD: the senders went with the server, so the next start begins with none connected and nothing launched
+        _launchFor(PsdLaunch.Event.ALL_DISCONNECTED)
         _clientVol = null
         _clientVolDriveEnd()
         _applyClientVol()
