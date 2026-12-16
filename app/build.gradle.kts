@@ -11,7 +11,8 @@ val localProps = Properties().apply {
     rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
 }
 
-val allAbis = listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+// PSD: -Pabis=arm64-v8a builds a panel-only APK; default stays upstream's list
+val allAbis = providers.gradleProperty("abis").orNull?.split(",") ?: listOf("arm64-v8a", "armeabi-v7a", "x86_64")
 
 android {
     namespace = "io.github.jqssun.airplay"
@@ -30,7 +31,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.jqssun.airplay"
+        applicationId = "io.github.jqssun.airplay.psd"
         minSdk = 23
         targetSdk = 37
         versionCode = 36
