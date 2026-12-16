@@ -40,7 +40,7 @@ object PsdName {
     private fun String?.clean() = this?.trim()?.takeIf { it.isNotEmpty() }
 
     // getprop subprocess: public API on every SDK level; SELinux still decides what an app may read
-    private fun prop(key: String): String? = runCatching {
+    internal fun prop(key: String): String? = runCatching {
         val p = ProcessBuilder("getprop", key).redirectErrorStream(true).start()
         p.inputStream.bufferedReader().use { it.readText() }.also { p.waitFor() }
     }.getOrNull()
