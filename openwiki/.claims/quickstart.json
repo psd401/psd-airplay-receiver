@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7482f5a0482ce5ced03612076669bc5b69492bed0e03d45b682d418ab9955e32",
+  "claims": [
+    {
+      "id": "claim_68c8b7ca96e54091ba0462358f477d7a",
+      "statement": "The app is PSD401's fork of jqssun/android-airplay-server: a Kotlin Android app over the UxPlay C library via JNI, run on Promethean ActivPanel AP7-B75 panels (Android 11, Hi3751v811, touch only).",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L1-L23",
+          "version": "repo-lines-v1:sha256:7eb6622df6f5e1c1ff0bff813d6d3e4073fbc20e243e9cc91b10b0f4526feae8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MGU0MzYxM2VkNzEzODYyZjMyOTMwYmUzYmI4NjMxNjkzYTM4MDEzZDFlOTU0MDRlM2RlM2YyZWU4NmZjYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiYTE1YjIxNjJkNDk5ODY0ZGJhMmRkNTVhYjRiNTFiNmUyYjE5ODNiMGM2NWRjYTU0ZmQwZDkwMGFlNzc1NjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlMDJiODgzODQ5YzY3OGE2YTY2MTVjMDZmY2IxOThkZDRhYzlhYzEwYTQyOWE2OWM5YzI0YjI4MDYxZGU3NDAifQ"
+        },
+        {
+          "resource": "repo://README.md#L1-L3",
+          "version": "repo-lines-v1:sha256:8c2b92f828b21a30d0701b57c406a1e7c4505c5f1954c6fa332ad2fcb1468874:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQyZmE1ZjM0ZjI0MmRjODgwNjQyNzI4ZWM1ZDcyNGRiMDFmMzBmNTJkOTEwZjVlODFlNTBhYTUzZWM2YzAxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhmZmFkZGU3MGUyNjcxMmNkZGIxODhmODQxNmE2ZmFiZjY0ZDkzMGE2ZDdiNDcxYTg4NmY1ZTI5MTU4ZmZlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTAzMzRkNTg2NWUxMGQ0MzIwYTMyYTQxZmY5M2I1N2VjMjRkYzhkMmMzZTMwYWIwYjEzMDc2NGJlN2U3MjQ5MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_27093553e9d94ad8b013578ead6bd259",
+      "statement": "`./gradlew testDebugUnitTest` runs JVM unit tests without the native build or submodules and is what psd-ci runs. The full APK needs `git submodule update --init --depth 1` plus `./gradlew assembleDebug`, which builds UxPlay, OpenSSL and FFmpeg through CMake for every ABI. Installation on panels uses network adb.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L10-L33",
+          "version": "repo-lines-v1:sha256:627612f25c4d3b89e78bc2213f7afb7b63bc8a4e1ac2a00fd9626d2133de0c8a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZDgwMTU0ZWQ0MmZjNWM3NzliMTMzMTU3OGI1OGI4OWM4MDFlYWNlNzRmMjRjZDQ4ZWI0YTIzNTc5NDBhOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2MWM0Y2NmMjQ4YzBmMWZiNzFhNjA1OGZiMDkyMjU2ZGRkOTNjMWQxYzQyNzc1Y2RiMjAwOTQ1NGQzYWE0YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmMWQ3MGQ3MmJhZDIzMWQ0M2M1NzVhY2VmNjk0NjU4MGU0MzljODc5Nzk0ZWQyZWExZjRhNDAzNDAyNDUxNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmOGJmMjdjN2NjYTFhZjMzMGMzNGFiZjY1MzFmMTFmMDZjZDExNWQwNTViODkwYzBlZTNkMDNkYjJlZDNlOTMifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L13-L18",
+          "version": "repo-lines-v1:sha256:d067bc1a2233a8f1c70e61c81572a08be8984d481c02f1090fcd8ea3b8eadc0f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE1ZGI3MmU2NTEwMDQxYmEyYWVkN2MzZjM1MTA3ODE2ZDIxNzIwZjU4YjgwZDdjZWM0YzA4ZGNmNjlkN2VkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWM0OTZlYmMzNTIzOTRhOTlhOWU3MTY1Mjg1MDBlOTNjYzc2MDEwMzE1NjNlYzAxMTg4NmY5M2JiZGNmYWM2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2Q5ZjJhZjdhZmQ5NjEwZmRjMGY5OThhMTNlYWUzNGJiMGUzYTQ0NmNmNWQxODBiYmZmYTU1MWNmYTE3YzM2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDRlNDMxOTliODJkMjBjMTc2ZDRhMmQ5ZTM4OGE5MWJmMzliMGI4OGY3NjQ0MjBjZmNhMjdlNThhMzdkM2E1NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8be55b29202746abb3f0512f449bd376",
+      "statement": "The ABI list defaults to arm64-v8a, armeabi-v7a and x86_64 and can be overridden with the `-Pabis` Gradle property. A `sanitize` build type is arm64-only and enables `-DSANITIZE=ON` for HWASan/UBSan. The applicationId is `io.github.jqssun.airplay.psd`, ndkVersion 27.0.12077973.",
+      "evidence": [
+        {
+          "resource": "repo://app/build.gradle.kts#L14-L76",
+          "version": "repo-lines-v1:sha256:3e162afad88362ac71cd7b9c54c7199df8d2b16b4e17ac3cef72eaf77afcd8db:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0ZTg0Y2EyNTdhMDQ4M2ZiYTg0NjgyNzg4MmQzZmNjOGJjZTkyZGUyYzQyOGY3OGU5M2QwMTc1MzE4ZDNhNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNTVjYWQ5YTA4YmFiMGZhZmFlYjhjNDlmMGM5MWQxOTM4MDM3NTE3NDlhNWIyMjg0Y2Y0MzA3YjVkM2I5NmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyNzJlYzJhNjFkZTE0NDBiZmYyNTYxZDY5OTQ2NWU2NzBiNDYyOGUzZmQyZTgzMGRiZGY2MzhkZmE3YmMxNTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5cbe8df2ce1040c8a5929ddf8a662baf",
+      "statement": "The `applyUxplayPatches` Gradle task applies the numbered patches in app/src/main/cpp/patches/UxPlay to the UxPlay submodule, and every `configureCMake*` task depends on it. Submodules under third_party must never be edited directly.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L9-L9",
+          "version": "repo-lines-v1:sha256:f0d40236deebbf0dd0cc4323377593ab09525c35fda14d97cc967b5d2a590449:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBkNDAyMzZkZWViYmYwZGQwY2M0MzIzMzc3NTkzYWIwOTUyNWMzNWZkYTE0ZDk3Y2M5NjdiNWQyYTU5MDQ0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBkNDAyMzZkZWViYmYwZGQwY2M0MzIzMzc3NTkzYWIwOTUyNWMzNWZkYTE0ZDk3Y2M5NjdiNWQyYTU5MDQ0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDBmNzViYWUzZWM2OTY0ZjIzNzU3ZWY5YTFiZjBlNzZmMDgwNDdiN2YyNjhiYzllMzczMzcyMmNmZTU2OWM5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Q5ZjJhZjdhZmQ5NjEwZmRjMGY5OThhMTNlYWUzNGJiMGUzYTQ0NmNmNWQxODBiYmZmYTU1MWNmYTE3YzM2YiJ9"
+        },
+        {
+          "resource": "repo://app/build.gradle.kts#L94-L113",
+          "version": "repo-lines-v1:sha256:634434c4652aaa719b7bfa71443552aa62d0b43a4ad0d0820d1b6a3d25f12ef7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNDVmNDgyZDlkMTk4Mzc4NDU0MzY3OWIwOGE5NzUwZDE0ZmRjNWZhOWI0MTQwZjdlODZjMWNhYzZmY2E0YWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmZmUzMzA3OTRlMWUwMWZmNDUyMGMwN2MxMTg5NWVmZTBjZjliYTg1Njc4N2U2NDRmZmMwZmVhNGRjNGJmZTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_781817bce2534f44889a2fede14fe901",
+      "statement": "Repo rules: new code files start with a 2-line ABOUTME comment, a failing test is written before each feature or fix, the repo is public so no secrets or internal IPs or serials may be committed, the license stays GPL-3.0, work goes through PRs to main with no rebase or force-push, and upstream is synced by merging.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L5-L31",
+          "version": "repo-lines-v1:sha256:3df3efb7891744f639a905b8fe4a9c121efa44d3b12c060a24cbc143ab0c7b04:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjYzM0NGNlY2E1ZjA4MDllMmRlMjc0YzdmMGNmNmE5NWQ2OTZjMGJmN2ZiMmJkZmZlMzM0NGQ2N2IyOTlmNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwN2ExNWE1M2FiZjhkZjg1ODViMDk3MjczMjNjYjg3NGJiY2EyMjFkYWM1ODdkYzliMmNiOGU0ZTZjNmRhMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmMzIwZmU1ODkzNjY4MzM4Mjc2N2JiNGIzOTA0ZjdhOTcwZTVhNzYzZjFlZTJlNGNkNDgwZGFhNTA2MTcwZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhOWIxNTg5NTdkODkwZjUyYzdmNDJjZTI3ZjAwNjdkOGI3YzJiNGZmNTJlNjY0ZjZkY2ZlMzIwN2U0MjNmMWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1bb3aaa185f4cbe82edad48c281c551",
+      "statement": "CI pins every `uses:` to a full commit SHA. psd-ci, security-scan and claude-review run on every PR, and upstream's apk.yml runs only via workflow_dispatch because PSD holds no signing secrets.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L46",
+          "version": "repo-lines-v1:sha256:cb08fae7616c4b05574d344e3ce5721595f539342ac0e8910e712e62060d374f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllNjliYTkyMjU0MzU2MjA2Zjk2MmEyMTVmMGMwNTMwMGFjNTI4ODkzZmJlOTRjNDE3MDc0ZjNhYzA3ZDhkODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZGVlYTQ5YmRlOGM4OTRiOWU0YzM0ODgyOWI3NDgzM2UzZjU5ZWQxMjIxNWNjYTI5YTAzYWI5YzExNzk2ODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L11-L37",
+          "version": "repo-lines-v1:sha256:9d959014d0050550c13b7ca6e01df8684d006a647b4cf55aa7fdd7d6f805a4e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNDdlY2UzMGE0ZWVlZjg2NDRkMGFlNmFlNzA3NzcyMzg0MzQyOGM5YmI4ZDZjNzYxNjA5NDFmYjAxNDFhNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2MTAxMmQyNzU2MjczZTQ4NDlmNzBlOTQ1MjIxMzcxZDU3ZGJhZjZhM2JhY2FkNjAyOGEwYjJlNjViNWU1NzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmMmE0MjkxMGViZDg4NWQzMjQzNzMyYTk4YWIxYzY4MGFjZjEwMTBkNzkwOWNlYzc0MWEyNTZjNzRlZmIxZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViMWJjNWJjNGEyMzdmNTc4ZTZhZjRhNDE1ZDA2NDdmOTkxMGIwM2IzNjRlMWUyN2MxZjFkYmFhNzQzZDAzYmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f34c6475b2864af5bee37df70d97371b",
+      "statement": "Each sender connection writes one summary line, plus a line per failure, to logcat under the tag `psd-airplay`. `SettingsReceiver` is guarded by android.permission.DUMP and accepts SET_SETTING (key/value) and LIST_SETTINGS broadcasts.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L3-L3",
+          "version": "repo-lines-v1:sha256:08ffadde70e26712cddb188f8416a6fabf64d930a6d7b471a886f5e29158ffe5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhmZmFkZGU3MGUyNjcxMmNkZGIxODhmODQxNmE2ZmFiZjY0ZDkzMGE2ZDdiNDcxYTg4NmY1ZTI5MTU4ZmZlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhmZmFkZGU3MGUyNjcxMmNkZGIxODhmODQxNmE2ZmFiZjY0ZDkzMGE2ZDdiNDcxYTg4NmY1ZTI5MTU4ZmZlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2QwYjRjY2U4M2Y5YzM4ZGQ4NTNiYTczZjEzNDEzM2IxOTJiY2NiYmU4ZTRiZGY2MDA4MTk4ZmFiYTVlNzcyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTAzMzRkNTg2NWUxMGQ0MzIwYTMyYTQxZmY5M2I1N2VjMjRkYzhkMmMzZTMwYWIwYjEzMDc2NGJlN2U3MjQ5MSJ9"
+        },
+        {
+          "resource": "repo://README.md#L46-L60",
+          "version": "repo-lines-v1:sha256:8a97fe9b89bd9c9e97bf5f23aeb429196bf6e9efc23757af96ac372429f6380e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMWIwY2M3OTMzNzFmMTc5ODhlMGViZjUyZDBkMGI2ODJlOGMwOTk2ZDUwMDQ0Yzk1N2NiOTI3NjY4NmQzOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmNzk4NTI5YjVmNTZhNzA3ZTgxOWI2ZjI0ZDY5M2NhYzlkMDg2NmY4YzMwYWQ0YjAxZWVjNzk0NjQxZDM3YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlNWY3YTRmNjE1MTUyNzAyNmZhNTgxNjM5YjAwY2Y4Y2U3NTFhZmFkMDg1MzA1OTJiMjcwNmIxOWU3YjY1OTYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-21T08:15:36.132Z"
+  }
+}

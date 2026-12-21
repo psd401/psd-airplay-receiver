@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3b028eb6bc4502fd1bd09dd22e06cad848233dc151bf4624f8203d31cd92427f",
+  "claims": [
+    {
+      "id": "claim_8ada41c5f7ce4f5092177680d581ece4",
+      "statement": "The native audio path is a three-layer pipeline owned by one AudioEngine: decoding (AAC/ALAC), a timeline/jitter buffer, and Oboe PCM output; RAOP audio packets are passed directly from the RAOP callback to audio_engine_decode with ct and local NTP PTS, with no JNI crossing per packet.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L157-L162",
+          "version": "repo-lines-v1:sha256:d526b1be01c1f386ccd679e8c1b3089de237c2189750e59a53422d57c041a0a0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjhjZjNjOGQ3OGU3ZmE0MjgwZjliOGJiMWFlYmQ4Y2MwODJiNjk5YjVjY2ZiYmQ1MzQwN2MzYTg3ZGRmMTdjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmRhZDcwNGM3M2IwZmE2ZTFmM2JkMWJjYTU4MDg4NzM0ZDFiZTFlMTk3ZDdjNTlmY2RiYzdlZTdlZWFmMDU4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2ZmYmQ3M2YwNjFlODUyNGJmYmQzZjhjYmNlOTZjZDkxNWY2OWQzOGY3NWMzYjZhOGQxMTRlZWUzYmQ0ZjAzMSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.cpp#L1-L4",
+          "version": "repo-lines-v1:sha256:49335586012a6f79b1ebf80a797c3d7654343419fb8e3697f885e11152b104c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODczMjc3NWVlZTc3MDAxOGRiN2Q3OWQwMzVhMDE2MzAxNWEwMTZkZTE3ZWJiZjg4ODQ5MDJlYzZkMWQ5ZmNmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTQyOTM4MmIyZTE0NzE4ZTBlMzdiMDU3MGE4YTE3MDI5OTFmY2Q4NDk4Y2Q4NDA2MGE4YmY0ZjA1MDE3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTMyYjc1NzhkZWZmZTM1OGZmM2NlNGU3MWI2MTkxM2M5NmEwM2UwYTRkNGM2OTEzN2U3NjVhZGZlOTNjMTAzNyJ9"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.cpp#L270-L275",
+          "version": "repo-lines-v1:sha256:1b4f5c0bc84bc04b748859e60ee177fe794a46e2dbbdd07f9a35d7d12d1cf31d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk5MzJhZjg2MDMyMTI4YWM2M2M2YTIxMTAzYTM0YmMxMWEwYmQ4NjQ3ZTFkMjBjMjU5NzBlNWQzZGFkNDhmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFmNmVmZDZkNDhiZTNkNzE2ZDJlZTYxNmI0YjliZjVlN2M1ODgwMjY4YWY0ZGZkZTZmZDBjNmFmODM1YjRkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODA0Zjg5ZmMwZWM5OGM5ODI0MTgzZTc5NWQzZWRkMTllOTMwZjdiYzQ3MWY5MDEyYWEzZDUwM2JlMmY4OTc0YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a19809ec1ba1406cb51a92159e934947",
+      "statement": "native_bridge creates one AudioEngine per server context with a fixed 44100 Hz stereo format, and nativeDestroy destroys it only after raop_destroy so no decode() call can be in flight.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L125-L130",
+          "version": "repo-lines-v1:sha256:4fa45840fed66fffbe205b4fe7492813128f7a72e934089504a850dd8dd4c6ca:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk2N2RkYjQ0ZmQ3MzUzMzhmODFhZjBmMDQ0ZjM5ZTJmOGI3ZWJiNGU0YzY3NGY4ZmZjYjMxZDViMDg1M2NmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA3ODQ2OTYyOGQzNzljN2JlYWM2N2Q4NmZmY2QyZjYzNWJlMWRlOTc4ZTNlOWZiMjg5NzEwZjM2ZmM0YjAyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTZkNDdhNDVlYjlmMGNmMjQxYjA0ZjIxMTYxYjU4NjNkYTM1YmFkZDVjYmIwMjkzOWVlZmU0MGIxODZiOGU5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNThmMGJiYjIwZjk3NmQ0YmQ2NjM3MmM3ZDUwZDE1ZTc1OTgxNTg3MGZiYTVlMWUyNTk1MzJmMDU3ZjY2MWZkMyJ9"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L184-L201",
+          "version": "repo-lines-v1:sha256:7fead7a5600c4a5b3b43ec2ca3f636ac787861bd6811cb48a7e53bdd4b0e181e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhZmQ1ODk0MGU3NzBmNWI0M2YzN2QwYmFlMjA4NTg2MzI1MGM5ZTBiZDMyMDM0YWIzNTU5YjNiNWEzMTM4NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNGMyZjc3Njc2NmM4ODZmNWQ5YTQwODZmNzc0M2RmOWI4MDI0NjY4N2Q5YjI3NzQ3YWExYTlmMDA4NTMwNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyNzJmNWFmNWQ2YTZhY2Y2OGI1NDk2ODE5ODBkZTA0OGM4YzdhNTUwNmRhMGQzOTFjZjFhYzdkZmE5MDMwZGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d2c977d6977487d9ac9fce251e15b38",
+      "statement": "Decoder selection tries MediaCodec first (AAC prefers the in-process c2.android.inproc.aac.decoder, then the platform default) unless the codec's force-software flag is set, then falls back to an embedded FFmpeg decoder built with only alac and aac decoders; a failed decoder build is retried at most once per second so a transient failure does not mute the session.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/audio_decoder.h#L420-L460",
+          "version": "repo-lines-v1:sha256:3839f37642bb382168086d6835ea8a432fba0aacd5abba4aa9ef5544b1cc1664:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2NTIxZTUzM2NlZWQ5YmM2YjdjZTY3MzhmNDMzZmJlYzI3ODNmMzNhZTJmN2U2NDg2MmU1MzUwOTg3MTllNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViMmRmMTExZGEyMmY2ZGE4MzNiNmIwZDcxNTI0MDFkNWYwNTViMmZjYWVkODA2ZDcwN2VjNDQ3OWNlMzliMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjZWMxMTI3NDA3ZTUwYzllODdkNmI5MWZmN2RhZGI5YzE5NjdhYTcxYTdjMjU0OWQwNGUzNzdkYjU3YjA3NTEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.cpp#L142-L156",
+          "version": "repo-lines-v1:sha256:eb7bd36738d97cd3b856757982d6e588ee403f64c954ac725c05181cd0d27345:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NzI1MzZiMzkwZjU4ZjEwOGRkZTVmODc2MGNhMDhkZTcyNDgzOWMyOTQ2Yjk3OWYyNDBjNmZlZmJlNDhiNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhOWY4NmQyOGU3ODRmOWZkMzFmYjcyZDE1ZjYwY2JjZWFhZmRkNjY5Y2JkNWI2ZGE3ODg4YTAyMzMyMWViYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwNmM2MDkxNjk2ZDllMTgxY2M1ZDU1MmUzM2EyNTUxOTk2YTkxNTAwNjY5OGJjODg4MTAxYTllY2I2Yzc1NzYifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/cmake/BuildFFmpeg.cmake#L56-L56",
+          "version": "repo-lines-v1:sha256:25e61972c4847e79209a476955568b0bdaa60ffff90cf38e1683e292c40f210b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVlNjE5NzJjNDg0N2U3OTIwOWE0NzY5NTU1NjhiMGJkYWE2MGZmZmY5MGNmMzhlMTY4M2UyOTJjNDBmMjEwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVlNjE5NzJjNDg0N2U3OTIwOWE0NzY5NTU1NjhiMGJkYWE2MGZmZmY5MGNmMzhlMTY4M2UyOTJjNDBmMjEwYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2JhOWQ3YTVjMGE1YTIwMTg3OGFkMzI5ZmRlZDg5NWQ3MjVjYzNiY2I1ZGZkZDA2NjRjODBmNmY3MmM5MWFmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDZlMjM4MjkwZTk4ODU2NmMwNzNkMGNhZjVmMzdhYmRlNGU0ZTdkYjFjMjZjMmVkMDg4OTYyZjg1MjMwOTJjNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_87f1376db65e4c18892be28037b8f94f",
+      "statement": "Codec-specific data is synthesised locally from the announced samples-per-frame: ALAC gets a 36-byte alac atom cookie, AAC-LC a 2-byte ASC (960 vs 1024 variants), AAC-ELD a 4-byte ASC (512 vs 480 variants); a changed codec or spf causes the decoder to be rebuilt and the delay tracker re-anchored.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/audio_decoder.h#L134-L203",
+          "version": "repo-lines-v1:sha256:22cc69ca0a39945d5eeb2a6692b83370ceae21c424cf0fced2b56b8182f41a2c:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NDg1Y2VjMTRmNDRkMTdkZDkyYzUwZDU3ZGNiNDk2NTczYjllZTlkZjUwZmQ4ZThmNzdhNWU1YmQ1ZTQ5YTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmMTc3YzU1YjZmZjBlYzQ3OGJiNTJlNDg1NGE5MDhiOGEzOGFlMjJhODg3M2Q2YjE5YTQxZGUyMTUyMzM3ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0NmRhNjRkYWVkMzkxNjEwZmZiM2MwMmE0YzQyZDhlMjMzNjY1YmMzYWRhZjc5YjcxYzNkZDY4OGQ4MWEyMzQifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.cpp#L105-L109",
+          "version": "repo-lines-v1:sha256:6a74a78fc3b4eebbde716d23beb086a968b80c756e76d5e30df0236fd7f3cf61:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQ0MjNhNmQzMjVkNGIzOTg4NzhlZmRiOGMwYmZhZWQ4ODU4ZGMwOTdmMGQ2YzQ4OTQzODBlNDVkOWUxYWRlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmQxMjZkM2JlMmI3N2EzYjI3YWY5NjlkMzQ2OWMyNzg0YzAxYmIwZGZlMzM2YmE3ZDRhYjE3N2EyZDBjYmFhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGVjZDc1ZmVmZDliY2M5YTg0OTRlZmZlMjJhMDlhYWZiMDkxYThkYjYzZWVlOGIyYjIyYzE3YTViMzBmZTkyNyJ9"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.cpp#L142-L156",
+          "version": "repo-lines-v1:sha256:eb7bd36738d97cd3b856757982d6e588ee403f64c954ac725c05181cd0d27345:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NzI1MzZiMzkwZjU4ZjEwOGRkZTVmODc2MGNhMDhkZTcyNDgzOWMyOTQ2Yjk3OWYyNDBjNmZlZmJlNDhiNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhOWY4NmQyOGU3ODRmOWZkMzFmYjcyZDE1ZjYwY2JjZWFhZmRkNjY5Y2JkNWI2ZGE3ODg4YTAyMzMyMWViYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwNmM2MDkxNjk2ZDllMTgxY2M1ZDU1MmUzM2EyNTUxOTk2YTkxNTAwNjY5OGJjODg4MTAxYTllY2I2Yzc1NzYifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.cpp#L50-L56",
+          "version": "repo-lines-v1:sha256:0349767f2c7877515518a9deb1b5caa8a70edc143a46c0b4f20253fdbe0c0419:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDczZjU3M2E3NWJlYzM2NmU3ODIxZTgzNGJkNTllNzc4Zjk3ODY4MDhmZTY3YzBmMGY1ZDdjZWFlYjFlNTdmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjI3ODhiNmExZmQ0MjNmZGI2M2ViOTIzZTY1N2RhZmUwYmFhZDc5YzA0Y2JiNDJkYzA4ZjExODg5MjBmMTUzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDMzMGU2NzljYzI3MmVhMGRiYjQ2ZGM3ZTlmYmM2M2NjZjFjMzgxMzQ3MjBmZTdkMzljNDcwYmJkZTMzMmEzNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f5bf1fb81134874afc112415ef644c0",
+      "statement": "MediaCodecDecoder queues input on the caller thread and drains output on a dedicated thread (with an SPSC LatencyProbe for latency measurement), while FfmpegDecoder decodes synchronously and converts S16P/FLTP frames to interleaved int16 PCM; decode failures are non-critical and counted in decodeErrors.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/audio_decoder.h#L205-L267",
+          "version": "repo-lines-v1:sha256:0e77a0c635914c7bed38a3b30ba7c5e99d0dd082f19f1e916b95f9dcacf1b54e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNDUzNGM2M2RjNDAyZjg5NmIzMWYwYzY0YTdhODRlY2Y2YTMwOGVmODkzYmVhMGNlZTI2MzBmMDEzOWFhNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwYWJlMjkwZjFjMjgyYzA2NDQ0NGY2NmU1YzM4ZDZiNGNlNGYzZTg4NGE4MDRmMjU3MDkwNDI2ODQ2YTdkNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNGFmZjU4NmZhNTgwZDkxNGFhN2IwMTdlNWU0ZWM2MTVhYjJmYzhjNGE0MWQ4OTg1MzJmYWZmZDlhZDJlZWUifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/audio_decoder.h#L281-L383",
+          "version": "repo-lines-v1:sha256:11d1415b39281d38400fd59d3ef105b7414a2d1f9060fafdf8d823237db1ffca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2N2VlMDUzMWJlMTk3NzFjZDVlZWNkODkwMWE5Yzg3MmEyNzA2YjQ2YzM5OGRmOGIyMDc5MGE2YWI0NmE1YTQwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkZmFiNzEwZGRmNzg1OWU1NzU3NjRhOTEzYTAwMmM3NDU4NWZmYTcwMDE1MTBjYjg4MTFkYTgzZDJjZjc0YjM0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0MWEwMTY0NmMzOWU1MGQ2MDFmZTdjMzQ0YmY0YTZhMDI5MTM3NWUzNjY2NzQ2OGIxZmI1YmQ0ZDEyZmUzYzM0In0"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.cpp#L157-L158",
+          "version": "repo-lines-v1:sha256:a10f2737f5c0745c57083599ea50e59637a861b6e8e7c6e8e10d6310dc185fad:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjI4YTRhYWI2YjdjM2Y5ZDc3ZjIxODI1YzJmOWRhZTQ4MTQ4ZDMwZDdiYjNlM2I2NDkzOTQ5ZDg3Mjk2MmViNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFlOTExZGI4Nzk1OThhNzc2M2RlM2JlODIyNjNmYzI3OTUyNDA3MGRmYzI3MGNlZGU5ODFmMWI4NmY1Nzk2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWUyZGVjMzFmYTg4NWNlYjgyZWYzYTFhNDhjYjE2MDZiZDM5MjhkNTY0NDdhMzhhNWMxMTVlMDI0YTZlMTE4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWFmZTM1ZDY0MmU2YTczNDU0MDlmYjY2NDg0ZGE4MDRhYTdkMDFhYjhlNTcyZmQ5ZTI2ZjMyNjhiNzUxNTk3MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_55c341e83c1f4c10b47412a8fd7ce183",
+      "statement": "TimelineBuffer aligns decoded PCM to packet PTS: gaps above 10 ms are filled with silence, late/overlapping packets are dropped, gaps above 750 ms are treated as discontinuities and re-anchored, and PTS 0 (unsynced sender clock) bypasses timing logic.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/timeline_buffer.h#L221-L259",
+          "version": "repo-lines-v1:sha256:1b51204283b115158a6aa395b57e2332eda8e7575867b01455e0e01944747134:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMDE1NDEwZDhkZWIzM2ZmNjQ0MjI0OGM5YzZlODgxNTQxZWI2M2M1MzA2MjdkZDZkMjEwY2MyOTI5NTgxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmYzkzODgzYjE1YWU2NGUwMTAyNGRhN2EwMDIzYmYzNzU3M2JhYTM1ZGZlOTFiYWQ3MWViZmRkMTI1YWRiZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3MDcwMWNmOWQyMWE1ZTBmYjZlNjgyMGE0NzA0YmZiOGQ2ZTUxZmI5OWQ0OTU1MThlZmViMTc1YmIxMDRhMmYifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/timeline_buffer.h#L365-L371",
+          "version": "repo-lines-v1:sha256:6d9f0516a2b4c91970f9d80a99e92bbbaecf56273706408a2e00c5827073b42d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RkYTg3ZWY3ZWY4NzUzY2I1ODA4NzY0MGRkN2VmOTk0MWIzOGNhZDFiZTQzZGI4YzE0YzdiMGZlNzczZDQyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQyNDZlNWQyOTg0ZjMzMGQ0MWMxZDhkY2IxMzhiNzQ3OWZiYzA3YTk1OTg0ZGVmNDA2ZmU0MmVlODMwMWY4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODE2M2JkNTU2N2EwOTg5YmJjODMzN2E3MWFlY2MyYzk0OTBkNGZhODAxMGUyOWE1YzkyODk2ZjkyMGExMDliOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_403194b3d07c49d4bc39039114c648db",
+      "statement": "The jitter cushion is either fixed (static cushion above 0 ms) or tuned adaptively from a decaying histogram of packet arrival jitter at a configured percentile plus a margin of max(packet duration, Oboe buffer duration), clamped to 0-1000 ms.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/timeline_buffer.h#L76-L167",
+          "version": "repo-lines-v1:sha256:6cc41282e2fce325d47e6054e3a5e36525061488c31d5575faee05f2cf310820:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4OGEzYzU3OTQxNTY4MWZhNzdkNWQ1OTA4OTExNjUxYmU5MTgzZGZjZjk3ZTIyZDY3NTc1ZjdlN2U4YjFlZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyNThhOGMyNWU4YjMyMzAzY2I0NjdlNWQzYjhmYTgwY2ViZjliODMxYTdiYjM5ZGQ0N2NkNjk1ZjY1MjRjMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5Mjg2OGUyZThkYmU4ZTdkZDQ4ZjNmMzA4YmY4ODM2YzEyY2E4MmM4ZDExM2UyMWI5OGZiM2U5MGM4OGJmMTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_088cbe21a70e4ceaa1daf81e196f4c51",
+      "statement": "On the read side, TimelineBuffer primes (outputs silence) until the cushion fills, pads underruns with silence and restarts priming, and trims backlog only after it stays above max(2x cushion, 30 ms) for 2 s, at most every 2 s and not right after an underrun.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/timeline_buffer.h#L262-L316",
+          "version": "repo-lines-v1:sha256:7028747d48306bcea9cbe5d8e35b510f0274fcd9085dcbe7b82b49f3a8c6c902:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmY2RhM2MwMjU1MzU4YTQ1N2MyM2ZmNWU4Yjc2MjZjOTI2NWY0NDNhODYxNWJiNTNlOGU1OWI1ODhjOTY1YjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmYzY0MTE0MmZlMGRlYmQ3MWM5MzhlYTMzMjRlZWY0ODI2MzRiNzJhNjc1ZjRiN2ZhZjdkYzg3YzRkNTJmMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkNDY3ZmRlOTY4NDMxZWU2NmM0YjhmY2E4NzZmMDdkOGI1YzIxNWE5ZThiYjkxNWVjNDg0ZThmMzljNmIwZTAifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/timeline_buffer.h#L349-L371",
+          "version": "repo-lines-v1:sha256:1748d50a5ba42528d6679c3a8d5654ef8013651d3248a5767bf81af89af9583a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhMjkzMWFmNzM4MzE5OGUxNmQ3YjgwMDkzYWM5ODZkNTI3NWFmMmJjY2QwZTk1ZTY3OTI3ODQ4M2MwN2NmM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MjQ2ZTVkMjk4NGYzMzBkNDFjMWQ4ZGNiMTM4Yjc0NzlmYmMwN2E5NTk4NGRlZjQwNmZlNDJlZTgzMDFmOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3MmQwNTI4Njk0MmM5MDA2N2JkM2VlYmFiMmI3MDA4NGZhZTY2Zjk3OTRiNTU0YmVlMmU1OGZkNWE5ZDkxNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxNjNiZDU1NjdhMDk4OWJiYzgzMzdhNzFhZWNjMmM5NDkwZDRmYTgwMTBlMjlhNWM5Mjg5NmY5MjBhMTA5YjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fcb1470f008c41e984d84f5d245438ef",
+      "statement": "AudioOutput opens a shared-mode I16 Oboe stream; lowLatency selects LowLatency/Game versus PowerSaving/Media, and a zero oboeBufferFrames means two bursts in low-latency mode; the data callback pulls from the TimelineBuffer and applies the sender gain, and device-loss errors trigger a reopen that reprimes the timeline.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/audio_output.h#L118-L197",
+          "version": "repo-lines-v1:sha256:d9810a50530689e923a3122b5111fbe986a92e4649f812519180ad8fbef1b8f0:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlNjQ4NGI2MzY5YWVjNjE1MjEzZGQyZTc0YTJiYTY0NGQxNDViYWJjMTY1M2I1Yjg4Mzc1ZGRmZjQ2NGY2MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxOTkzZDA4NzMwOGY0YzNlMjY1MzQzMDMwMTYzZTk1NThhZDRmODBiMThjYWM0MjViY2FhOWQ1MmVmZTA3ZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjOTM0Mjg5OGQ4OWM0YmJlMjQzZmM2NjU1OGMwNzFlYWY4M2U3Yzg0OTBjZjEwY2ZiZDQ0MmU0ZGEyZDAwZDQifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/audio_output.h#L22-L54",
+          "version": "repo-lines-v1:sha256:e609ad0a7f8ef95ad619c9c1d5e24c4ad240969b73b7a914599694fcfab4527a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3YzY3MzEyYzdkZDYwNTUzYzhmZDJiNDVjOTFjN2RiYzczZTljYTBjMjMwM2M4NzMyOGM4ZDRiZGYwYjZhNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmMmY1ZDYyODE1MzMxYTgyMzk5Y2M0M2I0MTU3MDY3MWJjYTc5ZTU4MTdiMjdmOGE1ZTliMTZlY2U2N2JjZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5YzMyZTQ4MjAxZjAwNjVhOWJjMjk2Yjk5NWZlM2NmYTQ1YTYxMGI3NjA2ZDhmODMzZTcyZGM5NjU2NTNmNTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad9b502a73584c979ed5ad940bca5734",
+      "statement": "Configuration changes are applied lazily: configure() builds internals directly on first call, but later calls queue a pending config that the decode thread applies on the next packet by dropping the decoder and rebuilding timeline and output, restarting output only if running and preserving the client gain.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.cpp#L128-L140",
+          "version": "repo-lines-v1:sha256:10feec343abc374a76c7cb01a45ef66ad010de3e1964412cbec8add1a30c701b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNmMzMjgzODA4MzZmZGRhMmU1YWFkMzc2OWRlZmNhMTgzN2E4N2Y0MDMwMmQ4MTZjMjU3NDRiZTcyM2UyNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4NzAxYzYxNmE3YWMyZWZiMjk3NTdhYmEyM2NhODE4OGY5YmQ2ODNlYTg4ZTdmMzQ5YWQxMGYxYTNhOGM0ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyNmI1ZGZkNjhmZWI4NzY2YjcyMTA4NTg0NTBjNDc4Mzk5YjJlMzY1MWIwOGQzNWQ5ZjI1ZjQ2NmQ3M2NiOGIifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.cpp#L171-L179",
+          "version": "repo-lines-v1:sha256:81b18a26fcee028e8a4f9c4ea9198b0c4b8b8756220fb9885eaa2ec2033138b3:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTRkODRkNWRlOTEwYzdkY2YxNDMwNTIzMjY4YzE4NWViOWNhNDY5NDFlY2MwZTc2YzI3ZGNmNzc0ZGNhYTA5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODE2M2JkNTU2N2EwOTg5YmJjODMzN2E3MWFlY2MyYzk0OTBkNGZhODAxMGUyOWE1YzkyODk2ZjkyMGExMDliOSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.cpp#L62-L71",
+          "version": "repo-lines-v1:sha256:418bfbc1f5d07a2b713ddcf5bec9e5d19e884a53e57351187dd64cfbe2ed2a70:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmZTZiMmQzMDUwMjkyMzVhZmVmMmUyZDA1MDg0ZWM3ZGY3MzYzMmQyNmE5NGI2MjRiNmRkZmIzNGUxMDUyZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjNWI5NDk4OGUwOTg3MzJhNjgxNjFkN2EyMGRlNjFhNjdkOWVhYTc0MGIzYzFjODYwZGY4YWRhZDBlYzFhZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlM2Y5MDMwNmRlNTllNzgyZDBkOGZmMmJhZTE0ZjUyZGIzMGMxMGQxYjM1OGZjN2JhODJkNjIxMTdlYmUyMWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_902c53c90211435aacbc545ed21af03f",
+      "statement": "Engine lifecycle and threading: start() flushes and reprimes the timeline then opens output; pause() closes the Oboe stream while keeping the engine alive; mDecoder is decode-thread-only, mTimeline/mOutput are written under mRebuildLock, and destroy requires no concurrent or later decode calls.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.cpp#L186-L195",
+          "version": "repo-lines-v1:sha256:020fc03ff2767920df5e8f4b77f400debea6300763f2d7ac4896b63bdf572e89:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhZjIxN2VjZTQ5ZmE5NDdjYmRlY2JiYTAyNjAyNGM4MTA0NGU2YzRiMmNjZjgyMDRjZDlkZTAyODBlOWYyMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlYWE1NTQzODRjMmY0NTcyZDViMTY5NDJlZjFjMTQzZTk3MmQ2MjFiOWUwOTZiMTQzNGFjMjM2ZjJjYmU3ZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1OGIxNmUxNGY2ZGJlNTdjZTVkY2YyYWNjZDhkYzM4YmM2YjJiMmY3MTk1YjJjZWRmZDNhODE2NjUzMmUzOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5ZjM2MmU0NTQ1MmQ5Y2UyZDQ4NDE2MzQzMGEwOWRkMTYwOTM0N2YyNzg0Y2E3ZGFjODhjMzZkYjIzMWU0NGEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.cpp#L73-L97",
+          "version": "repo-lines-v1:sha256:6578b4176ba651e28cbafb42412135aa068279eb5926d9dde88c6484641263bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2MWJkYjViODM2ODhmYzkyOTgyNWM3MTI1NDA4ZmZmNDFjOGVjMTRiZTYwYjUxYzcyZTIzNTM0MWUyMjY4YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4MGVhYTY2ZTVlMzFjNjE1ODAyN2Q3NjQwYzdkYTRhMjNjNDhiNDM1NGQ1MWM1ZDk1YzExMDdkNDBhYTU2Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhNTFlMmMyMTg2Yzc0NTI1NDQ1ZmYzOWFlMmU5YzQ0MzVlNTA0MTA5M2NhNjIyMTlhYmUzNmQwNDM3ZjhiNjMifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.h#L36-L49",
+          "version": "repo-lines-v1:sha256:dd1b522906cac6667ec48d8b89a2e4228777db7a62ce1fad15941a437a41e973:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3NDY2NDQ0MjY4NzVmMGEyN2M2MWM4YmExMWUwOGZmMzIxZmY2ZTlhZDBjM2UyNzA5YTY5YTFiZjdhOWU2ZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZWQ5ZjdjYjVmMzk2ZDVmNzU3NmE0OGNkYWZhNDUzMWYxNzg2Yjc4MDYyZTkyYTIwMTNhMThjZWM0ZWRiN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyYjYzN2VlNzkyY2UyNTIyZDQ0YzQyYzAyYzkxODFhZDNhNzA1NWYzNzQwYjIxYmQyNGMwY2QwMGQzMTY4ZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjOTNiZGUwNTZhMTk5OGY5Y2Y5ODc1NGYwOTcyMDIxMTI0ZTFiYzU3ZmE5MmVlNGM3YzNjM2E2MWYwN2Y5M2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ccab83fa2cf848368dfd87682a91e178",
+      "statement": "Kotlin AudioConfig mirrors the native config; readAudioConfig derives it from preferences (auto buffer gives cushion 0, adaptive step indexes percentiles 80/85/90/95/99 with default 95), and AirPlayService applies changes via a 500 ms-debounced flow to AudioRenderer.updateConfig.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/Prefs.kt#L59-L96",
+          "version": "repo-lines-v1:sha256:0d55f3a689f4914dba789a7e27d07940b6202fbf1479b25ba1957bda875f5cf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZTkwMDcwMzNhMWU2M2EwMTQwODU2YmVlZmNmYjYzYmQ2OWE0NzQyNWZiOWRlYTEwMjhjNGMwNzAzMzkxNGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwZTIzNjQ0MjBkMDI2MGZhMDZlNmYyZGFmMmE5MWM5YjVlNzViNTNhZjU4N2Y4NzFiN2E2YjBjYThhMDRkNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExMjhiYjBlMGE5NTNlNTc0ZGQzNWEwZjcwMTFkNDZiZWZiZTg5ZDk2MWNjMWRhMDljNzAxMGFhMDAwMWQzODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzMTk1ZGUzZTI2NWI2ZWVhYmY5NmQzNWI4NTY1YTE4ZDQyMmYyMTczMzY5ZTdlNmYxNjQyMDk2ODIwZjVhMWIifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AudioConfig.kt#L7-L16",
+          "version": "repo-lines-v1:sha256:d86cfc094e50edc1f2fee3d595108220abe407321f1b20110eda5e8a44d3b189:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkN2QxZDAzMjg1YmY2YTM2NjI5NjY4MTA4OGFmODdkNDhmZjJjZTAyOTNmYTM3MjMyNmZiN2UxYTUxN2I1ZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjNWUwZjNmZjUzYWM5ZDE5MmYxMmQyMmU5NTcwNzhjYTBkMGJlZGRhZGY3ZGVkNWRkNTk2Nzk2YWY5MmQzZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L340-L344",
+          "version": "repo-lines-v1:sha256:183ac89207c4d80d427990592a4483f6b8dc69518045d5c0147ddb1b2d389ee3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI1OWFmMGFlMjFhODk2MDFkNTk0ZDQ5YTA2OTMzZTViMTU0NWJjOTYyN2E0YzRkYWFlYzAzYzlhNmQwYTE0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2VkNjZiMzhlNjZlMWI3MDNkYWI1YTE0YTUxZGMzMjkwYWQwYTJjZWM0ODBlYzI2MmYyMzZjNmY0NGM1MzJmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTRiOGQxMTUxYmUwMjQyYjAxNmQxZWU5MTY1ODY5MzQ5MjE5ZGY1ZDc0NjZhNzQwOTBhZTM2ZDI4M2M3MDJjNyJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AudioPrefs.kt#L10-L21",
+          "version": "repo-lines-v1:sha256:c09dae572b1798af06fe23fbb83461dd63c16da74ad40c8269a0214e4ecc8f3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ODE1NjIxMDFhYmQ1YTE0ZWRiZDFlYjk3Yjg5ZWMyZDI0MDA2MjRiYjViYTI2MWZmMjBiZjM5YTA1Y2NiZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNGI5NjliMDBjMzNhYmM3ODAyNjg3MDhlNmI2M2E2N2E3YmM4ZjMzOGIwYjgwMWQ2YTMxZjA4NjFiOTc5YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NWNiODhiNjljOGY5OTk0OGU2NmNkYjkyM2MxNGI1M2Y0MTQ2NDYwZjMzZTViNDU5ZDEwN2NjZWQyMjRjZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c298180844f2426592997e3143f4adbb",
+      "statement": "Preference defaults differ from the bare AudioConfig data class defaults for forceSwAlac (pref true, class false) and lowLatency (pref false, class true), despite a comment saying they must match.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/Prefs.kt#L84-L96",
+          "version": "repo-lines-v1:sha256:c7625051a5b20c39cab7446f67c920c2ac4461cc363c83c11a5daa95ee134262:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNWJhY2ZhYzllYWJkNzQ2NDQ2NzEwNTk0MDRjMGE5MWMxNDFiYmQyYzkzOWVkNWQ0NTAzYzMxNDlkNTQzNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwZTIzNjQ0MjBkMDI2MGZhMDZlNmYyZGFmMmE5MWM5YjVlNzViNTNhZjU4N2Y4NzFiN2E2YjBjYThhMDRkNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2ZDdiNDk5ZTg0OTBlM2MyZTAwNDgyNGU3YmM2NTg4MDAzZmExMWI1YWQ1ZTVmYjViMGQ0YjdhZGRkNDAyMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzMTk1ZGUzZTI2NWI2ZWVhYmY5NmQzNWI4NTY1YTE4ZDQyMmYyMTczMzY5ZTdlNmYxNjQyMDk2ODIwZjVhMWIifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AudioConfig.kt#L3-L14",
+          "version": "repo-lines-v1:sha256:dc5aaa0a62fc79c1d5408422b1d2d6c28b72d4d2793283e2ba80241dcc5a74eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5NDg1M2MzMzYzYmZkNDU4YWQ4NTdkYTgzMTNlMTcyMmJhNzUxZDgzMDllNTNhMmMzODM2ODJmODc3YzM5YmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4MzBjOGI1ZGY1ZWZlZWUzOWFhYWU4ZTNjNzFiZWJhNWZiY2Y5MzBjOWM1YjkyOGNlYWVmNmJhNGY0ZTExMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkZWVjZTRjY2ZkZWQxODMwMjNkYjRmMmJiYjNhNDY3ZTZmNjY3Y2Y0YjA2NjI3YTg0YzIyOWZiMmRmZTA5N2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ff42563878e4091a8b3bb6502f0b45e",
+      "statement": "AudioRenderer is a synchronized Kotlin wrapper around the native handle: attachEngine pushes config and gain, start/stop map to native start/pause, setFormat updates the codec label and native format, and AirPlayService calls start and setFormat on each audio format announcement and stop when the last client disconnects.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AudioRenderer.kt#L7-L62",
+          "version": "repo-lines-v1:sha256:64ca29fca87a8e013689197a7e5d4b3a4fe853d4e866cce8971792dc6e717c17:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2Y2M4Yjg0YmJkZjFlOTg2N2I4N2JmZDllYmJmY2QwY2YwYzY3Y2MzZmIyYmVlMjFhMTQyNGEwODFlNzg1NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0ZmE3MjFjMjg1OTg3Y2I4MzFiNTc0MTM3ZTdhZWNkZjljZjM0MzE2NzliMmE2NmM4MmZhMmZiZjA5ZTJmNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlZDQ2ZWNiNTgwM2NmNTgzZjliNTI1NzEzYjNkZGNjNGViNjhiM2ViM2UzYTkwY2QwZGVlNjU5NWI1MzBmZGMifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AudioRenderer.kt#L89-L95",
+          "version": "repo-lines-v1:sha256:e9a579e2b96079a3122efcc6736d545a735cb018d888594eacd11d7864e446bc:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjExODZjYmQwZjJlMWU3MmFjMGNiN2IwMGY4MmJjOGMxOTQ4N2JiNGJmODFmYWQzMmEyNDFkNDcxNzY3MGUxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTM1NGYxNzFkNTA5ZDIxNjg5ZDU1ZWU5NzJkNDFhYWM4YTM4ODQyN2ZkNzcxY2UzZmVmOGYzNGU1OTg1ZjBkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGM5NjMwNDYxYjk5OTk3NmJkZDBmNTBmYzRiOTVkZjI0ZWViYWExYzg3MWM4ZDNmYjdkMjBlYjFhYmQyYjEyMSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L701-L712",
+          "version": "repo-lines-v1:sha256:164b8c5f598b9600e9766ffba77c40666525a4c7960afd76b86fb7f448a67e85:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5ZmM3MDZjNmM3ZWI1ZGM2ZThiYWE1NThjZGVjNTY0ZWRiNGNiOWFiZGE1MDlhZTM2YWQ3ZTUzODgxMzgzYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmNzVkOTgwMjUzMjVjMGI2ODRjMjA0MjE2ZmQ4YTEyYmE2MTY2ZGFjNWZjYWJiYzk3YTlhZjY3ODY2ODc2MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3ZWFmZWU1ODc4MzhhZjZkZmM4NmUxMzNmMDgyMWM4M2U1ZTRmMTg1NGMxZTRjMWQzNmJkMDAwYTdlMDUxMzAifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L826-L834",
+          "version": "repo-lines-v1:sha256:4b82f57128d08f132cc33ef6e2b5c5422596530053215e32dd01c57ad5fb0a2a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY2MWRjOGQ1YTZjMWE1Yjg1YWIxYzAwYmMxNTVhOTA3Mjg1OGNjZGU1OWM4ZDQ5OTk1NGQ1YzBlMDk1ZGE4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODVmZjEwYWFlYjBkYWViNGUxMjFhNjZiYThhYjFmNjJmYWE3MGNhNDM4ZTY0ODg5NmMxM2I0YmU0MjdiY2IwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGM4OGZjNjQyOGEzMmEwYTE0M2M2ZWNlYjIxMzY2NzhiN2M1ZTc4MGFhNWVhNmIwYzU5MDk5OGQ2YzQyYWRlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWE0ODkwNWZmNWFjNzc0YjcyYWFmOTY0ODlhZWU4NWE0ZWQ2NWNmMzVhNDQ2NjVmZjc4ZmY1YjU0N2M0Njk3OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cff88f3b96e44cddb355d0d6c0562f04",
+      "statement": "Before native init, AirPlayService passes the AudioManager output sample rate and frames-per-buffer to Oboe as default stream values, which only matters for the OpenSL ES backend on pre-AAudio devices.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.cpp#L229-L233",
+          "version": "repo-lines-v1:sha256:79bf770ece6a1fcc460cd8b9f83ef6a7b781389506240e9129ee62291bea098e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdlNGFiNTVlOGM4YTA3MjkzYzcwMmQ1M2U5YTE5MDE2NjQ4YjY0NzhiMWJmM2JjYTE2MzY2ZWQyODdhMWQyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjc2ZmRkNjYyYjY5ODNjZmI1OTlkMTI2YzgyOWZhMjZkMzVlZjQyOTc2Mjc5ZDliZTQxNTFkNzNiNTY1OGI0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWYwZjJmMTRkZDQ3ZjhmZmJkOWViN2VhZDE4YmQzMDNiYmQxYmFjZjIxNTFiNWIwZjJmZGE5OTcxOTIwZTdhYSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.h#L18-L23",
+          "version": "repo-lines-v1:sha256:7730256dafc362064c7952366d8a0c240ab987f0c9f60451312a8acbabc20a64:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjExNWI2YmQwZTYzNTkxZWVmMTA3YjU3NTU5NjdlNDNjYmE2YTUwOWRjM2NkNDFmZGYyYzE4NDQxNzU0NzllMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjM1NDQ2NjYxMzg0ZTlhZDY2NjBlNWY4NTdiNGE2NzgyMTc3NGVhN2I2ZDI4ODg0Y2JlMTE0ZWNjZTY1MGUxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzFmMGM1MTA0MDFhYTczNWY0MzdlY2FjMWNlYjgzNWNiNjNkNTc4ZjA3Y2MyYTdhYjY3NTk2NTk5Yzc0OTIwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTM2MzZhNDcxZTg4NWVlZTQ5YTg5YTIwMzU5NmFhY2NlYzBkZmEwMDg1MjM3MDVhYjYzZTk5YTQwZGExOGQ5MCJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L392-L400",
+          "version": "repo-lines-v1:sha256:65e143579e7e2d4fd91525b2631633b7969f66e518c76f97d33bc32703ad8c80:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODJmMTViMGJjNTU5ZWQxMmRhZjUxMjkxMzRkNzU3ZDg5NDcyNGQxOTMxYmVlZWUwZTM2NGNjMDg5ZTI0YzgyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY3N2RkY2UxOTVmMWJhZjkwNjk1ZDdiNTVjOGY1NzcwNGM4NTQ5YjBmMTc1YzYwNDNhMzZiNmFhYTFmNWUxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTkwOTA1YmJjYzk1ODk1MGI2ODBiNGZmMGU4NjBmN2Y4MmUxMTI2YWY5MmQ2YjczNzk1MGEwNjM0NDE0ZGUyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTU5YmExYjQ5YThjMDdlYTdkOTk2MmZhNmZlZTY3MWZhYTE1OGY5NGZkNDJjZTA0Y2MwZmQyNTliNWRlNDQyZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc2c0ce46316475395d6dc34af996ed4",
+      "statement": "Diagnostics are exported as a packed 38-byte AudioDebugData struct copied non-blockingly into a direct ByteBuffer, and AudioRenderer.audioDebug must read the fields in exactly the same order and widths.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.cpp#L111-L125",
+          "version": "repo-lines-v1:sha256:a6df5ab46e178f4fd2a3237b1b9629f011f441d8789dbf757ca557478225aef3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NzA3Zjk1ZWU1MGU3MmI3NDlhY2NhMjI0YWNhZDVhNGFiMjg1MWY4NGZkODg2NTY5NmFhMTU2MjY3YTRmZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5OWFhM2M4OTIwZjQ2NzBmN2Y3MjgwYTlhMjdkYWQ5NmZlYzBmODVhZmMwYjQyZGI4NDk1YTY4NTM1Y2ZjNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViMWU4NDU3NTlhZTg3YWFkMmQzOGQ0NGQ4MmJlMTc1M2ZkNjQyZDM4MDM0YWJmZWFiOTM2ZjcxZmY3NGYzY2YifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.cpp#L21-L31",
+          "version": "repo-lines-v1:sha256:2536d9b80731a56989627603a85bb4cb22eb8fc35214c9d7e88be2b2e03a71cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MzI3NzVlZWU3NzAwMThkYjdkNzlkMDM1YTAxNjMwMTVhMDE2ZGUxN2ViYmY4ODg0OTAyZWM2ZDFkOWZjZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyM2ViOThkZDFjY2RhNTMyMThhOGZkN2Y2MzZiMDY1OTE3YjQwOTRkZWM1NmE5ZmRiNDYyMDJkZDE4NmNlNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyYjQ1NzFkNzc3NTU0NGFhOThkZGM0NDgzYTUyODQxN2JlYzc3YzIxNDZhYjYzZDBjNzE3YzllNmVmODRhMTcifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AudioRenderer.kt#L64-L87",
+          "version": "repo-lines-v1:sha256:685b6bb689a5c26471cc174e2c963ebfab9b7c06c66e47c43b2262618c38641f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0NWU0NDNlNDgzOTRjYzI5N2UzZWFjZjU4MWU5NzliMDViZDdiMGIwN2U3NjQ5NzVhZTMzYzRiMmVhZDNmY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyYTA0NTA0MjU1YmQ2YmI4ZjJkNDNmMzkzNmQ3ZTg3ZWJhYmEyZGRhZjI3NWVmOWFmMjNmZWExMDFiN2FlMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmY2M5YzczMDM2ODc1OTVhNzcxNTJiNDE1ZDliZmQ1MGE5NjExYzQ4YzRlNDQzZDkyZjlmNGM5N2MyZDlhMmUifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AudioRenderer.kt#L97-L99",
+          "version": "repo-lines-v1:sha256:089624e597828fe9d44e907c41c66956c0b91a6ce9d7cadbca5389eb6734d2b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYzMzAyN2JjMjBiNWJjYzRiMTM5MGI2MzZiMmFjYThiMDg1M2JmNTAyMDRiMDIwOWExN2I4ZjQ4NDA3Yzc4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE1ZmNiMDYwOGY3MzAxMjdjMDYzYzkwYmJkNWZkNjIyMGQ0ZWI2ZTVlZGMzNzAyNWRjMDVmNWM4NDVkZmIxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGNjODc1MDM1MTBmNmFjOWZjOGFjYTU3OGUwMDQ3MWNmMDk0M2U2YTkxYzY2MWM0YWVjMmEzMDAzM2E4ZjEwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzlkNWJjZGMwMjQ2NmNjMzlhYTA5MzIyOWNkYzRiMzkyMzU3OGJkMTNhODhjMDE2NTZiMTQyY2I4NzlhZmZjOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_021f5f8803a8474b95400bf635e5c16a",
+      "statement": "The sender volume is applied as a linear output gain in the Oboe callback; with SYNC_CLIENT_VOLUME on the gain stays at 1.0 and system volume follows the sender, otherwise gain follows the sender volume, and the same gain is applied to the video player.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/audio_output.h#L31-L42",
+          "version": "repo-lines-v1:sha256:206a66a3c49c20a8a6c4420bebede9ff26e06c5ba717177ced2ee3fd5e67e39e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MDE0M2QxMDRjNWM5YzRlM2E1YzkxODdmOWVmYzU2YmUyZDVlZmRiN2ZiMTQ4MTI2ZGFkNzcxMWEyNTcyMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1NWEwNDBjNzhlZTMxOWQ4ZjZiZDc2N2I2MTgzNzBkYThjMmVmZjIyZjllMmRhMjk4MmQ1ODI2YjZiNTU1Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0ZjNjMWMzMTlhNjk3Y2IwMDEzMmNmM2JkZDdiNjkyMmVkYmVjODIwOTAyOTVmNGEyODA4MTMwYmJjODQ3ZDcifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/Prefs.kt#L98-L99",
+          "version": "repo-lines-v1:sha256:08766e4e9954feba0ca0906edcbfbbe65e47bc7cf5486b21fa54b38b4c966e64:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2VlYTA0MjVlMWE4YTAxNzVjMGI3MWJlZGY1MDI1OGIwOGI0ZWU4ZGI3NjQ5ZmYwM2VjNDBkZjRmOTQ1OWE0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWMzY2I2ZmI0NWRmODhjNjg0MmQ2NzEzNGExMjFjMzI4ZDVlN2RhNDQ3YTA1YWY2NDUwMmE0ZjQyYjFlZjJkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjA3YjhmYWNmZjBlNzQ2MTE5NDgxNDllZWU2YTJjY2NmN2NiNDhmMzgzM2Q1NmE0M2JjOTcxYjIzMzUxM2I3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGI2NmU3NTRiNTQ2ZDViZmYxM2FhYzcxODBhOWIyNWUyNDNlNTFmOGU4ZDEzMDM0M2JjYjUwNjcxMzgwNzNiMSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L755-L776",
+          "version": "repo-lines-v1:sha256:4c2e304327d015a7c6f67a3a36aca7f149d2d8590d30b8e6bffabccc8bf343e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ODgxMGE3NWE3MWUxYTQ1NmJmMWFlYWEyOTE3MTc3OWQyZTM0ZjI4M2UyYTRkZTRiNmVhZWY0Y2IwYWJmOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxZDk3NjI3M2U5MGM0ZjA4NGJmZmYwNzhjMTJmZDBhYTE3MmIxMTY5YThmYmMzYTBkOTVhYzMwYmQ1MTNmMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlNDU1OTNlNDI3ZTg2YWJhY2M0NmU1MTEzYmNmM2QxNGQ4NjY2MDA0MGQ1ZWRjYTFmMDAxOGMyMTIzZDhiNWMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-21T08:15:36.132Z"
+  }
+}

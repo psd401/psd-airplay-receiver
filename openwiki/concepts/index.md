@@ -1,0 +1,7 @@
+# Files
+
+- [Connection Logging and FERPA Privacy](connection-logging-and-privacy.md) - How PsdConnectionLog turns filtered UxPlay debug logs into one psd-airplay summary line per sender connection (with per-step RTSP timings) plus fail lines, and the invariant that a device name never reaches any log.
+- [AirPlay Device Naming](device-naming.md) - How PsdName picks the AirPlay name a panel advertises. The order is typed name, persist.psd.room_name, Settings.Global psd_room_name, PSD-<serial>, PSD-<wlan0 MAC>, then the upstream default. It also covers the rules for each step and the tests that pin them.
+- [Legacy Pairing Feature Bit 27](legacy-pairing-switch.md) - How the PSD-fork system property persist.psd401.airplay.legacy_pairing=0 clears AirPlay feature bit 27 ("supports legacy pairing"), how Require PIN overrides it, and how the decision reaches the native DNS-SD feature mask through nativeSetFeature.
+- [PSD Fork Customizations](psd-fork-customizations.md) - Catalog of the PSD401-specific additions to the upstream android-airplay-server (PsdName, PsdLaunch, PsdPairing, PsdBoot, PsdConnectionLog, the native log filter and UxPlay patches), with their invariants and the exact points where they hook into upstream code.
+- [Settings and Prefs](settings-and-prefs.md) - How the typed Prefs registry, the "settings" SharedPreferences file, the DUMP-protected SettingsReceiver ADB interface and the Settings screen share one validated store, and how changes reach the service, renderers and native AirPlay engine.

@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b684ebf0587d773ed3bafe1e1ddd6940bb88e1a532cd4fd19da755f17b915668",
+  "claims": [
+    {
+      "id": "claim_a099d85560804fca823202e5af5fd735",
+      "statement": "The native layer keeps UxPlay at LOGGER_DEBUG so each request can be timed, but its logcat sink (tag AirPlayNative) still receives only error-level messages, because debug dumps carry the sender's device name; every message is separately passed to android_callbacks_forward_log.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L41-L54",
+          "version": "repo-lines-v1:sha256:b188a2a011b124793165dd3b93b0ccba0acf5a7f741d417bdeddb53e6b84f0ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExNGRmZDIzOWEyOTc0NTMxOGNjMGQ4MmZmZDgyMDkxZmIxNjc5MTJkNWU0NTNmNDQxOTEzOTc3ZTU5MjEwZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3OWE0YjU3MjQ1MmQxNDM5MGEzMmZiYmE5MGQ0NTE1N2QzNTRiM2I2OTIwYjA4M2RhZWI0ZWUxZjNhMWYwMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0NjMwOTc0YmY3MTUyMWVkYjU2Y2I3MzJlZTJhNzM1MWE2N2Y2ZWRlNTU1YzBiNDVhYTdiYTc4NjliM2EyNzkifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L85-L86",
+          "version": "repo-lines-v1:sha256:2f47d0d890a63acbdad28ee564a1a6c81ad84c54911e02fc1dd8f7eb567b772d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZkYWUyZTY4MjEzYzU4NmQ2ZmY3ZTYwZDE2ZDZmYmM5NGE1NGFiNmEwMGYxZWI1ZGViMTk4MTg4ZDg2MjMwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGU2ZTlhY2JlNDRlMjMxMzQ2ZmRmZTQ5ZWMzNTRjNDhmMmU2NjhiMzFlYzc4MDQyYWEwYWFiMjAyM2ZmNmQzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzZlYmE4MjljMWM5NDQyZjI0MDliMmI0NmM1MzUyNjYzNDhjYTZiZWNlYTZjZjJkMTE5MGQxNjc0ZjM1YmVhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzI3MzA2NGU4ZjMyY2E1MzAzYzNiNDJkMDA1OGIzNmQxOGFmMDJmZjE1OGY4M2QyOGYzNGU4OGNhM2Q1NDY3YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_de639c16db6d4262bead3cc31297194b",
+      "statement": "android_callbacks_forward_log forwards a UxPlay log line to Kotlin only if it is error-level or worse, starts with one of a fixed whitelist of prefixes, or is a raop_ntp receive timeout line; it truncates to the first line (256 bytes) and replaces non-printable/non-ASCII bytes with '?', and attaches/detaches the JNI thread only when needed.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L106-L153",
+          "version": "repo-lines-v1:sha256:a0893950f29e37217cc70f7d34600441aadc99280f7ade01534af6a9919270f6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MjMxMDJmNDA3YjQ5ZTM4ZjI1NGNlOWFiZDliMjMwZDAyYzY2MjZlNDJmOGU1OThlNjAzMjNhNGM0Njg2MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjNzdhNzJkOGE4MTQ5ZDQ4ZDMyY2M5ZTlhZWJmMGU0NTI2ZDhkZTM4Y2E5MGZjZjhlMmI3OWRkNzZhM2MwMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkYWQ3MDRjNzNiMGZhNmUxZjNiZDFiY2E1ODA4ODczNGQxYmUxZTE5N2Q3YzU5ZmNkYmM3ZWU3ZWVhZjA1OGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c500e2e50a8d4417a191499bbaeb3005",
+      "statement": "The report_client_request callback at SETUP receives device id, model and device name from UxPlay but discards everything except the ASCII-sanitised model, which it passes to Kotlin via onClientModel; it does not modify admit.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L345-L364",
+          "version": "repo-lines-v1:sha256:21833ba7be1003c604c94275c48fe0cf15c5a7367c73f793c0bf251c54b1409e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMjA4MDk0YjI5YzkxZTc4NDI1ZmU5YjU2NTA3YjkyNjQ0ZWJhNDgzZDE5OWRjOWQ2YjUxYzIwY2UwMzkwYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkY2JmY2I4NDhjNmQxZWQ3ZGMxNDRhNzBkYWRhYmFjODY2YzQ3NWM0M2YyYzViNzRmNjNmMWNmNGZjN2FiNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyNTVkNGU2ZWQ3MDRlOGI5ZmJhMDNkNzY0MWVmMzE4ZDAzZWUwNDBmNGVmODZlODY5Y2ExMjhkYjJhYjBhYTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd3f49010e344a478445468108b8d44b",
+      "statement": "AirPlayService owns a single PsdConnectionLog, feeds it from onNativeLog, onClientModel, onConnectionReset and onVideoData (while wantsVideoFrame) using SystemClock.elapsedRealtime(), and writes the returned lines with Log.i under the tag psd-airplay.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L196-L200",
+          "version": "repo-lines-v1:sha256:c35ddd37c2890943d66d8d171695a20fcf178a3e52d70d4343fe0316d012f758:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTAwYzlhMmZmYzliMmRjODc4OWQ2NjAyZTI3OTY3ODk3ODM4ZTkyYzQyZDZmM2JjYzJhMDcwNTA2YTc2MWI1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWYzN2E1ZTBkZGI4NzhiOTYxZGMwYWZkYmUzOGQ0OThjYTcyZTM4M2ZjYWRjOWE2YWM4MDA3N2Q2MDc2MzY3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDA2YjRiMjNkNmY3NmIxNzNkN2M5MWY1ZDE0OTY4NmU1NWEyMWYyNmJmMmYzNzYyOWU2YTExZWJmZjY1MGY4OSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L661-L669",
+          "version": "repo-lines-v1:sha256:eba2fb8d6d4de0b4800bd960176848e7c30f2a320c223174797cf670db4123e0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBhOWZmOWJhZDgxMTM4MzY4MzY2MmY1MzJmZThhYjEwYWQyOTM5MjMwNmI1OGM3MTM4Y2NkNmY5YzI3YWZjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc1NzdhODc4NmM3ZDZiZjAxYzM1OTBlODZiZTU3NTA3YTE1NTBjMmQ1YTgzYjg3NDFmMGVjMmYxMGMxYjFhNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTZmYzJhMzc5ZWUwN2Q2N2EyNzE5NjlhZTBhMTAzY2U5NGFmZWEwZmIxZDhhMzhiMjc1ZDE4ZjhiNTgzNmVkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2NhODE4MTY5MmEwY2FhZmQ4YzJlNmVhNGEwMTNmODMxMDFjZTU4ODk2NjIyOTk4NDY3ZjEyM2I3NzZmZjZiOSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L858-L861",
+          "version": "repo-lines-v1:sha256:a8e425f93cd93ae1af487854bf3be7c47e305aa63b48880e42ea0233f848ea64:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ1MzM3NzA0NzhlYjExMTlmYTk4YzU3ZDMzYTcyMGE1ZTI4YmI5OGFlNGZmYzY0Zjk5Yzg4NzY2MWVmZjQ5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzI3ZDk0MWQ0OGNjYzNkMWQyOTNjN2Q2MWNkZjFlY2EzNjBjOWE0NDc5ZTdkNDdmZWY4N2RlMTU3NTQ3MGNlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmY2OGI1NjhlZWUwZjA3NzQ2MTAyOWE5YTBjMmE1ZmM4ODlkYzE5MWQ5NDIzNzIzZWQyODFhYTQ2Yjc3YzcyMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_56a581da7a894978a43d13d0ceeb6c89",
+      "statement": "PsdConnectionLog tracks connections by socket, creating a record at 'Remote:' (skipping loopback peers used by the HLS player, closing a reused socket's old record with end=unknown, evicting the oldest at 32 connections with end=evicted), counts requests and the max gap, and timestamps the first occurrence of each step (info, pair_setup, pair_verify, fp_setup, setup, record); SETUP marks the stream socket and requests a first video frame.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdConnectionLog.kt#L98-L134",
+          "version": "repo-lines-v1:sha256:f1c703922ddda2d220a4b59147853a6fa5b46e5fe0fbc217507f077057f91129:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMGJjNTA5NzYzYWVhOGEzNDE0Mjc2ODRkZTI1MmZjY2ViYzVmZGQ5NzJlYjYyNjNmMjkzNGI0OWM1ZmUyNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0ZGFmOWM3ZWIzZDUyYjQ5ZGM4M2M5MTE1NzFjZDFhMGY3NjU0ZjgxYWFlMjBiNTQzMmVkZDM1NWQ1NTY3M2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzMzI3M2RiZjdmODUyN2NiZTFkNjIyZTU1YWY2Y2NjNDIwOWVmNWVjOTJiNDg1ZmEzZTIzN2ZlYmJmMmU3MDUifQ"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdConnectionLogTest.kt#L136-L164",
+          "version": "repo-lines-v1:sha256:dd671504e376458b6a4e613344e0b7c17011386edb7c816b273a730d45ceb57a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NjZjNTk2Zjg4ZTBhMjY2ODkzNmZkMWFhNmRlYWQ1MjU5Y2IxYjdmZWRhZjJmZWQ3Y2YyNzkwMGJmY2E3MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlN2MzNGJlMzdiYTU3NThiZmVhMzIwOWFlZTA4ZDBkNDZiNjIwYmJiNDkwYzA3MmFkZDZjZWRiMzVjY2UzZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhNmEzNWY5NDliNTI5NzhlNWNlYTE5N2JiNjI4ZTBlYmQ1M2EzMDEwNGM4YzE3NjE0ZWJlY2Q2Mzk0YmY1MmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b56c06aa7c24f0f8a83aac8d3a9e604",
+      "statement": "PsdConnectionLog emits exactly one conn summary line per connection when it is removed (nothing while open), with step times measured from the first request, first_req_ms from accept, '-' for steps that never occurred, and an end reason chosen from a recorded reason, then a close fallback, then teardown or closed.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdConnectionLog.kt#L143-L163",
+          "version": "repo-lines-v1:sha256:6a1ba7a32efefaf51461856edaa119f1a1b1a30b514c2d73ec50a1b1885db19c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5NTdjYWY0Yjg4NGQyZGYzNDVlZDVhMjVmZGEyYjJlZjQ1ZDIxZDc5YWVkZWMzOGFkNThlNmY4NWFkZDM3MzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhNmQ2ZjA4ZTM0N2FhZGQ3OWU5NWQxZmNjMDQzNzhmNDYzZDhlZGE4MjgyNDc0NjYzYjM4MTg2ZDVjYTQyMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3YzUxZmJjOGRiZmU5N2FjNTk5ZDI4OTVjNDIxNTFlODFhYWYyNDE1MjNiNmYzZTI3NjlmNTFlZjdmMTMyZjQifQ"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdConnectionLogTest.kt#L49-L72",
+          "version": "repo-lines-v1:sha256:ff90fd29ea9962f0457ffc88990f4edaf9c1c5f16d824297134b941726db2237:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOWYwYTE3YzJhNmFiYmNiMmY2ZjUzNTEyOTk3ZTdkN2RmZDhhYTZlMmU4MWJkODQ5YzMxMzMwZjZkNTc3YWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiZmFlZDk4MGY5NTMyNjNlZjFhZDBkYWEzZjM4YjRjOGVmYTIyMTJkMzNhYzc2MWJlM2ZjNzkyNzdmMDM1ZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlNDk3OWRiMmMzYWY4MzFlNmI0MDJlNDBhMWRkMTYxOGMxYjMwZjVmYmE4OTE1NmI1Y2EyMjRmNGFkMjk5YmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_38a0c402781e4160bf518f2b61d3916f",
+      "statement": "Failures are logged immediately as fail lines (client IP, ms since accept, reason) and bump the connection's error count and end reason: recv error, dead-connection timeout, busy rejection, connection reset on the stream socket, or any error-level UxPlay line; with no matching connection the line uses client=- without at_ms.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdConnectionLog.kt#L136-L141",
+          "version": "repo-lines-v1:sha256:7ab3dd875ca9ad735bde32110b07c60bb17a9da9b73a65eaebb0ffd3057cbd67:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjI3Nzk2ODFmYThhZjM0NTg2NjFkNjM4YmJmNDg1ZDJjY2U5OWFlNDdiMDdhMWE5NTczNmRjZTJhNDk0NjJlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGJhMWYwZDllNjgzMTRmODM2Y2VkMmJkZDJhZmU2NDU5ZDNlOGIwZDI5MjA3NjYxNTIzMzA1NWNhMGY5YTgwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmFiYzNkZmZmODNiOTRiMWZhOWU5ODgwM2I5ZjVmMWI4MDE5NGIwMGNiOTI4Y2U1MmY4MDBiMzY2OThkYWVhMSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdConnectionLog.kt#L42-L96",
+          "version": "repo-lines-v1:sha256:e54bf34cf925e994fc996bd5561ad79101e176bd45af5bc377844cb64b6f2287:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyZTAwOGRiYjg3MTZhM2FmOGY3YjA5ZGVkMTI1ODFkNzk2OWQxM2NmZWIwOTUwY2NhOWEzZjljOWU3MTY5NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzM2I4YWZjYjkxOWUxODZjNDczZmZiOGFhMjA5MjA2NGFmNWE4NGMwMTE3MDEzYWFhMjdhMGRhMGJkYjE5Y2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzM2NkZTdjYjhhZDgwYjViYTgwNDBiNjE0ODczNzg0YzVlYjllMGFlMTgxYzU2MjY2YmZhM2VhZDUwYjhmZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2ZjgwM2MxNTE4MzEwMTFlYmQ4YWQzYThhNmYxYmNhNTg0YmZjM2Q2ODI0NGRhOWQ0MjdiNzhjZGFlMjAxYjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_865baad57259424ab5a360400ebe596e",
+      "statement": "Privacy invariant: no device name may reach any log (FERPA, since iPad names often hold a student's name). PsdConnectionLog enforces it by accepting only whitelisted lines, writing error lines only as constant KNOWN_ERRORS prefixes or 'uxplay error', accepting model and agent only if they match identifier regexes (else 'unknown'), and passing recv-error text through clean (first line, cut at quote/equals, ASCII-only, max 120 chars).",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdConnectionLog.kt#L165-L200",
+          "version": "repo-lines-v1:sha256:346551b2cbf023ea7284558b1ad403bc3ecdc655090927c0185047d282fa33af:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmMzMwMjdiYzIwYjViY2M0YjEzOTBiNjM2YjJhY2E4YjA4NTNiZjUwMjA0YjAyMDlhMTdiOGY0ODQwN2M3OGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlODM5MmIzOTIzNWUwZGZiZDAyYWMxZWE5MGU0ZGY4YmUzNmUyMWE4NzJmZGYyZjNkMmVkZTg5YzlmOGYwMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdConnectionLog.kt#L7-L13",
+          "version": "repo-lines-v1:sha256:31665b7ffbace69afa426549ee4cb49df04539d5368a89c1fd672f2143b33ac9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTQyOTM4MmIyZTE0NzE4ZTBlMzdiMDU3MGE4YTE3MDI5OTFmY2Q4NDk4Y2Q4NDA2MGE4YmY0ZjA1MDE3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWIyMzZkNmRkMjdhYjljNGVhNWIwNjg4OGY5YzY5ZTQzZDg4NDkxMGM5MjM3ZGUzNGNhNzc0ZGIyYThlODE4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTFiNzQzZTI3MWVkZDBlYzlhOGEzOWI5NzJjYmFjN2Y3NmNiNjZiMTc2MjliMDk1MTkyOTk4N2ZhMTA4ZmY0MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_45f0793b41a24ae7930bc77b42e02515",
+      "statement": "PsdConnectionLogTest verifies the privacy invariant by injecting the name 'Jane Doe's iPad' through plist, user-agent, model, quoted error, parse error and PIN lines and asserting no output contains it, and verifies unknown error text becomes 'uxplay error'.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdConnectionLogTest.kt#L166-L208",
+          "version": "repo-lines-v1:sha256:3744edeafcec5c7752525649102ec11557673c2966eac94ade99c27c9e8946fc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiZmI3NTM3NjIyNGFjZDRjNjk2MjMyODdmYzFlODRiMTM4MTk0ZGI0MmJkM2RlNTYwM2Y2OWQ3ODNkMDA0ZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwZGFmOWEzODRhNGY0N2EyNzQ2OTQ3MThhYmNlY2I3YTE4N2U2ZjVjY2Y0ODZlMzgzZGFlNTg2Yjc1ZDYxNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhNjVkNTgzYjQ1YTc1ODY0ZDg4ZjUzZWY3MjZhZjYwYTQ4ZjBiNjdhYjc1YzViYWYyOTY4MzMyMzdhZWY0NzcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-21T08:15:36.132Z"
+  }
+}

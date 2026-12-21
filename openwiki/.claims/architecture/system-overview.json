@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7760ddbadae964da3719fcf4c9fcfae4ba33b04fb03701d493d39af77e6f74d7",
+  "claims": [
+    {
+      "id": "claim_e3352ef46fff44dd96fa4c8f65cf770c",
+      "statement": "The app is PSD401's fork of jqssun/android-airplay-server, a Kotlin Android app over the UxPlay C library through JNI. It targets Promethean ActivPanel classroom panels: Android 11 (API 30), HiSilicon Hi3751v811, 4K display, touch-only input (no pen, no remote).",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L1-L11",
+          "version": "repo-lines-v1:sha256:82aee035a737880c6e89b0126f40d8f8709754b04218f7dc23095ec7ad700252:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MGU0MzYxM2VkNzEzODYyZjMyOTMwYmUzYmI4NjMxNjkzYTM4MDEzZDFlOTU0MDRlM2RlM2YyZWU4NmZjYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNDdlY2UzMGE0ZWVlZjg2NDRkMGFlNmFlNzA3NzcyMzg0MzQyOGM5YmI4ZDZjNzYxNjA5NDFmYjAxNDFhNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1NjhkYjkxZTNiOTgyMDhhYzk4ZDQwZmJkY2M5MDg4YzE3OGQ4ZjZlY2Q3YjUyYWQyODc1NTU5YmRlZjY2YTEifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L20-L23",
+          "version": "repo-lines-v1:sha256:11c92189e5d5b95d6f663e19bb288b250446a8f695b819500783f417f2764b18:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmJkNGMwM2VmOTA1NDljYTVlZWU0ODA2YWE3NTQ1ZDA4MzNiMWFkMTIwOWQzM2YyZTZjOWQxYzU5ZWU3YzM1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJhMTViMjE2MmQ0OTk4NjRkYmEyZGQ1NWFiNGI1MWI2ZTJiMTk4M2IwYzY1ZGNhNTRmZDBkOTAwYWU3NzU2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjkxYTE3NjQ5MGJjNmZkNDJhY2M5Yjc0NGJmOTQ2YmM5MjQ2YzZjYmQxZjdlZjNiY2UyMDQ5MzdjY2E4YTM0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmUwMmI4ODM4NDljNjc4YTZhNjYxNWMwNmZjYjE5OGRkNGFjOWFjMTBhNDI5YTY5YzljMjRiMjgwNjFkZTc0MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_52c560dfc315423eac58e896dc7a3b37",
+      "statement": "The manifest declares AirPlayService as a non-exported service with foregroundServiceType connectedDevice|mediaPlayback. MainActivity is exported for LAUNCHER and LEANBACK_LAUNCHER, supports PiP and is singleTop. BootReceiver handles BOOT_COMPLETED and QUICKBOOT_POWERON. SettingsReceiver accepts SET_SETTING and LIST_SETTINGS but is protected by android.permission.DUMP. Leanback, touchscreen and faketouch features are all optional.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/AndroidManifest.xml#L20-L22",
+          "version": "repo-lines-v1:sha256:0a9526f633d66e6269f371162f86d684a445e584a8d450ea5d91b532dfe490e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk4ZjQ3N2U3NTE2YTcxNGY2NTMxYjc5Mzc5NzE0YzczYjYyMDk1YWQ1OGQ5ZDdjYWJhZTJkNTQ3MTA3MmI0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM2M2NmOTZjYTk2NWNmY2E3YTdhNWExNzc1NzRhOGM2NTYyNTljYWQxNTMwNjljNDc4ZjJjNjBjM2VmYWE2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzc3OThlYmI0MTRjMzFhMzE5MzQwMjJhZmU4ZTdhNTU5OGRiMmZmMDc2OGZiMDc3NjRhNDY2M2JkMjdmZGVjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmQzMGFmYzU5NzM1NmJjZTc1MzU1OTkxOGQ0YzUwYjk4NmNiMDMxNzg2ZmY1NGNlZmRiOGJmMTMyZjAzZDQ5MiJ9"
+        },
+        {
+          "resource": "repo://app/src/main/AndroidManifest.xml#L39-L75",
+          "version": "repo-lines-v1:sha256:cd46301471aa75341c388b13063a76d14f49d333090323a34aec43f6f41dfee3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYTU1ZWM4NDlmMDQyMjZlOWIyMDExNmQ0ODkzOGZjMjFmZWI0N2IyODBhNjk2MGUzMGEzMjg4MDgzOTViMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyZTFjYmQ2NjcyZTg1MTc2ZjFmMGIzNTYxOTI4NWQ1NTQ3NTgxYjU4NWY2ZGM5MjJhNjBmM2NmMjA0ZDA3NzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzNTVjNjYyMTI4YjgxMTcyNmM2YjlmMjQwMDcxOTVmYzQxZDI1NzNiMDE0YWU5OWYzNzE4ZWEzYmY3NGY1ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkYjkxNTM0MjhkNWMzOWFmNmRkYmI5YjVlMTUzZjNlM2Y4YzdmMDk0N2JkZTM0ZTZlZGRhNzY3MTkzNDg5MjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d5ad3382f8c4db9bb207900d043d96e",
+      "statement": "AirPlayApp is an empty @HiltAndroidApp Application subclass that only hosts Hilt injection.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/AirPlayApp.kt",
+          "version": "repo-file-v1:sha256:8d31f946d36ad284607948372e43fab54b53baf28f0df021834e62f9c67839d8"
+        }
+      ]
+    },
+    {
+      "id": "claim_76593c622ac2476fbe430f2af7dbd736",
+      "statement": "CMake builds one shared library, airplay_native. It compiles UxPlay's C sources directly and links llhttp, playfair, libplist, OpenSSL 3.4.4 built from source, Oboe, a minimal static FFmpeg (ALAC and AAC decoders), mediandk, log and android. The bridge sources are android_dnssd_shim.c, android_raop_callbacks.c, native_bridge.cpp and audio_engine.cpp. An opt-in SANITIZE option adds UBSan, plus HWASan on arm64.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/CMakeLists.txt#L10-L35",
+          "version": "repo-lines-v1:sha256:38230f3c37b812f2f9c87a74aae0ca1cd4d3ab5b20f0a4634950352ec3719bee:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwN2I0MWVjNmZkMjY4NTQ0OGU5YjBhNjIwMDdhYTI0MWNlNDFmMWExMTQzZWQwNTBkNDc2NzA0ZjAyZjE1Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ODBjNjIzMTY4ZWE2YzBhNzg5ZDNiZTAwMDg1MmE1NjlkZjUxOThlZWIzNjUwY2Y1YjJhNzVlODYzZjIxNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhNmE5N2RkOTgxNjc2OGEwYzhjZWE4ODg5OWQzYjhiMzlmN2NhNGZmNGQ5YTA5NmM3NzA0ZmI5ZTI4NzVjNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4ODhhMTc5YzE3ZTg2NjQ1NDYyZWZlZDE3YWIwMDViNzkwZjFhOGFmYWQ3OTgzMDhlNDJjYzVhMWJkZWRhM2QifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/CMakeLists.txt#L94-L162",
+          "version": "repo-lines-v1:sha256:416cf8c13291114d808925afa316b7f1dd6208e60269d1563b4d2ffcffcccb64:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0MzQ3OTVmNWY2ZGM4YjNkNzFmNGU1YWEwODgxMTNjNmQ4ODQ4MzY5Njg3YzBiMWI0MWJiNjgwZTczZjQ2OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjNTdlY2YzZGIxYmZjZDBkZDNlN2ViM2JiYjIwZDdhN2VlNWIxYmNhMjBlYmU4YjMxMjQ2YzNjOTdjMDNjOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/cmake/BuildFFmpeg.cmake#L1-L1",
+          "version": "repo-lines-v1:sha256:fadcb303412dbe86c91ced44a999f9f31335e8d44add5080cff0b4ecea8c6255:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFkY2IzMDM0MTJkYmU4NmM5MWNlZDQ0YTk5OWY5ZjMxMzM1ZThkNDRhZGQ1MDgwY2ZmMGI0ZWNlYThjNjI1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFkY2IzMDM0MTJkYmU4NmM5MWNlZDQ0YTk5OWY5ZjMxMzM1ZThkNDRhZGQ1MDgwY2ZmMGI0ZWNlYThjNjI1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Y0OGY0N2EzMWIxOTFiNjcxMGE0OGUwYzI5NDVjNjI2YzI1NDBkYzgyN2E3YzhkNWI2NGE2MTBkMjZlNGI2OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f84003d685434f0b9a62e7bd3b6f5674",
+      "statement": "UxPlay's dnssd.c is compiled with android_dnssd_shim.c as its backend, so native code only builds TXT records and service names. Registration with the network happens in Kotlin: AirPlayService reads the TXT records and names from native and registers _raop._tcp (only when audio is advertised) and _airplay._tcp through NsdServiceManager, or through UsbMdnsAdvertiser when USB_ONLY is set.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/CMakeLists.txt#L94-L126",
+          "version": "repo-lines-v1:sha256:9e575f20a62663719b8dc0d82e0f93fe0366262ac5fbf39359bef828a70c365d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0MzQ3OTVmNWY2ZGM4YjNkNzFmNGU1YWEwODgxMTNjNmQ4ODQ4MzY5Njg3YzBiMWI0MWJiNjgwZTczZjQ2OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjNTdlY2YzZGIxYmZjZDBkZDNlN2ViM2JiYjIwZDdhN2VlNWIxYmNhMjBlYmU4YjMxMjQ2YzNjOTdjMDNjOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NDNlYWMzNWRjZTFmOWI0NmM4NGFjMjNlN2U3YmQ1OGFiMTE4MDA4MTIxOWU3NWY5ODlmOWRlODljMjI1MmYifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L459-L475",
+          "version": "repo-lines-v1:sha256:322d435c2da74f9197b609442cd86266a1653c862647da5f2a77c9b074fb8dba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwNzg1ZDlhZDk3YWI0N2IzYTYxYzE3MmE0NDAwNjZmNDZhZDY1ZDMyMDExMzdjNzA1NWY3ZjZmNDY1YzY3NzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiYTg0YTA3Nzk4ZjI3OTg2OWI0MzVlN2JkZTYyZmRjODZkNGFmOTM3MmRhNzIyZjk1YzYyNjlhMmFiOTAzZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMTFjYzI5OWQwN2IyZmZmYjQzMDRlMWNhM2FjZDFkYzkyZjEwN2JjMDQ0MTE1NDk4ZWNjZmMwNjE0MzliZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a1bbb271462d4b32863fcc54a289d6c2",
+      "statement": "AirPlayService._startServer follows an ordered sequence. It returns early if already RUNNING and fails with _failStart if the local-network permission is missing. It then resolves the PSD name, takes a partial wake lock and multicast lock, calls nativeInit and attaches the audio engine, pushes codec, H.265, HLS, feature-bit, plist and display-size settings, and calls nativeStart. Finally it registers mDNS and promotes the service to the foreground. A failure releases resources and sets ServerState.ERROR.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L373-L483",
+          "version": "repo-lines-v1:sha256:24401d776b5c400ee8d851dd7c202ff44919945d25d4ca89d24870c7438f588c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTExLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwZGE1M2RlZjdlY2MwNDNjOTZiZDYxZmMzYjA5NDhlNzBlMmMwNWZkZGQ5NGY3ZDk0YjY4OWRhNDM0N2IxOTZhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkZDg5MzAzMzQ4N2VjNGZjYzExMDA4YTVkNjYxODhjZDBkZjhlNzMyNDYwNTlhNzk5YTVkZGI2YTA0NjBkNTFjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0NGY5NWQ1MzgxM2E1OGJhNjZjNGM2MjQzMDU5MWMwYmFmM2U2ZDQ5Y2FmYzU5Yjc3YTU3M2QwMDQwNmMzYzkwIn0"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L518-L533",
+          "version": "repo-lines-v1:sha256:f3bcec6cc7f175a56b020170a4d65d28aff1fceca23c77c75ea328346eac58ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTUxMjAxMGNlMzE2NDUwNjgxMzZmMjcyODk5NmIyNGE1NDU1MDdmMjM4NjA1ZTM0NThmNjNlYmI4MWQ4NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYjg1MjI1NDQ1ZGYwODJmYjc4MWM4MDZkNjVlNDdlZDI0MGNkZjY4ZDNiYjc4M2VhMjFkYjZkY2Y1NWJlNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhNDkwMWUyNGU2YWEzYmZlMDgzN2U0YjMwYmRiMmI2ZjcxYmQxZDIxZjQyZDY1ZmQxNmM3ZjMzM2UyOTgxMmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_db83ca41fb7749a5a758f7a8bcc9a62c",
+      "statement": "_shutdown detaches the audio engine before nativeStop and nativeDestroy, zeroes nativeHandle, releases the advertiser, wake lock and renderers, and resets all session StateFlows to STOPPED. Preferences flagged restart trigger a debounced (500 ms) restart.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L352-L357",
+          "version": "repo-lines-v1:sha256:a0eb2f456e1055457b9c7aa6340bc1e8f498c5b45d22af5035f93a5dc95ebb8e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI1OWFmMGFlMjFhODk2MDFkNTk0ZDQ5YTA2OTMzZTViMTU0NWJjOTYyN2E0YzRkYWFlYzAzYzlhNmQwYTE0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWUyOWFlNDhhM2ZhMjlhODZlNTEzYTQ3YzBiYTE5OThmOTRlNjdmNTBiMDRjYTgyNmU4NTkzMjViN2YzZjFhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDU4NzczMTllMDUzZWU2OTcwN2UwYzI1YTM3OGMzMTVhNzQ1YTkxMmZjYzE1MjBiY2E3OGFhNDFiNDY4YmM1NSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L542-L583",
+          "version": "repo-lines-v1:sha256:17f099f6722ace266beef4b75ab779abc4d034cfdcd09cf24367f56e7ee1f8f9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhMGQzZDY4NzBlODUxYjc4NTAxNTcxYzdhMjY4N2E0OGMyYzIyOWFlZWZmZjNkNDdiZWI2NTJlMDc1YTZiZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxMWYzMjAxZTI4Y2I1YWJlNzE0MjBlYzE3MmRmMmE5ODE1Y2M0NTBmMDc4OWRlYmNmZGQyNTZlOWVkZTM4ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkMDI2Yzk4ZjFlODIzNzhlOTliZjY3ZDcxNGI1ODc2Zjc3ZDIxMWIwMWViZmIwMTcyZDA1ZjMyOWNhOWIxMWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_97a21d1e5ccf4c6689f8fbe84d026ad5",
+      "statement": "AirPlayService implements RaopCallbackHandler and LogListener, so native RAOP threads call it directly. Callbacks route to three paths: onVideoData feeds the mirroring VideoRenderer, onVideoPlay hands an HLS location to AirPlayVideoPlayer whose playback snapshots are pushed back via nativeUpdatePlaybackInfo, and onAudioFormat starts and configures AudioRenderer while the native engine does the decoding.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L150-L165",
+          "version": "repo-lines-v1:sha256:33579008516a1ecf203a3f825e75d09d20714c08181e28f88b80e5c1ec995184:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3ZDg4OTA4MjZkMGMzOTYzZDRkYWY5ODVjMzc5ZGM0MzU4NDEwODI5MDc3ZmM4MmQ4ZTFhZGRlZWJlYWY4MjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzZTgyNTdjZjczYTE5MjZlOTMyM2ZkNWRmYjVmOTMwZGI5MzNiZDE4MTNlOWQ2YzViZjY4NGRkZDM5NjRkNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmNjIxNWQxNzJkYzZlN2QyMjViZTdkOTEwYTc0YWVjNTU4Y2ZjZTg2Y2EwNDc3ZWNkYjE0MmJkODAzZTIwYjUifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L318-L339",
+          "version": "repo-lines-v1:sha256:569a80b96e3ab6fc4b99a23d9c1c9a2ee8e5cc4cbc4981ccdb07ab82c399c414:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5ODM1YjhhMDE4YjhiZWFhNTUwMzAzZjhjMTZlMDk2M2Q2ZTU3Mzk0Y2UwOTBlNWRkOWI3MmQ4ZTk4YzQ4OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5OWYzZjU3M2JkYzBjYmNmOWFiMTg3N2U4YjliNGNlMmQ0ZDY4YzhlZGViMTA2NGExMWU5MmI0MTY4MjU3YmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2ODQ1M2ViMTBhZjFjMTFjMGU4YTFkMGI3MzkwODAzNzA4YzdiYzNlY2I0MjU5ZjIyZjU5YjNiN2RmZWU5OWMifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L659-L712",
+          "version": "repo-lines-v1:sha256:39c7dec9e4f28e11b1f77832157c761ee54c8f00a91937e84bdb3f48e49dafa6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOGMyYzk4YmRiNWFlOGFjNGVjYWU4ODcwNjQ0N2Q4NTBkMjhkNDA2MTdlYzI4ZGNlMzg5ZDY4YjNlMTI1NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5NjI2N2EyNzEwMTdkY2ZhMzE2M2E4MWU3YzFmNWQ2NDIzZmEwZGFmMWY5MTEyYmI5OWY3NDU4MzExMWFhYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3ZWFmZWU1ODc4MzhhZjZkZmM4NmUxMzNmMDgyMWM4M2U1ZTRmMTg1NGMxZTRjMWQzNmJkMDAwYTdlMDUxMzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2997a2afbb2149bb95221d4fd7941544",
+      "statement": "The foreground service is entered either through bound start from the UI or through onStartCommand with ACTION_START_SERVER (sent by BootReceiver via startForegroundService). The latter promotes to foreground first with FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE, starts the server, stops itself if the server is not RUNNING, and returns START_NOT_STICKY. MainActivity binds with BIND_AUTO_CREATE through LocalBinder and stops an idle server in onStop only when RUN_IN_BACKGROUND is off and no sender is connected.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/BootReceiver.kt#L10-L27",
+          "version": "repo-lines-v1:sha256:67652dc329205f18cd13bc9579337a9990585e835c6f38d6e76a1ef550add032:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZDYxMGM2NjA4MzhjYjFjNDFhMzVmYjAyMDVjMDVjMWVjMjg1MGY2NWZiMzJjN2U2NTlkZjgzMDYzMDU3MDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0NTRmMjVjNzRjMzQxMTUyZWI5YTRkZmFiNjk0MDUyODY5Y2U4MzBiNDAyY2EzNGNjNGM3MjNhNjc4OWVmYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt#L200-L208",
+          "version": "repo-lines-v1:sha256:a4245180d9cbbf333c8bcdd29cf2d9481e20a0f8a7c7abb014083a76c566413b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU1NjAyZmYwZDRiNmFmNGQyNzcwZjg5OGExM2RkZjFhOGRmYmU4NzcyYzc1NGQ5NmRhNDczYjliMTk5NjEyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjdjNGFkZjU4ZDMxM2JhOGVmNGI3NGRjN2Q2NTgwNDAwMzlmMTI0YjEzMDFlNjc5YThiZjhiNjJkZTEyNWY3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDM0NWIzNjM5MmQyMWNlMzgwN2ZlOThmZGQ1OGVlY2I0NDY4Yjc0NTAyMDZhOTJlOWMxMGUwNzBiNjI5NjYwYiJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt#L44-L76",
+          "version": "repo-lines-v1:sha256:9da9f8ea7e278f505dd89de50a72494b89ca80103d57f9da0fe50481f3f746d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMjhlOTM3NjY5Mjc0NDMyNTA3MDAzZmFmZTA0OTVlNWJhMWVjMWU5ODM5OTg5YjE5ZTNiYzI4NThhOTVmOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmN2YyMTE1MWNmYTE2Yzg2NzZlNmUxZDQwYjljMDA5ZTY2YWQ1NWUxMTJkODA4MmQwNDc5OGYwY2VhYmRiZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhZGU5ZjBjZDU0OTY2MzkzNzlhYmU2MjE0NDAwOGVlMTRiZDMwM2VlZThjNGQ0MzI3NjUwYTg1MjI0MTI5ODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjMjNiN2JmYjMzYWFiYmFmZTE2YWI4MDRjMTAwZDY2ZWZjOTgyMjk0M2U0OGIxNDA2NmY0MzJkNjk5ZjViNjkifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L1123-L1131",
+          "version": "repo-lines-v1:sha256:1e763472fd73b2998f46b8aa95542ca4cc7b6132e540936f0661a5e25b3105ec:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmZjNzRhNGI2NzFhNGYzNmUwMzczZDc2NWQ0MWMyZWM5NmQwOWVhYmJkYmYxZmY5NzQyZWNhZGY4MGIwMGNjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjBiNzg4NDdkNGYxODE4YjU1MGM3MzA3MWRiNDJjYjAwZDJiNGI1ZGI4N2RhMjA1ZGNlNTcwOTUyZTM5ZmFlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTA1MzM2ZGQwZDNiMjM0ZWM1N2IxODAyZTE4MmMzNmI5YThkYWNjNmQ3YzhkYjJhMzkwYjNiNDkwYjdlYWJjZSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L360-L371",
+          "version": "repo-lines-v1:sha256:9a47e956e4be46300e85ad07739894449c0516fb85f5181521dc8eac8d5084a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMGI0MjA3ODVmNDRhZjYzNDJiYjUyNDRlMDE0ZjA5MmYwZGRkYzgwMTNiNTc2ZTBiOGE2Yjc3MzhhOTZkM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3YTUzZjdhZWQ5NmQ3Y2I1NThkOWIzNzQ2OTg3MzQ5NGIzNTc3MWRjNDdiMzIxNTVlY2U0MzAyMzcxMzZmY2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_33705292a2ea40538891fe9355116980",
+      "statement": "BootReceiver skips the boot start unless BOOT_AUTO_START is set and PsdBoot.nativeLoads() succeeds, so an unlinkable libairplay_native on the panel image produces a skipped start rather than an UnsatisfiedLinkError crash.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/BootReceiver.kt#L10-L27",
+          "version": "repo-lines-v1:sha256:67652dc329205f18cd13bc9579337a9990585e835c6f38d6e76a1ef550add032:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZDYxMGM2NjA4MzhjYjFjNDFhMzVmYjAyMDVjMDVjMWVjMjg1MGY2NWZiMzJjN2U2NTlkZjgzMDYzMDU3MDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0NTRmMjVjNzRjMzQxMTUyZWI5YTRkZmFiNjk0MDUyODY5Y2U4MzBiNDAyY2EzNGNjNGM3MjNhNjc4OWVmYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdBoot.kt#L5-L13",
+          "version": "repo-lines-v1:sha256:f1cda6fd2de74d0867571b8ef11b76d64789691e3eb61f552ac8c3656d7a8447:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODViNTU1YzdkMTZiMGJmNzlmYWQ1ZjY0YmI5ZjFmOGQyNjBjNDkxYWE5YWRkYmVhMWExNDMzMGI0ZTM0NDdiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzJiYTY1YTc3MWNlZTkyOGMwMWIyNWJjNzQxMzA5ZmJjZGU5NmQ1Mjg4NTY4Zjg3ZjYxZWVlNTJiZDg0YjEzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_84fdbc80d8a9475ab8286ed872e40d8c",
+      "statement": "PsdLaunch decides when the receiver brings its activity to the front. A bare connection never launches. A PIN, mirror, video or audio event launches once per connected period when launch_on_connect is enabled, and the flag resets when all senders disconnect.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdLaunch.kt#L5-L20",
+          "version": "repo-lines-v1:sha256:8bafe9ef78fb5738697b7d0222cb1dbfcc1c0d300cbec673ab0f39a1a5e05378:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YjEzMzlmNGNjMWM2MmZmOGE2NzJjNjdlMGVmOGJiNjAxYmZhNDU3Y2JkMmZkNGE4YWIwODMxY2EyNDM4NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhMmRmMGVlM2MwZWU3NDYyMmJjNjY1Y2YzYmFlMGYzNDRlMWY1ZDA3NWM3ZGQyZjUyOWM0MDZiY2UxMzA4ZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L1133-L1141",
+          "version": "repo-lines-v1:sha256:ebddfa62a73091297540ef5a18be2d5e311b1c883550712f49e22bafc0465693:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIyYjg2ZDRhYzFjYjM4NzYxNmExZDExOTgyOTcyNDJhZjcwMTU2YjAyYTBiMTY2OTcwZTE4Nzc2OTQ2M2YyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2YwMWYzYTBjZWM3ZDA1ZDRhNmJkYTk3NGQ4ZDMyZTIyMWQzNWI4ZDg2NDA4ODM5ZjE0ODI4MDU0NTEyYzllZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGM2YzRmMTBlOWYwMmE2NTNiODg1MDBkOTViZWU2MTg1OWQ1NmFhYjkwYTc5MzE5NjhkNDc1NmQzNDY2NzA5OCJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L819-L830",
+          "version": "repo-lines-v1:sha256:bcbe983fbee9e51abee7961b2d24096151cff546fd3195b0e93cfb40a4d1945f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTZjYzk3MGVjN2Q1MjhlNDk5Nzk4ZmIxMTYyOTkxOWJlYzhhODM0MzJiZDczNDYyNzk2MGVhNjAzODdiMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1ZWZmZjRkOGVkNGNiMmIxODA3YTM3M2Y0MDczOTljYjAyNzk0MTQwYjI4ZDhhN2M2NGQzYzhkYzVhODkwYmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwY2Y1Mjc1YzgwNjJhZWI3MzY3NDgwOWM4OWY2NGUxMDViYTFhYjFjZDdiMGMzNTZkMmVlZTA4MGQxNThmY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3ZWVlNzY1OWY4M2FkNmUyN2Q4NjM2NmI1ZGVmNzAyMDVmZGFjMDkzNDRiNjMwNGM4NGIwYWY2YjA0ZTA3ZWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5655aa68edea4d33a78075d0d94e01d1",
+      "statement": "The ABI list defaults to arm64-v8a, armeabi-v7a and x86_64 and can be overridden with -Pabis (for example arm64-v8a for a panel-only APK). The applicationId is io.github.jqssun.airplay.psd, and the sanitize build type is arm64-only.",
+      "evidence": [
+        {
+          "resource": "repo://app/build.gradle.kts#L14-L15",
+          "version": "repo-lines-v1:sha256:c5aa3fd29f9877b02eb8e726056354ef98ee02fac4c9ed0c0c0e3275470cf1e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzRlODRjYTI1N2EwNDgzZmJhODQ2ODI3ODgyZDNmY2M4YmNlOTJkZTJjNDI4Zjc4ZTkzZDAxNzUzMThkM2E2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjAwNDU0MDk2ZGVlMzM5MDA3ZTY3NjhmZGIxMGEwMGEyNWYzZjM1ZDA1ODIyMzlmNmJjNzQ3YWUzYTAwN2VhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjA1NWNhZDlhMDhiYWIwZmFmYWViOGM0OWYwYzkxZDE5MzgwMzc1MTc0OWE1YjIyODRjZjQzMDdiNWQzYjk2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDgxMTZmYmJjYjdkNzA5Yzc5OTBhMGFhOTYxZjgyM2ZkNDVjNGZkZWY0M2IwMDIzYmVmMWE5Nzk1MTJkNzcwZSJ9"
+        },
+        {
+          "resource": "repo://app/build.gradle.kts#L33-L37",
+          "version": "repo-lines-v1:sha256:9a2e73ea6025ff5540a863a9d42fd2997e77dd8b74799d4d242c394da9090a16:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTU1NDIyOTUwYTc2MmM5MTdkNzAwNzc1MmRjYzMzNGI5MzY1M2Q2ZWM1NWI3MWRjNDcwZmE4NmQwZGE3NDk5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNhNzBjZmIzNDM5ZjMxNGIxNWQ4OWZiNDhlMzg1ZWVkMGYwMGQzNTk2ZWVlYmIwZDFjMTQ0MzQ4YWQ2MjYxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGQxYWVkNWFlYjgwZjhjOTM0MzJlZjRmMTE0MmFmOGU0MDgwOTZmZTZhOTI3NTQ1N2E5NGY1OGVmMWY5OGYyZiJ9"
+        },
+        {
+          "resource": "repo://app/build.gradle.kts#L64-L75",
+          "version": "repo-lines-v1:sha256:7f52c6e5a533ae45e2b67dd7bc8ee110ceeceb6c4395aff008dd78d02a58e675:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwODdlNDA2ZDMzNzY2YTkzZTg1MzIxMmU0YzkxZjUwZDM0OGVkNzg3MjczMjgzY2ZiNGE2M2Q4NTdjNmU1YTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2ZWExMDZkYTcxNGZiYjliODliMThiNjdlMTExZGVlMTQ5ZmU4NWJmMGQxZDU3YWFiMzg0NjU0NWI2ZWZjMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2NWE1ZTc0MWQ4MWE5YTA3YWZhYzlmYWJlMzlkZTc5Yzc0OTA4MmEyNzUzZGExMGQ2M2FmMTdkNWJiMDZjZTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_87a530aae6894b54a4ac3f401f9e65f3",
+      "statement": "UxPlay changes are carried as numbered patch files under cpp/patches/UxPlay rather than edits in the submodule. The Gradle applyUxplayPatches task reverts touched files and reapplies the patches in order, and every configureCMake task depends on it. Upstream sync is done by merging upstream main into a branch and opening a PR, never by rebasing or force-pushing main.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L5-L11",
+          "version": "repo-lines-v1:sha256:5d8a96543ec07fc159ccac586b683f98c02cbb3cb93dc574510d9e5079598dc0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmNjMzQ0Y2VjYTVmMDgwOWUyZGUyNzRjN2YwY2Y2YTk1ZDY5NmMwYmY3ZmIyYmRmZmUzMzQ0ZDY3YjI5OWY2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI0N2VjZTMwYTRlZWVmODY0NGQwYWU2YWU3MDc3NzIzODQzNDI4YzliYjhkNmM3NjE2MDk0MWZiMDE0MWE2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGYzMjBmZTU4OTM2NjgzMzgyNzY3YmI0YjM5MDRmN2E5NzBlNWE3NjNmMWVlMmU0Y2Q0ODBkYWE1MDYxNzBkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzU2OGRiOTFlM2I5ODIwOGFjOThkNDBmYmRjYzkwODhjMTc4ZDhmNmVjZDdiNTJhZDI4NzU1NTliZGVmNjZhMSJ9"
+        },
+        {
+          "resource": "repo://app/build.gradle.kts#L94-L113",
+          "version": "repo-lines-v1:sha256:634434c4652aaa719b7bfa71443552aa62d0b43a4ad0d0820d1b6a3d25f12ef7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNDVmNDgyZDlkMTk4Mzc4NDU0MzY3OWIwOGE5NzUwZDE0ZmRjNWZhOWI0MTQwZjdlODZjMWNhYzZmY2E0YWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmZmUzMzA3OTRlMWUwMWZmNDUyMGMwN2MxMTg5NWVmZTBjZjliYTg1Njc4N2U2NDRmZmMwZmVhNGRjNGJmZTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_63baf542b5cf4b9d8c4e8278ccdd0e9b",
+      "statement": "Unit tests cover only the PSD additions (PsdBoot, PsdConnectionLog, PsdLaunch, PsdName and PsdPairing). They run on the JVM through ./gradlew testDebugUnitTest, which needs no native build or submodules and is what PSD CI runs.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L13-L18",
+          "version": "repo-lines-v1:sha256:d067bc1a2233a8f1c70e61c81572a08be8984d481c02f1090fcd8ea3b8eadc0f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE1ZGI3MmU2NTEwMDQxYmEyYWVkN2MzZjM1MTA3ODE2ZDIxNzIwZjU4YjgwZDdjZWM0YzA4ZGNmNjlkN2VkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWM0OTZlYmMzNTIzOTRhOTlhOWU3MTY1Mjg1MDBlOTNjYzc2MDEwMzE1NjNlYzAxMTg4NmY5M2JiZGNmYWM2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2Q5ZjJhZjdhZmQ5NjEwZmRjMGY5OThhMTNlYWUzNGJiMGUzYTQ0NmNmNWQxODBiYmZmYTU1MWNmYTE3YzM2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDRlNDMxOTliODJkMjBjMTc2ZDRhMmQ5ZTM4OGE5MWJmMzliMGI4OGY3NjQ0MjBjZmNhMjdlNThhMzdkM2E1NiJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L33-L35",
+          "version": "repo-lines-v1:sha256:df39bdf10701886efee04ba076007bd4d4e407979c8a821bc09ebaf4ae673b07:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U2OGJhMWU5M2RhMGIxNzI0ZDYzZTFlNTcyOTM2Njg1Y2FkZWQ0NGM0MmI5YTUzNTAzMmUyNWIwMzhlODcyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWUyOThiNzllN2U1MTQxZTVhNmNiYWNjM2Q3ZDJjMDMxMWQxYWVmNzQ3M2IxYWMyZTUzNmVkYjk1NTljZDNiZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTYyMzc1ZTNhM2U0MDkzN2ZmZTE3MzYwYTIzYzMwOThhYjQ2Nzk5NWRmZGNjNzQ2YzA5YTBiZTk0YzFkMzc3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODg1ZmMzYTdmZWVkYzMwZTJhZDFmYWFiNDRlYjI3YmRhYWU4Yjc3ZWNiMWJjZTJiOTg2MGQ3YzE5NDFmZWFkZCJ9"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdBootTest.kt",
+          "version": "repo-file-v1:sha256:c487366543584a343c521454ac4068558c60fed2c8cb9d9fc3eb9ff5b698eb95"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdLaunchTest.kt",
+          "version": "repo-file-v1:sha256:391af8d287bea2d096fae5d7f5463440580b2461aa714cdde2a51b5ed2984f3f"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-21T08:15:36.132Z"
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:32b5e91187d2aac1dd116a77759d7d45102f213a77a5e7416eb37bd775dcb5eb",
+  "claims": [
+    {
+      "id": "claim_6f5c0e768e2f4418afc9974980b93fa7",
+      "statement": "NativeBridge is a Kotlin object of external functions that loads libairplay_native; nativeInit allocates a heap server_ctx_t (raop, dnssd, callback context, LogSink, language strings) and returns its address as a Long handle that every later call takes. Handle 0 means failure, and JNI entries tolerate a null context.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L29-L39",
+          "version": "repo-lines-v1:sha256:04d980c82c6bc1dc15e20ae9792f136576b93fd963507b2e86442d8b56978544:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkNTNkZDE5NGE2OWFlMGUyZTQ4MTRmYTZjZmQxYTFlZTE0NjQ1NjlmMGFhOTE5Yjc1ZGI2ZDgxOGFhMzg4OTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2Njk5MzlmZjdlZjE2YTFjNGU0YThmMjdjMWUyYzNmMTA4NmEzNmI4NGY5OWZjOWQ3NjE1MzI0NjUwNjU5YTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjMzdiYjVlZGEyM2FkOWUwNzdiZTZiYWMwM2ZhZmE3N2QxZGI2OTVkNGEwZjU4OWI1OGQzZDNhY2I2YjMyYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyYmE2ZDNhYWJlYjY3NTFjNmYxMjkyOTU1ZDUyOWEwNzIwNDJiOGRmODg1MTFkMjQ2MmE1OTcxMjc3ZTI5YzQifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L56-L131",
+          "version": "repo-lines-v1:sha256:0c3baf47b6296de85c78b39915cfd452ac45f2259d5afe5d1669329407d22cbb:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNDY4MWVkZTBhNzJiMzNhZTc0NTEzNzgwZjc2OTMzZDJjMTVjOTc1OTQxOTIyZTNkYTJjM2Q4NjUyMGY5ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3ZjFlNTVlYzliODU3ZjZlZGY3ZTcxMzdhY2FkZjY2ZTA1MzFmYmNlZDQ2NmQ3MTk1ZjE2MDBiMmI5MzA3YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlNTA0OTA2YjU3NzM2ZmY0MzIyZTBmYzc4NDQ2NDM4YTQ4YmJiMjE5YzA2ZTEzZGIyMDhlMTEzZmU2YjllMWUifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/bridge/NativeBridge.kt#L3-L51",
+          "version": "repo-lines-v1:sha256:6e084ddb100aeb5b4f33924056c8c3617a17ad5f4b1a5325fd1bf9a456eeccab:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjMWY1OWU1Y2QwY2Q0MTAyNGNiODlhODI5NDc1ODgwYmEwMmRhMzRjYjAzNTQyYTk0MTk0MTJhMjI4MjllZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmNGVkZWUxNzEyMDMwMzBkZjEyNmU1YWI4NmI1OGYwM2RlMWRmNTg4NzRhYjliMTY4MWM2OGJjMzVhNmI3YTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b702cbae20dd4b2e952e273f3c76862a",
+      "statement": "nativeDestroy tears down in a safe order: raop_destroy first (so no audio_engine_decode call is in flight), then clears and destroys the audio engine, then dnssd and the callback global ref, then deletes the context. nativeStop only stops httpd and unregisters DNS-SD records; AirPlayService._shutdown calls stop then destroy while _failStart calls destroy alone, and the service zeroes nativeHandle and detaches the AudioRenderer to avoid use of a freed handle.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L162-L201",
+          "version": "repo-lines-v1:sha256:a6f17c97954028f35564044a8d30fcd279e270ae61d3b897f1641c6a2abd539d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNDY4MWVkZTBhNzJiMzNhZTc0NTEzNzgwZjc2OTMzZDJjMTVjOTc1OTQxOTIyZTNkYTJjM2Q4NjUyMGY5ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiY2RmNzFlMGY5N2RlMGIzY2JiMGM0Y2U3OWI3MTljYTRjZGM1ZTQzNmY0MTA4MDFkMThmODNmOWVlODU4ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyNzJmNWFmNWQ2YTZhY2Y2OGI1NDk2ODE5ODBkZTA0OGM4YzdhNTUwNmRhMGQzOTFjZjFhYzdkZmE5MDMwZGEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L518-L583",
+          "version": "repo-lines-v1:sha256:6030f4707a08230d39dc000ddc6cb49ac8ca4d2ed592180931aa04cc301348d4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTUxMjAxMGNlMzE2NDUwNjgxMzZmMjcyODk5NmIyNGE1NDU1MDdmMjM4NjA1ZTM0NThmNjNlYmI4MWQ4NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYjg1MjI1NDQ1ZGYwODJmYjc4MWM4MDZkNjVlNDdlZDI0MGNkZjY4ZDNiYjc4M2VhMjFkYjZkY2Y1NWJlNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkMDI2Yzk4ZjFlODIzNzhlOTliZjY3ZDcxNGI1ODc2Zjc3ZDIxMWIwMWViZmIwMTcyZDA1ZjMyOWNhOWIxMWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0c83ae1c03c4cb38574f4b13d7c0ab8",
+      "statement": "nativeStart defaults to port 7000, starts the RAOP httpd and explicitly calls raop_set_port because raop_start_httpd does not record the bound port (otherwise HLS proxy URLs get port 0); it returns -1 on failure and then registers DNS-SD records into the shim.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L133-L160",
+          "version": "repo-lines-v1:sha256:a0a8bea48de1a9e348503672fc801bd6fa4eae5a360cae8df57ee0a823ba73e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNDY4MWVkZTBhNzJiMzNhZTc0NTEzNzgwZjc2OTMzZDJjMTVjOTc1OTQxOTIyZTNkYTJjM2Q4NjUyMGY5ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlMmNlY2YyOTg3Yzc3ZmRhZjUzODhhMDg0MTkzOGI0ZjE3MWMxNDIxMTIxZDUzMzUzM2YyNjg0ZWRhMzE1NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyNzJmNWFmNWQ2YTZhY2Y2OGI1NDk2ODE5ODBkZTA0OGM4YzdhNTUwNmRhMGQzOTFjZjFhYzdkZmE5MDMwZGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ada5904be25f4a06b3ff04ced095c5f0",
+      "statement": "The Android DNS-SD shim does not register services on the network: it only fills fixed-size RAOP and AirPlay TXT tables (and the HW@Name service name) that Kotlin reads through nativeGet*TxtRecords and registers via NsdManager or the USB advertiser. Unregister, service-fd and process hooks are stubs, and records are built at nativeStart.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/android_dnssd_shim.c#L71-L200",
+          "version": "repo-lines-v1:sha256:43674bd39a2e92793649e01376f882a9570f82208fc322cb1dbd7583095ae5e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0ZTgyMWEwN2I4YmIyYTY4ZmQ0YWJmZDNiZmY4OWFjNTI5NzJhMWI1MzUwYTVjMDE1NTEwMjQ4OTU5YzY2ZjViIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiZDBmYTI3NjI1NzI0MTFiZjU2MTIwOGJiY2NkYzFlMmM2NmM4MmI2MzBlODZjMzI5NGRmZmJkZTVlYmU5ODMxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0YjQ0NzFhMzI2MDY2N2VlNjM5Y2Y3ODk1MWVhOWY2ZDVlZTZlNzI1YmVkZTY0OWNlZjA4ZjA3ZDVhMjhiOTBjIn0"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L216-L285",
+          "version": "repo-lines-v1:sha256:abe16abb957bef276c6c2a441ee3a97eab5024c538f0c205df5ec7338527d77c:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmODdkYmZjNTE5OGU1OGQ1ZmZlMTk2MWU0ZmUxMDViYmI4MzNiYjJmNDYyNGY0YjU0OTc2MTRjZWJhY2IzZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlZTY2ZjAyNjQ1YjIwYTk3ZjY3N2UyNzdiNTZhNjAyYTg0YTMwNWM3NzkwYTA1YmVjMzA0NjI5ZmFlODhiZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyNzJmNWFmNWQ2YTZhY2Y2OGI1NDk2ODE5ODBkZTA0OGM4YzdhNTUwNmRhMGQzOTFjZjFhYzdkZmE5MDMwZGEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L451-L475",
+          "version": "repo-lines-v1:sha256:96d571568b274661f00ddcd3436da768a658e763a4c03c4aaceca67225f31702:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5Zjg5ZmJlZWFjZTNlNmEzZjIwOWU3MDEzODNmYjU3OTA4M2QwNzYzYzA2MGRiZWY5NjhjYmUzYjgwMjZjZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiM2RlZWZhYzRmNjJkOTM3NWZhYzEzN2FmNjVjMzk0MTc4NGRhNzZmZDY0NzRlNGJjYzJkZDdkZjRjMmQ0MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMTFjYzI5OWQwN2IyZmZmYjQzMDRlMWNhM2FjZDFkYzkyZjEwN2JjMDQ0MTE1NDk4ZWNjZmMwNjE0MzliZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ef6785b60eb45728e651f1d0d042c1b",
+      "statement": "All RAOP callbacks fire on RAOP's internal native pthreads. _get_env attaches the thread to the JVM if detached (and never detaches), and clears any pending Java exception left by a previous callback because pending exceptions would make later JNI calls abort. RaopCallbackHandler methods in AirPlayService therefore run concurrently with the UI and must post to the main thread when needed.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L1-L32",
+          "version": "repo-lines-v1:sha256:2bdc779d3f1b416a163111ff827411742a79eb125c50fa2aab6ed3185ec63b94:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MzI3NzVlZWU3NzAwMThkYjdkNzlkMDM1YTAxNjMwMTVhMDE2ZGUxN2ViYmY4ODg0OTAyZWM2ZDFkOWZjZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1MzQ4ZWQ1MzFmM2FhNDY5YzBjZTNiNDliZjBmZGJkODViZGUyNzY0NWU1N2E2ODliMmNlNmVjY2JkMmQwMDAifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L659-L734",
+          "version": "repo-lines-v1:sha256:769bdffad02a56209c7e62bb52dc9f504fe1f589d32bdfe64e5ff157c27df674:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOGMyYzk4YmRiNWFlOGFjNGVjYWU4ODcwNjQ0N2Q4NTBkMjhkNDA2MTdlYzI4ZGNlMzg5ZDY4YjNlMTI1NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5NjI2N2EyNzEwMTdkY2ZhMzE2M2E4MWU3YzFmNWQ2NDIzZmEwZGFmMWY5MTEyYmI5OWY3NDU4MzExMWFhYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxMzk3Nzk2NGYyYWQxYjAwNTBkYTM3YTU1NTY5YzRlNWMxZmYyMWZkZmVmYTVjZjlhYTBlMDk0NGNhZjI0ZTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_418a29eba689446287d8587d57500a85",
+      "statement": "android_callbacks_init caches a global ref to the RaopCallbackHandler and resolves one jmethodID per interface method with hard-coded JNI signatures, and android_callbacks_fill installs one forwarder per raop_callbacks_t hook; check_register and register_client are installed only when require_pin is set, storing up to 16 client keys in memory.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L334-L372",
+          "version": "repo-lines-v1:sha256:9c3aeec02b2b086271b1f5ff400964a51ee5c1349f987dfa0a8c481d5ba026ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1ZjI5Nzg1ZWI3NzU1NjA0ZDM4NjlmNTcwOWM5NmNjMjg3OWQ2M2Y3YzM4ZDZhZmFjMjYyN2ViNmRmOWY4ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5NmI4ZWM1YmJmYmU3MDlmOWZlYjg4OGQ3MzhlNWUxMzk4ODNjNWNiY2MxN2ZjZjdiYjY0OTkzMTE5MWFkYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViYzlmNTU0MDA1MTNiMjZjNjY5NzA3MDczMjk0ZThmNWZiNTkxNWZmOGZhMjkzY2E1NDU2NzgzNmJmZmFhZjYifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L34-L76",
+          "version": "repo-lines-v1:sha256:b82a8e4fd57b730465e6ee9e2787b88f4d15f917587fb339d5fa4b318bcb947d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ZDY4N2I3NDcxNDJmZTljYTNlMzA1YTUzNmU0NmIwMmY0OGNiMjI3OGE4NjMxYzFmODYwNjU0NmFmODM5YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5OGUwYTJlYzgxNjc5MGMyMzdmY2Q3MGYzMGU2NWEzZjMyMjQ0OTU0ZTVmZjcxOGNlOGNiZmZhOTJkMjE5YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0ZjEyMGI2ZDc1NmUxNjk5MmZmYjE4NTBiOTE5ZTA3NzRiNWVjYTQyZjFlOGYyNGQ3MDQ3NThiZTAwYzVlMmMifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L466-L504",
+          "version": "repo-lines-v1:sha256:549172e0c1e54aceece0a84f3d2f9c0dc0d7763ae8bd8ea3e6a05444e6ec2d38:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxY2JjNjNjM2VjOWUyMTY5MTc5YjVmYjYwOTQyMmQ0M2YyODdlZmEwOTk2NWU3ODcyOWUxMmQxNWM0YTY1YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiZTllZjk5NmExMDk4ODgwNDg4NWYyZGI4NTcwYTljNzBkMDg0NzFiZmU0MTIwZTY5NDI4YWRiOTFjODViZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/bridge/RaopCallbackHandler.kt#L3-L32",
+          "version": "repo-lines-v1:sha256:c057aae16b14ec3b0ad783cc714b862115a06b40f28f21a53897f3a6920edd59:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxNzk2N2IyYTY2MjM4ODI0OGNhODhiOTRiMWY2Zjg2M2ViN2M1ODY3ZDdmYmI5MjdlNDQ4ZWExMzYwODcyZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmNGVkZWUxNzEyMDMwMzBkZjEyNmU1YWI4NmI1OGYwM2RlMWRmNTg4NzRhYjliMTY4MWM2OGJjMzVhNmI3YTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec527a74c3374ea1889a559aedd9808d",
+      "statement": "Logcat only receives UxPlay log lines at LOGCAT_LEVEL = LOGGER_ERR or more severe, because debug dumps carry the sender's device name, even though the RAOP logger runs at LOGGER_DEBUG; every line is also passed to android_callbacks_forward_log regardless of that threshold.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L41-L54",
+          "version": "repo-lines-v1:sha256:b188a2a011b124793165dd3b93b0ccba0acf5a7f741d417bdeddb53e6b84f0ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExNGRmZDIzOWEyOTc0NTMxOGNjMGQ4MmZmZDgyMDkxZmIxNjc5MTJkNWU0NTNmNDQxOTEzOTc3ZTU5MjEwZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3OWE0YjU3MjQ1MmQxNDM5MGEzMmZiYmE5MGQ0NTE1N2QzNTRiM2I2OTIwYjA4M2RhZWI0ZWUxZjNhMWYwMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0NjMwOTc0YmY3MTUyMWVkYjU2Y2I3MzJlZTJhNzM1MWE2N2Y2ZWRlNTU1YzBiNDVhYTdiYTc4NjliM2EyNzkifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L85-L86",
+          "version": "repo-lines-v1:sha256:2f47d0d890a63acbdad28ee564a1a6c81ad84c54911e02fc1dd8f7eb567b772d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZkYWUyZTY4MjEzYzU4NmQ2ZmY3ZTYwZDE2ZDZmYmM5NGE1NGFiNmEwMGYxZWI1ZGViMTk4MTg4ZDg2MjMwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGU2ZTlhY2JlNDRlMjMxMzQ2ZmRmZTQ5ZWMzNTRjNDhmMmU2NjhiMzFlYzc4MDQyYWEwYWFiMjAyM2ZmNmQzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzZlYmE4MjljMWM5NDQyZjI0MDliMmI0NmM1MzUyNjYzNDhjYTZiZWNlYTZjZjJkMTE5MGQxNjc0ZjM1YmVhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzI3MzA2NGU4ZjMyY2E1MzAzYzNiNDJkMDA1OGIzNmQxOGFmMDJmZjE1OGY4M2QyOGYzNGU4OGNhM2Q1NDY3YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4334002aca30408b8a0077521ab1557d",
+      "statement": "android_callbacks_forward_log forwards to Kotlin onNativeLog only error-level lines, lines with a fixed allow-list of connection prefixes, and raop_ntp receive timeout lines; it keeps the first line only, replaces non-printable-ASCII with '?', truncates to 255 chars (NewStringUTF aborts on invalid UTF-8), and attaches/detaches the thread only if it was unattached.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L106-L153",
+          "version": "repo-lines-v1:sha256:a0893950f29e37217cc70f7d34600441aadc99280f7ade01534af6a9919270f6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MjMxMDJmNDA3YjQ5ZTM4ZjI1NGNlOWFiZDliMjMwZDAyYzY2MjZlNDJmOGU1OThlNjAzMjNhNGM0Njg2MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjNzdhNzJkOGE4MTQ5ZDQ4ZDMyY2M5ZTlhZWJmMGU0NTI2ZDhkZTM4Y2E5MGZjZjhlMmI3OWRkNzZhM2MwMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkYWQ3MDRjNzNiMGZhNmUxZjNiZDFiY2E1ODA4ODczNGQxYmUxZTE5N2Q3YzU5ZmNkYmM3ZWU3ZWVhZjA1OGYifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L196-L200",
+          "version": "repo-lines-v1:sha256:c35ddd37c2890943d66d8d171695a20fcf178a3e52d70d4343fe0316d012f758:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTAwYzlhMmZmYzliMmRjODc4OWQ2NjAyZTI3OTY3ODk3ODM4ZTkyYzQyZDZmM2JjYzJhMDcwNTA2YTc2MWI1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWYzN2E1ZTBkZGI4NzhiOTYxZGMwYWZkYmUzOGQ0OThjYTcyZTM4M2ZjYWRjOWE2YWM4MDA3N2Q2MDc2MzY3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDA2YjRiMjNkNmY3NmIxNzNkN2M5MWY1ZDE0OTY4NmU1NWEyMWYyNmJmMmYzNzYyOWU2YTExZWJmZjY1MGY4OSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L666-L669",
+          "version": "repo-lines-v1:sha256:09dab83cb7c433629bbb670d9d6053a92441231802c7ebe6ceaa6e2d0e40b437:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjUxYzJkZDI3MzA4MjVjMGUzNGI2ZjYwMzAxYjZhMWE1NzA0YTlmMGVlMDExOTIyYWI3ZTUxMmM4YzNhMDQ0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc1NzdhODc4NmM3ZDZiZjAxYzM1OTBlODZiZTU3NTA3YTE1NTBjMmQ1YTgzYjg3NDFmMGVjMmYxMGMxYjFhNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGI3ZWVjNDhmNTA2Y2FjNTZiYmZjZGM1ZGY3MWY0NTMyOTBhYTc2ZTllNjE3YzEzYjM1Y2U2NWMyM2ZkNThjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2NhODE4MTY5MmEwY2FhZmQ4YzJlNmVhNGEwMTNmODMxMDFjZTU4ODk2NjIyOTk4NDY3ZjEyM2I3NzZmZjZiOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_281fae98cf02448482e67bc8857b29af",
+      "statement": "The client request callback reports only the sender's model (sanitized to printable ASCII, 63 chars) to Kotlin via onClientModel and deliberately drops device ID and device name, leaving admit unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L345-L364",
+          "version": "repo-lines-v1:sha256:21833ba7be1003c604c94275c48fe0cf15c5a7367c73f793c0bf251c54b1409e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMjA4MDk0YjI5YzkxZTc4NDI1ZmU5YjU2NTA3YjkyNjQ0ZWJhNDgzZDE5OWRjOWQ2YjUxYzIwY2UwMzkwYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkY2JmY2I4NDhjNmQxZWQ3ZGMxNDRhNzBkYWRhYmFjODY2YzQ3NWM0M2YyYzViNzRmNjNmMWNmNGZjN2FiNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyNTVkNGU2ZWQ3MDRlOGI5ZmJhMDNkNzY0MWVmMzE4ZDAzZWUwNDBmNGVmODZlODY5Y2ExMjhkYjJhYjBhYTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0c4623c12e34f1a80ff4c0e1a1552d1",
+      "statement": "LogSink is a separate native-to-UI log channel used by the audio engine: it writes every message to logcat (no LOGCAT_LEVEL filter) and calls LogListener.onLog on the Kotlin callback object from any thread, attaching and detaching as needed; LogListener implementations must be thread-safe and cheap.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/log_sink.h#L11-L73",
+          "version": "repo-lines-v1:sha256:b36a667472d578cc7fcd8b8f30da6ed298f43ba7c9e02b30f3a510697f1b4555:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MzI3NzVlZWU3NzAwMThkYjdkNzlkMDM1YTAxNjMwMTVhMDE2ZGUxN2ViYmY4ODg0OTAyZWM2ZDFkOWZjZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwNWE1M2U2MDg1ZWRhN2U5MzQxMmMxNThjZjA4MjU3MDE3NzIzNTRiZDhiOGEwMWU5NWU0ZDE0YzQ0ZTIwMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlNWNlNjYxNjZiN2E5NGNmZTI1ZGUyNGFlMjM2OTZmOTZkZjliYmFlZTk0NTUwZmNjMDI3NmJiYjJkMDllOTAifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L125-L128",
+          "version": "repo-lines-v1:sha256:820370818eb13306e55f951abd8df0d76e5726dbd887d0100699692a4fa914b2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk2N2RkYjQ0ZmQ3MzUzMzhmODFhZjBmMDQ0ZjM5ZTJmOGI3ZWJiNGU0YzY3NGY4ZmZjYjMxZDViMDg1M2NmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjMyODhjMTAyMTM1ZjViMWUzNWM3YWEzZGU1MjI2MzkzNTQ5NjM5YmU0ZjkwNDc1YmEwMmQzMmYwNmExZDRiZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTZkNDdhNDVlYjlmMGNmMjQxYjA0ZjIxMTYxYjU4NjNkYTM1YmFkZDVjYmIwMjkzOWVlZmU0MGIxODZiOGU5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDRjMTQyYWY0ZTBlNWNkZTg4ZjUwZTMyYWEwMGYzYTJiNjI4MTdjYjhlOTJhNDU1OGE5NDE3OGY2ZjExYjhmNyJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/bridge/LogListener.kt#L3-L9",
+          "version": "repo-lines-v1:sha256:474656b40ff8b0a3cd40991c819fac399242101a4f5ba70943e7dcafe09c3644:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGY0ZWRlZTE3MTIwMzAzMGRmMTI2ZTVhYjg2YjU4ZjAzZGUxZGY1ODg3NGFiOWIxNjgxYzY4YmMzNWE2YjdhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a368acfba645493c95c4a4dbf1c3c36e",
+      "statement": "HLS playback info is pushed from Kotlin (nativeUpdatePlaybackInfo) into a mutex-protected native snapshot that the httpd thread reads for /playback-info without calling into the player; each poll also fires onVideoSessionPoll. The /play response is held up to 10s on a condition variable until the player reports ready, and a duration of -1.0 is a finished sentinel set only by _video_stop and cleared in _conn_init.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L181-L195",
+          "version": "repo-lines-v1:sha256:53b71db44a1475053e6b1a224ccd5f76f1fcb0b7d3b2c07b0c9359b46a4421a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YWJmYTAzYjllNWMzNGIxOGNjZDlmNzAxZjc0ZjNhYWVhOGUzOWNhNDcwMDNhYjM1YzJhY2U0ZTgzZTczZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2YmJlMmIwZDY5NTVjZjI4MTVlZWM2ZThmNjYzMGQ4YzFmY2YwYjIxZTQ5ZDg4N2QxODNhMDQwN2Q1MWNjNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwNGVkMzdiOWJmZWVkMTg1NTkwNGJjYzg3MGIzNWRkMDg4NjE4ZjhhY2Q1OTc5NDA2ODg5OWQ0YzY1NDQ2YWMifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L376-L445",
+          "version": "repo-lines-v1:sha256:ecc6b6cc79f9b2a5b5f9ddbdac173871d26ab09d09247cae0b9c60f97b62585a:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MDIwYTliY2IzMTZlYzI5MjQ0MDE3NmExM2M2NGI3ODNjZjJkZmE0YmY0ZDVhYmNmNTVjMjI5ZmMxNGY3ZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViYzlmNTU0MDA1MTNiMjZjNjY5NzA3MDczMjk0ZThmNWZiNTkxNWZmOGZhMjkzY2E1NDU2NzgzNmJmZmFhZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhYzBkNGIxZTMwZmQzZDgwNzE2NzJlM2VjNDczYmNhYWVmNjNiNGEzNDI3MTBkOWY5NjYxODVkODEzOTY4M2QifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L92-L104",
+          "version": "repo-lines-v1:sha256:20f3c01159edb6bd886fc5ff2a7714072464b5c67abbab652ef2613acc37b7bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiNTM0MjgwYTRiYTBhMWQ0YmUxOTU2ZjA5ZDgwNmQ2YWU3YTAyMmY1MmJjOThiZjE4OTM2NzY3NzhmYjVmMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzZmNjYjg5ZTI4MzQ0NWViOTFlNDY5N2Y2NzRkY2MwNTM5YjBkZTNjNjc2YzZhNzVlNTlkZTA5MjdiYTY4YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjI4MTQ2NjhlZjhhMmJmNDk2OWRiODVkNTAxZTMxMzhmM2RiOWFkMWEyMmIyZmY1YzhkODkyMzhkODczZjQifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L324-L327",
+          "version": "repo-lines-v1:sha256:02986e284b6cda1131777b70e4ebc2ab0e88f91fecb1a59a466edd3312383ec9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdmNjE0MGY3OTNhNTgzYWEzNzBkZWM5ZTU4ODc4NjEzNDZlOTFkYzAwNjg4MTZlMWEwYTU0NTQ5MmI5ZWI3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUyMmM0MmNkMTljNmQwM2Q4MDhjNDUyNzIwNTUyODI1YjdlYTFjNWI0OTFiMjE4NTExY2FjNzQxNWNmOWQ5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzFmNGYxMjk0MmI5NzM5NjQ2NjM4NzI5NDY0YTk3MjRlNDMyZWE2MDRkYmY4YjgzN2U4YjAzZTA3NzJiNGI5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWM1MmZmOGUwYWJkNmIzZTBlNTBlOThhNmVjMTZhYWRmZDk1NGMxOGZkYTI4ZGRkYWQ0ZTBmZmQ1OTU5ZGU1ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e77bd2edb7774e19b1631f9b354d7b30",
+      "statement": "_video_reset stops HLS playback on HLS shutdown or EOS, and on a closed HLS connection only if the player is ready and paused (rate alone is also 0 while buffering); shutdown also removes HLS connections.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L253-L271",
+          "version": "repo-lines-v1:sha256:cb14beb7180e0eefc281f4792fc9b3d3ccda238a4a25622fc1d48405698117db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5MDQ0Y2JjZmVjMTMwYWRlNDg0NWIzMWZjNzgzNzliYjAzMzE5MmJhYWFkZmQzOTI0ZTM1YzMzMjQzNTk1NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4ZmNhZWFhZWRiMTkwZGUxYjJkNDI2NWY0MTMzNDExMWQxOTc5YTFmMjY3NzRhNTQ1YmU0M2I5NjljYzE5MjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliMDJhZWFlNjM4YjcxNGE4OGU0N2MyNGMzNDM1OWE0OWZiNTMxZmRkNWI5Y2UyMWE5NTcxYjM3ZmY5NWYxZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c248ab5fe40478cbbda9f61d799d883",
+      "statement": "The audio hot path bypasses Kotlin: _audio_process calls audio_engine_decode directly with the packet, codec type and local NTP time, while Kotlin controls the engine through nativeServerAudio* calls (configure, start, stop as pause, client gain, format, debug snapshot into a direct ByteBuffer). The engine is created in nativeInit at 44100 Hz stereo, nativeSetDefaultStreamValues is global, and AudioRenderer wraps the calls with a synchronized handle copy.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L157-L162",
+          "version": "repo-lines-v1:sha256:d526b1be01c1f386ccd679e8c1b3089de237c2189750e59a53422d57c041a0a0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjhjZjNjOGQ3OGU3ZmE0MjgwZjliOGJiMWFlYmQ4Y2MwODJiNjk5YjVjY2ZiYmQ1MzQwN2MzYTg3ZGRmMTdjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmRhZDcwNGM3M2IwZmE2ZTFmM2JkMWJjYTU4MDg4NzM0ZDFiZTFlMTk3ZDdjNTlmY2RiYzdlZTdlZWFmMDU4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2ZmYmQ3M2YwNjFlODUyNGJmYmQzZjhjYmNlOTZjZDkxNWY2OWQzOGY3NWMzYjZhOGQxMTRlZWUzYmQ0ZjAzMSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/audio_engine.h#L18-L49",
+          "version": "repo-lines-v1:sha256:b66d4fda5b9c0e1d999fbe27807e1c7215b732c293fd65abe493d07e75c10bb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxMTViNmJkMGU2MzU5MWVlZjEwN2I1NzU1OTY3ZTQzY2JhNmE1MDlkYzNjZDQxZmRmMmMxODQ0MTc1NDc5ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZWQ5ZjdjYjVmMzk2ZDVmNzU3NmE0OGNkYWZhNDUzMWYxNzg2Yjc4MDYyZTkyYTIwMTNhMThjZWM0ZWRiN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxZjBjNTEwNDAxYWE3MzVmNDM3ZWNhYzFjZWI4MzVjYjYzZDU3OGYwN2NjMmE3YWI2NzU5NjU5OWM3NDkyMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjOTNiZGUwNTZhMTk5OGY5Y2Y5ODc1NGYwOTcyMDIxMTI0ZTFiYzU3ZmE5MmVlNGM3YzNjM2E2MWYwN2Y5M2EifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L375-L438",
+          "version": "repo-lines-v1:sha256:9c26d7280cae95d115e128f8fc90b9effefa051666dbb559a2bc2e56bb02f7a9:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNDY4MWVkZTBhNzJiMzNhZTc0NTEzNzgwZjc2OTMzZDJjMTVjOTc1OTQxOTIyZTNkYTJjM2Q4NjUyMGY5ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliZWY3NTI2ZmI1MDQ2NjJhOGEyZmQ1YTQ2YzRkYTU4YTgzMzhmMTQ2YjZiMGNjZWJiNWY0NTkxNmZhNDVmZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AudioRenderer.kt#L7-L104",
+          "version": "repo-lines-v1:sha256:021fbb96a02da3bdd688ee4d16f5696d5e63499ebab077ebd4c73761be3bcdc4:eyJzZWxlY3RlZExpbmVDb3VudCI6OTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2Y2M4Yjg0YmJkZjFlOTg2N2I4N2JmZDllYmJmY2QwY2YwYzY3Y2MzZmIyYmVlMjFhMTQyNGEwODFlNzg1NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0ZmE3MjFjMjg1OTg3Y2I4MzFiNTc0MTM3ZTdhZWNkZjljZjM0MzE2NzliMmE2NmM4MmZhMmZiZjA5ZTJmNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b1b63486b5424467b89062b3b06006de",
+      "statement": "The video callback drops mirror packets whose first byte is non-zero (RAOP's undecryptable-packet marker), and video_set_codec_and_size returns -1 to reject H.265 when h265_enabled is off; display_pin forwards a PIN only when require_pin is set.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L164-L179",
+          "version": "repo-lines-v1:sha256:837b953cb41fbeb5bc63d6373cb8ef24ea028568d7bbb160b8db4be90acbdfc7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2YzI0ODhhOTRiODAxOWVmYzIxODNmYzFkMmFjMWY3YmFhOTMxYzMyM2IyNzgwNzFkY2Y5Mzk0ZWE2M2Y4YWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwOTUyMmM4YWE4YThhYTk0NjlmMjRmMjVhODVmYTAyYmU2NzM2ZTE2OTRjYmE3Mjk5NjM0NTMzZWM0MGU5ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5NmYwNjgyYzgyNDg3NzExNjdhZDI3ZWU1OGRhMGE0NTdiN2Y4MGM1MTI4NGZiZTYxMTJmMmJiM2QyZWNiZTMifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L234-L245",
+          "version": "repo-lines-v1:sha256:ec6b7f9ed99b78e37b2f5f5c829f97f5e8b20ad5daf92a28cb33eff584fc936b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzZWM1MGQyNWI5NTMyMDI1ODBjOTI5ZWJmYzhjYzY0NzQwYTk3MmY3MDQ4M2FhMWUyMjNjY2Q0OWJmMzZlMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5YjM5OGRjOTJlMGRkNjBmMGUwMDU2NzZkMTJlN2RlYWY0MzEwNmRlYzUyNjRkY2EyZDdiZWFlMWEyNzkzNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0YzRlYjZhMWEyZGJlOGQ5ZjNmMDliYzU0NzUwNjhiMDA1OWU5NzI2YTcyZGEyMzJlNTFmMzczMjM3M2Y1ODcifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L455-L464",
+          "version": "repo-lines-v1:sha256:5bfea0948b1d8c390eb858c7e48398662e349264141aa9b10c6f62fa19c9b6f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiMjE4NDlkMjkxZTg1Zjg0MjFhNDhhODJjMzEyOTFlNmNkZGNkMzJkMWJkMTBmOWQzMDQyZDI0ZGYzM2RjMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmZjFmMTNlZjMwYTBkZmQyYzE5ODE5NDM3MWY0ZDhkMzMzZjYxNWFmMmYwY2YzZTQ0OTkwNzQ1NjE4ZGQxYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzNjM4MmQzMGE5NTliY2YyZDBkZDc0MjUzMzg2ZmNhMmUwMGQwOWZhNmM0NjljNDVhMTE1OTRjZTUwOGRlMTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2475c1055c3c46d2a632c7f6b5c5d92c",
+      "statement": "nativeInit with requirePin generates one random PIN per server run (fallback 1234) stored as the pin plist entry to avoid UxPlay's random-PIN retry path; configuration setters (display size, plist, H265, HLS, features, codecs, language) are applied between nativeInit and nativeStart, and nativeSetLang appends to a retained list because raop keeps the pointers.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L100-L111",
+          "version": "repo-lines-v1:sha256:86fcd5c19788d8b09fda3c54177cda445a29b93e7d1e1fe46aa964abadef2c91:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViZTZmMDI1NzA0ZDRjZDZhMWU3YzZlNzhjMjU5YmE1ZGM5YWRjMjFiNjhjMTNlM2E2YTIzZWIzOThjMTUxZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2M2U1NjBjZTdmOGEwMzE4YjkxZDk2MzIwNDA0YzY1YjY2OWQxOGVhNThlODMzNzhlMTdhMTJhMDBjYWQwYTYifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L203-L362",
+          "version": "repo-lines-v1:sha256:0267a28458580201c24a895e9cb914fb8a8b37708a6e45c88120b483afa7f2ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlMjQ2ODFlZGUwYTcyYjMzYWU3NDUxMzc4MGY3NjkzM2QyYzE1Yzk3NTk0MTkyMmUzZGEyYzNkODY1MjBmOTgzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmZWZjZjVmYmNhMTgxMDU2OWJhNWM5ZGJhOTUyNjQ4NDA3ZTZkNzU0YTdhOTk1MTAxYjkwYzJmNjdiNGI2ODA2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI3MjcyZjVhZjVkNmE2YWNmNjhiNTQ5NjgxOTgwZGUwNDhjOGM3YTU1MDZkYTBkMzkxY2YxYWM3ZGZhOTAzMGRhIn0"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L396-L452",
+          "version": "repo-lines-v1:sha256:b9f1a55cf223b7e47ee4b014e09217063587c1da3fa45ac40f78024346ccf0c1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0ZjdmMTdiMTY0YmQzZmM4ZmYzMTdiNmU5MzNmYTQwZDk2MmI1ZmQ5MGIzMDJmNzk0N2YzMWY3ZmI4ODA2NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3ZTg5OGI5OWJkNDkyMzkzNTAyNjliMjZiMzU3ZTFmNTg1NWM5NGUwNmMwNzAyNjFhZjRjN2VlYmUwZjZkZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNjVhZDhmMWIyNjg5MGU3MzNkMWE5NmRmODM2YWI1MDE5NDNjZTExMjE2Y2RlM2Q1MzkyYjNiMDQ4NDY3NzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhMDEzMTZiZjJjNzI1MmRkOTVlMjA4NzAzNWY5ZTBhMWVhNmE4ZmVkODMzZGU0NDY0YmQ2YTcwZTU0ZTM1MzgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-21T08:15:36.132Z"
+  }
+}

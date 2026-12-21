@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:53f958a1244c11b1b8a52c2e365a7bb1b399a6dd9fdd0dd610ea6de327ae141e",
+  "claims": [
+    {
+      "id": "claim_ed66b18f4167419ebbd0d80772d56b94",
+      "statement": "AirPlayService is a foreground LifecycleService that owns the native receiver handle, the NSD/USB mDNS advertisement, the video and audio renderers and the StateFlows describing server and session state. It implements RaopCallbackHandler and LogListener, so native threads call into it directly.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L659-L664",
+          "version": "repo-lines-v1:sha256:6364d0fbba077a3e2e28dbdf716c11d028308928f8facbfd9152dc32369a2482:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU4YzJjOThiZGI1YWU4YWM0ZWNhZTg4NzA2NDQ3ZDg1MGQyOGQ0MDYxN2VjMjhkY2UzODlkNjhiM2UxMjU0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk2MjY3YTI3MTAxN2RjZmEzMTYzYTgxZTdjMWY1ZDY0MjNmYTBkYWYxZjkxMTJiYjk5Zjc0NTgzMTExYWFiYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTBlOTE4NmM5NWNkMjllMmIzZDY5ZTI1ZTAwMjA3YjU5MGJmNjQ5YmQ2NjA3OTM2YTRiNTNhOTYzNmYzNjk4NyJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L83-L125",
+          "version": "repo-lines-v1:sha256:be0ebea166dcce8f6f220e852d5018f3ff2a0f5ddef143df002169b111296b65:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNTJjNWYzYWZiYWRjZmEyYzk1M2Y3ZjE4NmExNjA1NjI5ZDQxNGM3MzJiYWExYTQ2YjQyNzI5OGY2YjAzMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkNjE0Y2I2MTkyYmNhMjgxNjQzMWU4MzNhNmQwODdkZGM2MjEzN2EwMjliMTUzYjg4NWJkYzgzNjhjZjliNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkM2QyNDkxZWU2NTVjNTNhMDVlZTQ2NjdkZDRmOTkzNDg2MWMyNzZjY2YwOWFmNmI3NmE4Y2JkNDY5ZGMwNjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_64f0c121773e4782b01d06610a366c31",
+      "statement": "_startServer is an ordered sequence. It checks local-network permission, takes a partial wake lock and NSD multicast lock, calls nativeInit, applies preferences, calls nativeStart and reads TXT records and service names back from native code. It then registers _raop._tcp (only when audio is advertised) and _airplay._tcp through UsbMdnsAdvertiser (USB_ONLY) or NsdServiceManager, sets RUNNING, and promotes to foreground. Failures at permission, nativeInit or nativeStart go through _failStart, which releases the native handle, NSD and the wake lock and sets ERROR.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L369-L483",
+          "version": "repo-lines-v1:sha256:a519cee535b95298c63241bfe2a5ea10cb3d53646320d2e1681b983dbc900f24:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI1MTJjZmRkMmU4OTI1MDU4Y2JhNjlkMTk2MzI3NmM2YWUzNmRlMDEyNTY1MmU0MmQxMWRkZDBkM2RjNWY4ODNiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhNmM2NTI3N2FlYTdhMzI3YmFlZGFiNDgxNjY4YmI1ODY4ZmRmZWMwM2Q5NWY0ODEwOTI0ZjkwNDEwMmY2ODFiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0NGY5NWQ1MzgxM2E1OGJhNjZjNGM2MjQzMDU5MWMwYmFmM2U2ZDQ5Y2FmYzU5Yjc3YTU3M2QwMDQwNmMzYzkwIn0"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L518-L533",
+          "version": "repo-lines-v1:sha256:f3bcec6cc7f175a56b020170a4d65d28aff1fceca23c77c75ea328346eac58ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTUxMjAxMGNlMzE2NDUwNjgxMzZmMjcyODk5NmIyNGE1NDU1MDdmMjM4NjA1ZTM0NThmNjNlYmI4MWQ4NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYjg1MjI1NDQ1ZGYwODJmYjc4MWM4MDZkNjVlNDdlZDI0MGNkZjY4ZDNiYjc4M2VhMjFkYjZkY2Y1NWJlNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhNDkwMWUyNGU2YWEzYmZlMDgzN2U0YjMwYmRiMmI2ZjcxYmQxZDIxZjQyZDY1ZmQxNmM3ZjMzM2UyOTgxMmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_52d0bcbab9b44f13aff488c64b6304d7",
+      "statement": "ServerState has three values: STOPPED, RUNNING and ERROR. _startServer returns early only when already RUNNING, so a start can be retried from ERROR. _shutdown tears down the native server (nativeStop and nativeDestroy), mDNS, the wake lock and the renderers, resets all session flows and connection count, and sets STOPPED.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L1208-L1212",
+          "version": "repo-lines-v1:sha256:ed46df4117b667b67bb3a88837127b910bdaa05f0993a0529f5325962d33e989:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E4YTgzMTBhZjIyZTI5ZmNmZWFkODJhNjdhZjY5NDJmMzdkNTIzNjM2OTRhNDk3YmYzNjcwNzk2YmY3ZDVhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWE5YThiZTRmMGU1OTZkZTg0OTdjYzMyMjhhMWU4NjZjZjkyMjM0NzY5MDc1N2ZkMDA1MDUwNDAzZWIwNTZhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWJiZDEwMDcwOTVkMTAzYWI5NWZlZmI2N2VjZWI1NDA3ZjI1NzZkODkwNGNmZTUyNDJiZDU5NDZhZTkxNjUyOCJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L535-L583",
+          "version": "repo-lines-v1:sha256:56b0375043b00a97098e1a95e33dc401c0eb8fbfb7b61f8526edbe622969b211:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkZjgxZTg5MzVhYWQzOTdjMDQxNjEzNmVmYTFjZjRmYjQzNTBlNjlkNjMwZWM1YjUzOWU0NGEwZjZhMDk0ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkMDI2Yzk4ZjFlODIzNzhlOTliZjY3ZDcxNGI1ODc2Zjc3ZDIxMWIwMWViZmIwMTcyZDA1ZjMyOWNhOWIxMWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d0fed7716b34e0c95df7cff09b01c25",
+      "statement": "Preferences marked restart trigger a debounced (500 ms) _restartServer that shuts down and restarts the server only if currently RUNNING, and stops the service if the restart fails. Rotation does not restart the server: it re-sends the display size only when the resolution preference is auto, and it takes effect from the next session.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L352-L357",
+          "version": "repo-lines-v1:sha256:a0eb2f456e1055457b9c7aa6340bc1e8f498c5b45d22af5035f93a5dc95ebb8e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI1OWFmMGFlMjFhODk2MDFkNTk0ZDQ5YTA2OTMzZTViMTU0NWJjOTYyN2E0YzRkYWFlYzAzYzlhNmQwYTE0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWUyOWFlNDhhM2ZhMjlhODZlNTEzYTQ3YzBiYTE5OThmOTRlNjdmNTBiMDRjYTgyNmU4NTkzMjViN2YzZjFhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDU4NzczMTllMDUzZWU2OTcwN2UwYzI1YTM3OGMzMTVhNzQ1YTkxMmZjYzE1MjBiY2E3OGFhNDFiNDY4YmM1NSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L507-L516",
+          "version": "repo-lines-v1:sha256:2cfc1269795c47c220b7c8beb37391b5f8d44897d278f1f2dd693684e67cad6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MDMzYjRiMTJlNDJiOWRhMmVlNGMyNmE5OTRmMjQ0NmVmMDljNjM2NjBjNWIyY2I1MzlmZGUwYzQwOGU3YTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiYjliNDFkMmJlN2UwNTZmNWVkZDI0M2IyZWQ1ZjhhZmEzNTQ2OWVlYzRkN2E1N2Q3NWZhOGU4MmZjMWEzMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNjE3MmVlN2I2N2I4OTM4NjY1ZWY2N2U5ZmRlYTVjNjAyMTRkNWY5NTIyOGNiNWNlMWJjZWM4MjdjNzNhN2YifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L542-L547",
+          "version": "repo-lines-v1:sha256:ad92b81c0a067985873db37d0bbeade1032b474879c54f8f3a90644ab323454a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGEwZDNkNjg3MGU4NTFiNzg1MDE1NzFjN2EyNjg3YTQ4YzJjMjI5YWVlZmZmM2Q0N2JlYjY1MmUwNzVhNmJmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTExZjMyMDFlMjhjYjVhYmU3MTQyMGVjMTcyZGYyYTk4MTVjYzQ1MGYwNzg5ZGViY2ZkZDI1NmU5ZWRlMzhlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGRlY2Q3MDUwZTQyOTEzYzc5Y2QyYWEwMDhjOTU3ZmFhMjcxYjliMjQ3NWI3YTBkN2VhNzVjYTY4YjU0YzRjYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f808261e1e5c49219a94cce9033a1e15",
+      "statement": "The server is started either from the bound UI via startServer(), which calls startForegroundService to keep the service alive, or from BootReceiver via an ACTION_START_SERVER start command. The boot path promotes to foreground first and stops itself if the server did not reach RUNNING. onStartCommand returns START_NOT_STICKY. BootReceiver requires BOOT_COMPLETED or QUICKBOOT_POWERON, the BOOT_AUTO_START preference and a loadable native library.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/BootReceiver.kt#L10-L27",
+          "version": "repo-lines-v1:sha256:67652dc329205f18cd13bc9579337a9990585e835c6f38d6e76a1ef550add032:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZDYxMGM2NjA4MzhjYjFjNDFhMzVmYjAyMDVjMDVjMWVjMjg1MGY2NWZiMzJjN2U2NTlkZjgzMDYzMDU3MDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0NTRmMjVjNzRjMzQxMTUyZWI5YTRkZmFiNjk0MDUyODY5Y2U4MzBiNDAyY2EzNGNjNGM3MjNhNjc4OWVmYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L360-L371",
+          "version": "repo-lines-v1:sha256:9a47e956e4be46300e85ad07739894449c0516fb85f5181521dc8eac8d5084a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMGI0MjA3ODVmNDRhZjYzNDJiYjUyNDRlMDE0ZjA5MmYwZGRkYzgwMTNiNTc2ZTBiOGE2Yjc3MzhhOTZkM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3YTUzZjdhZWQ5NmQ3Y2I1NThkOWIzNzQ2OTg3MzQ5NGIzNTc3MWRjNDdiMzIxNTVlY2U0MzAyMzcxMzZmY2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_453c8ef899e741f9a25a64c74b6b76e9",
+      "statement": "The foreground notification uses a low-importance channel and FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE. It shows track metadata with transport actions only in audio-only mode with a title, and otherwise the PIN or a generic running text. It is refreshed only while the server is RUNNING.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L1109-L1131",
+          "version": "repo-lines-v1:sha256:222061555bd398b8a4f808e708e73ebad6fa5f6bf5a383f490e6da0391813344:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YjlkN2M4MWU1ZDgwZjAxNDViYjUzNDJkMDg5NmVjNTMxMmE2ZGQ1OGVjYWQwYTUyNTA3YmY2MDgzNThjNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlZGE0YWRhYjQxZTVkZjM1ZTVmYWY0MWFhZmM0ODM4NTVlZTVmMDA0OWFiOGVmNGFjYjRjNjA3YjM5MTExZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwNTMzNmRkMGQzYjIzNGVjNTdiMTgwMmUxODJjMzZiOWE4ZGFjYzZkN2M4ZGIyYTM5MGIzYjQ5MGI3ZWFiY2UifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L1143-L1178",
+          "version": "repo-lines-v1:sha256:3539b91db5cb32ac261103a79d1723ebc653e20126779f365d694c531b7326fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiNTQzNWQ1Y2I0OGVmMzkzYTM0MzUyOGJhNGRiNWI2ZWJkM2Y2YzRmOTkwNzViYjFhMmQ4OTYyYjBjY2ViMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5ZGRiOTY0ZDQyYTNhOTNmZTE4MWUxZjEwOGMxN2RlNWQ3MGE4M2JkNzc5ZWEwZjA1MTIwY2ViZWMwZjBjNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzY2M2YzlhMGVlZmYxYzk2NGUwMjYwNzdmMTJkZDA1ZjNjMjIyM2Y4YjM5ZTkzYTc1MjgyMmMwMWJkOGNhMmQifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L1202-L1206",
+          "version": "repo-lines-v1:sha256:530f5786868a1ece33a36f253c4cefc65095b0e74c95b173e5dc3eb974a83956:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFlYjMwZmZkYmYwZGNhNWY2NDVmMzE0ZGUzNmE4MTA3ZTRlNmE0OTcxZWU4YWRmOGJhZTdhNzQxZTU2NzI0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmYwZDc1OTUwZGYwZmY5YTNlZTk2NjM5ZGNjOGZmNWVhZWRiNDBkNjgyYmVhOTI2MjJiNTIwZGQ4ODdkOTNlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjQxMmViYzYxNGU0NzhhM2U5ZmUyNzUzMTkzMzRhZDU0MDE4ZjQ5YmJlY2UwZjMyNTVkYzA0ODM5Yjk3NDZlNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8030260714694a6e959e8bcbd5eca2a4",
+      "statement": "Connection counting: onConnectionInit increments connectionCount for each native sender TCP connection and onConnectionDestroy decrements it, floored at 0. When the count reaches 0 the service ends video playback (before resetting poll state, since clients may drop without POST /stop), stops the audio renderer and clears the audio-only flag, track, position and duration. It also resets DACP and sender volume, deactivates the media session and fires ALL_DISCONNECTED.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L819-L856",
+          "version": "repo-lines-v1:sha256:836aeae50c68968a7d0abebfa823684037118ace95f426710c29164a67f7f97f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTZjYzk3MGVjN2Q1MjhlNDk5Nzk4ZmIxMTYyOTkxOWJlYzhhODM0MzJiZDczNDYyNzk2MGVhNjAzODdiMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwY2Y1Mjc1YzgwNjJhZWI3MzY3NDgwOWM4OWY2NGUxMDViYTFhYjFjZDdiMGMzNTZkMmVlZTA4MGQxNThmY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5MWU5ZjZkMGQ4ZGE2NmI3Nzc1M2NmYzRhYTk1ZWIwMzgyNTMxOGZjMDRmMzY0MjcxNGZjOWZhOTBhYzM3ZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_78783a9d4e334aedae1d74a90566e197",
+      "statement": "Session type is derived from independent flows rather than one enum. onMirrorRunning starts or stops the video renderer session and sets audio-only to the opposite of running. mirroringActive is set only when onVideoSize reports a positive size. onAudioFormat with a non-screen stream enters audio-only mode, which activates the MediaSession. onVideoPlay and _endVideoPlayback manage AirPlay HLS video playback.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L631-L639",
+          "version": "repo-lines-v1:sha256:f1f7b4ddf95c55f022ee55707f331e7b3242695eb7e80b89a8395d25f64479e4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQxYzExOWMxOTViZmU1YmZkNzQyYTJjZjRmMDE3NWEyZDExMmI1OTY5MzU2YjMyYWY2ZTEwMTYwYTcyN2YzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjAzY2M5Y2YzNGEyYzkyNDBlMWQyNzdiMDI5ZWFjZTQ0YmMyZmM4ZGI3MjI3OGMyNGE0ODE5NDE5N2MzYjQyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDdiMWY3NDk2YzJkYmQ3ZTg2OTU5NzE3ZmM4ZWI1MzJjMDMwNGRmZTdiOTUzMGE5MmY3MWFlNzY5MmE5NjEwZSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L675-L723",
+          "version": "repo-lines-v1:sha256:48a37c357c8f232c83d53543ee363bbb168d0e043583156313f613d4dcae3fb2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZDNmODE3ZDRkMGRmYzQ4MDJiYWNhYzM2OGIwYTIzZTVlOThhMGQ3MmNmMWZlNThmODI2NDM0NTFhYjc4NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2ZjU3N2U2MGI5MmFiNzRhMDQzOGM1ZWU2MmNmN2IxZGRlMWIxOTU5ZjczNzljODk1Yjg1OTBjOWIwNzQyMGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExY2NiODQwNTdiNzA5ZTQ4Y2ExMWI0YjNkMjUzYjE0Nzg1YjdhYjg1ZTlmM2Y4MTdlNDNmZTk2NWM5YWMzN2QifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L913-L940",
+          "version": "repo-lines-v1:sha256:fd9c4eaf84ac98649527b722a92f1aa5009340763981b70a80381016365b291f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMTJkZTg1MzVlNzc4NmMzNzlhMWY5ZDJiMjVlOTliOGQxOGRjNjBiZGMxMjk5NGE5YmZlMmUzZjViZDA1ZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5N2FiOGRkZDNmMDJlMWZjNjQ4ZDI2OWQ4M2ZkY2Y2NzdlNjcxMDUzYTFlOTg1MjY4MTMyMzlmY2QwYTUxNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3YTJlNTYxYWJlNGE0YTliMWY0ZjRjNGU0OWNhYmM1NzhhZTFlMGU2NTQ4YzYxMjFhYjBhNmU5ZDgwMTNjYzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_47aabd87fceb4184b665ddbd8e67c9f7",
+      "statement": "A pending AirPlay video session is inferred from recent playback-info polls. videoSessionPending() is true for 3 seconds after a poll while no video, audio-only or mirroring session is active. It is suppressed after a stop so lingering polls cannot bounce the UI back to a pending state. onVideoPlay increments videoPlaySeq so the UI resets transport state even for back-to-back plays.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L126-L147",
+          "version": "repo-lines-v1:sha256:535dc4e98f12c4a82f107a362530af695e08833b009ceb10ceea14cb2dce7477:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0NWMwOTMxNTRjYmExODQ5MmM0NDI4NWFmNjJjZDIxZmZhYjgxN2M5ZTY1NWQ0MGY4MTAyNjY5YzZjZWRmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5ZjM3OGQ3MmE3YWY4M2Y3MzNlYTA1OTIyYWUxNDBmOGJiYTIyNWNjM2JhMzhmNTE2MDFkZWFkNWFlNjNiNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3OWQ3MTYyNTk3MDk5MTBmODliM2ZiYjk4ZmJhM2ZmMzIzYjZjZjBkN2FhNGNlMWRkYmE1NTQ3NTNjNGQxMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiNDYwNDVhMmViYWY0YjFjZGE0MDg2NTg1MjAzYmUzY2E0ZTQ1NmQ5ZTQ2NDkxNjRlY2M3YTUzNzM5MTY2NTIifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L631-L639",
+          "version": "repo-lines-v1:sha256:f1f7b4ddf95c55f022ee55707f331e7b3242695eb7e80b89a8395d25f64479e4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQxYzExOWMxOTViZmU1YmZkNzQyYTJjZjRmMDE3NWEyZDExMmI1OTY5MzU2YjMyYWY2ZTEwMTYwYTcyN2YzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjAzY2M5Y2YzNGEyYzkyNDBlMWQyNzdiMDI5ZWFjZTQ0YmMyZmM4ZGI3MjI3OGMyNGE0ODE5NDE5N2MzYjQyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDdiMWY3NDk2YzJkYmQ3ZTg2OTU5NzE3ZmM4ZWI1MzJjMDMwNGRmZTdiOTUzMGE5MmY3MWFlNzY5MmE5NjEwZSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L671-L689",
+          "version": "repo-lines-v1:sha256:052f5b1f77584d6ff979e5daf85dffe450a1114e8ff0287947421a2cef53fdd2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiZjc5NTk4YWI5NjAwM2ZkMmVhNDJiNTE4OWM0NDdlMWJjNDZmYTZlNzk1MjllM2FiNDUxZjE1MzAyNjMyZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzYjAxZWVjMGZjNjE4MWQ3YzAzZGZhNzJmMGQ1Y2VmNmFkZjJlNzk3NDM4MjI3MDhkMTYxNGJkYjRmNjRmNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhMTYwYTBiYWJiNjkxMTgxZjRhNjAyNGViYmY2ZjhjYTFjMGZiYWMxNGNmMDE5ZmNkMGVhZDk4ZGE2YTc1OWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_84c3244ecb5d45448104b030a7171d62",
+      "statement": "MainActivity binds to AirPlayService with BIND_AUTO_CREATE, hands it logCallback and pinCallback, calls MainViewModel.bindService, and auto-starts the server when AUTO_START is on, the state is STOPPED and local-network access is granted. While STARTED it polls MainViewModel.updateFromService() every 200 ms, which copies the service's StateFlow values into the ViewModel's own flows for the Compose UI. UI commands go through the nullable service reference and are no-ops when unbound.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt#L128-L139",
+          "version": "repo-lines-v1:sha256:c6b4b9ae67312a6bc59639c135a2ae65018b290ea4b98a9cdf5ee875d17e90fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNDExNmRhYzZmMzhjODEzMmUyNmQxZTc0YTMxMTBjOTkxNjIzZDljZjFhMTcwYjZiN2M5ODMzZDdlOWMyMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ZTJhYTM4MmMzOTJkMTBhMjVjZTA1ZWIyMGJlMzk0MmRlNmY2ODk2ODA5ZDNhYWU3NTBiZTkwZDM5ODMxMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3Y2FiNjg5MTJkMDY4MjJiM2UyYzdhNTk1N2RjZjU3YjUzMmY2MmQ0NmRkMTQxY2UxZWU3NjlkOGUyODQ2ZDcifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt#L44-L85",
+          "version": "repo-lines-v1:sha256:3d056b691a54230e224dba897e4ea9b5aeee6e32ce4d901a7f264e53f2d5b6a7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMjhlOTM3NjY5Mjc0NDMyNTA3MDAzZmFmZTA0OTVlNWJhMWVjMWU5ODM5OTg5YjE5ZTNiYzI4NThhOTVmOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhZGU5ZjBjZDU0OTY2MzkzNzlhYmU2MjE0NDAwOGVlMTRiZDMwM2VlZThjNGQ0MzI3NjUwYTg1MjI0MTI5ODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjMjNiN2JmYjMzYWFiYmFmZTE2YWI4MDRjMTAwZDY2ZWZjOTgyMjk0M2U0OGIxNDA2NmY0MzJkNjk5ZjViNjkifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/viewmodel/MainViewModel.kt#L261-L277",
+          "version": "repo-lines-v1:sha256:ca3cd05eca91ac4c5da945d46f7caf9f90782af9964d194deba92c2a7a04d388:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDg3MzQ1MDBlMDIyZTkwNmUwYzMwYTc0NzRlNzM3NTRhZThmY2UwYzZjMTgzOTA1NmY5NjMyZDA2MjkyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1ZTRkYjQwYjE0MDVmMTIwZWZmNWFiZTg1M2MwZmE5NmM0NzUyZWE4YjBkNjlkNjcxZWNkMmMyZjk1MWFkMDEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/viewmodel/MainViewModel.kt#L377-L431",
+          "version": "repo-lines-v1:sha256:8b32313ad691837f9d29c88640086252ad802c70d738e2d502e2ca3774e17d04:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkOWVmZjdlZjhhNmUyZjRkMmE5ZWZmMDUxMDliMzkxYzliN2ViZmQ2ZjVmYzgyMDkyYWRiZjA2ZDRiNGMzYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlOTk5OTg5YmE1ZjExMDcxNGM0ODViNDgyNjNkNGZkZDNhNGY5ZTNkYmViODhiODZlMjgyMGVlMzIwMGQwNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwMDQ1MGIzOGUxMWFkZjA1ZTM5NmVhYjJlMDNmMDc1ZWY5YjU3NmVlMmNkZWU1MTZhYmVhODZmN2ZlOTJiODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_494e4f5cf38e4be78fcf552dce0f45e0",
+      "statement": "MainViewModel.updateFromService applies UI-specific reconciliation. A new videoPlaySeq resets overlay, speed and scrub state. Optimistic play/pause and speed values are held for 700 ms against stale snapshots. Video fields are zeroed when no video is active. Debug info is collected only when DEBUG_ENABLED is set.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/viewmodel/MainViewModel.kt#L377-L431",
+          "version": "repo-lines-v1:sha256:8b32313ad691837f9d29c88640086252ad802c70d738e2d502e2ca3774e17d04:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkOWVmZjdlZjhhNmUyZjRkMmE5ZWZmMDUxMDliMzkxYzliN2ViZmQ2ZjVmYzgyMDkyYWRiZjA2ZDRiNGMzYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlOTk5OTg5YmE1ZjExMDcxNGM0ODViNDgyNjNkNGZkZDNhNGY5ZTNkYmViODhiODZlMjgyMGVlMzIwMGQwNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwMDQ1MGIzOGUxMWFkZjA1ZTM5NmVhYjJlMDNmMDc1ZWY5YjU3NmVlMmNkZWU1MTZhYmVhODZmN2ZlOTJiODgifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/viewmodel/MainViewModel.kt#L433-L440",
+          "version": "repo-lines-v1:sha256:9fd41447ef5daebdaa72240603445f637217d808e1fec4cdd0371753407d7bd7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRmZGJiOTU3YzY0MmU4Yjc0M2UwN2Y4YWJiMGQ0MDNhZWZlYzMwMzMzODAzYmU0MTJmMGE2ZDYzODI2ZTQ5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e820e983409643e7bd5327ab54e39b2a",
+      "statement": "MainActivity applies lifecycle policy from service state. Keep-screen-on requires KEEP_SCREEN_ON and a connected sender. Auto picture-in-picture requires a RUNNING server with at least one connection. In onStop the server is stopped only when RUN_IN_BACKGROUND is off, the activity is not changing configuration, the server is RUNNING and there are no connections, so it never stops mid-session.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt#L186-L208",
+          "version": "repo-lines-v1:sha256:3127cad599792028f6fcb07dd8e2f25662ec4222c683a59edb3f341b3ff9b516:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3MzRjOGMzZDA0NzA0OWUzYzhiNTU4NDZiMmU3NzBjZGQ1NGVmODcwNjc1Yjk2NDdkM2RjZjIxYzFhYzljNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxNWNhOWYzNTYxZjYyNjlhMTI0YTExZDIwMDM2YmM5NTVlMTY2MDk1MjBlYWRhODQ3YTg2MWE1NDc5Yjk5NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzNDViMzYzOTJkMjFjZTM4MDdmZTk4ZmRkNThlZWNiNDQ2OGI3NDUwMjA2YTkyZTljMTBlMDcwYjYyOTY2MGIifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt#L87-L96",
+          "version": "repo-lines-v1:sha256:845bc2920446311987fd14eff06388c464048ecfdb3ebb590b90596175dd0d95:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNTlhZjBhZTIxYTg5NjAxZDU5NGQ0OWEwNjkzM2U1YjE1NDViYzk2MjdhNGM0ZGFhZWMwM2M5YTZkMGExNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhOWY4NmQyOGU3ODRmOWZkMzFmYjcyZDE1ZjYwY2JjZWFhZmRkNjY5Y2JkNWI2ZGE3ODg4YTAyMzMyMWViYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5NDMzYjI2ZmZmMTNjN2Q1MDAxZDVhOWQwODAxZGM4OGEyZDEzMGNmMmM1MzIzYmU3YmEzZDY3NGRmNDA0NDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_94b882959a764a46969df1444f7719a1",
+      "statement": "NsdServiceManager acquires a non-reference-counted Wi-Fi multicast lock and registers each MdnsService via NsdManager (DNS-SD) with TXT attributes. Registration failures are only logged and do not change ServerState. release() unregisters all listeners and releases the lock.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/discovery/NsdServiceManager.kt#L11-L59",
+          "version": "repo-lines-v1:sha256:b190ea5573838d41e065a39bf304dd4f88bd5fb36d7943383aba099637edc787:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkOTMzYmExYjI0Mzk5MjQ4OTQwNmVkYWU4MjIzY2YzNjgzOTIzZmU2MTQ1M2UxODUzZGEzOTYyOWY0YjAzNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwODM0MmQwYjQzMzc0NjZiYTkzY2Y3MzhhMzgwODA3YzIyMGQ4NjRkNTQ3MDE5MGIwZjMwNGEzMzU5MDMzZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2OTgyMTk3NDg4MWU2MzdkYzhmNWI5MDk3YWZjYzk2NDgxZjYzYWRmZmNmMTBmZTNhNWY5Yjk0YzQ3ZDgxZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d3af4baa496490cb6c55d4f7dd73e47",
+      "statement": "Sender volume in dB maps linearly to a fraction (-30 dB to 0 dB, with -144 dB meaning mute). With SYNC_CLIENT_VOLUME the receiver's STREAM_MUSIC volume follows the sender, and local volume broadcasts drive the sender through DACP volume up and down steps. Otherwise the sender volume is applied as software gain on the audio renderer and video player.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L1232-L1235",
+          "version": "repo-lines-v1:sha256:cc1a7b554b5d38c0505794911f4deb2e8abcc00d246fe92484967d3e2873110c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBmYzZiYmQ3ZDgwNDMyNjFmOGU3YWEyZTc0NzY1OTViNjdiZTc3N2UxMTk2NjA4ZjI1Mjk2NjliOTNjZTBiOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGU2ODY1MjVlZThhMTczNWU5YTA2NmNmOTE1MDljZDNhZTg0Mzg5ZjZmNTNmMGI3MmY3ZGMyM2NkNTYwZWQ3YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWM1YTJmNzJmNDg3ZWJhYTA1OGNlNjc4MjljOGQ0ZWIxMzAyNjNkMDk2NzBkOTA1MmFiOGRmMTYxNjVlYmJhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5NGQwMmE4MTIxOTQ0ZDE3NmQyNjVlOWJiOWNjNTlmNmFiODkwYmNhZGY4YWVmZGViZGJiYjRmMmVhODQ0NCJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L725-L817",
+          "version": "repo-lines-v1:sha256:2b3feb84390b99ffeced694d8be77af647252367d7f3e06cbed2324a88cad165:eyJzZWxlY3RlZExpbmVDb3VudCI6OTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmMjgwY2VlY2ExMzE5MGU0NmQyMWY5YzA4ZWZjMGRmYjZlMzFmMzFjNzg4NzQ0ZjlhZWFjZTc0YTUzMWQ2MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyN2RlZGRmY2FmMDMxNDFiMjZhYTU0ZjlkM2NlYmRlMGUwZWI1NzA5OGU3MmQwZWEyZjlhNzcyY2ViNTExY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxYTNmZjYyYTAxYTE3MjQ1MGM1MDUxMWZkZTY5NGUxOTc2YmYyOWYxNWQ0NDBlMDgyZDkyZTdmYmY1OGExODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c433c6a42024beabdfdcd9e764443b9",
+      "statement": "The AirPlayService hardware address used for the native server prefers a usable wlan* or eth* interface MAC. Otherwise it falls back to a per-install random locally administered MAC persisted in preferences, and finally to a fixed AA:BB:CC:DD:EE:FF.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L1057-L1107",
+          "version": "repo-lines-v1:sha256:dfd5db576a8ccb62686046033bfa21ed3e8b9cf08122d929d43acd5d18854502:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMWEwNTQzMzJjMGZhMmQ1ZmY1NTA1MWVkOTQ0MDIzYTc0MzlhMzdkM2Y4MzY5YTBmMjRlODQ1NzE1YjdhYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1MGEwYTY1N2Q4NGUyZjM3NWZkZGQzMTI1OGFkMzYyNDY0OTkwODA4OTQ5NzUxZDRlNWY2YzkyMDBlNjBhMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlNzE3OWE1ODljMDgzY2YyMDkyNjEyYjI4YjI3ZWRjMThkYjdmMGIwMWI3MzI3NWU5MWRmN2NmN2M0MWRkMDkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-21T08:15:36.132Z"
+  }
+}

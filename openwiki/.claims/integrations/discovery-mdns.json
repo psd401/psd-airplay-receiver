@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f4b9e9198d9fe34331f2ef456c3a37ed7be73638034fb5c55b4421fdf44586ea",
+  "claims": [
+    {
+      "id": "claim_ffffd1c1648544ff9ca7f545feccf97d",
+      "statement": "The Android dnssd shim replaces UxPlay's Bonjour/Avahi backend and only builds TXT records and the RAOP service name. It opens no sockets: unregister and get_txt are stubs, dnssd_get_service_fd returns -1, and dnssd_process_service is a no-op, so registration and withdrawal happen in Kotlin.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/CMakeLists.txt#L94-L122",
+          "version": "repo-lines-v1:sha256:3319579e5510b38e6f0b55fb089b80760e17252f4b99ba62c409e2b1fff5ed15:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0MzQ3OTVmNWY2ZGM4YjNkNzFmNGU1YWEwODgxMTNjNmQ4ODQ4MzY5Njg3YzBiMWI0MWJiNjgwZTczZjQ2OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyNzJiZDIyZDIwZWM5OTQ1ZmZkODk3MzFkODQxOTdmMGIyMjE5N2UwMDI3Yzk4MWU1YTE3MTg3ZjZhMWM4MjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjNTdlY2YzZGIxYmZjZDBkZDNlN2ViM2JiYjIwZDdhN2VlNWIxYmNhMjBlYmU4YjMxMjQ2YzNjOTdjMDNjOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4ODNiNmRmMjMxMTRjZjU2YTllOGQ2NGYzMmUwZjU1OGJkMzlmMjhhNGZhNmNjYzM5YjliMDllNWU1NWNjYjgifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/android_dnssd_shim.c#L179-L200",
+          "version": "repo-lines-v1:sha256:535b33673831cead025f3dfea287d59a4b8eae188fc6e9de1414dbf685774f1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ODkxOGQzZDAzZjYxNWQ0MjQ0NzQ2YWQzNTMzNTU1YmZhYjcwOGQ5ZGJkZTc2Nzc2YTQ3ZjIzOGYzZDcxNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiZTllZjk5NmExMDk4ODgwNDg4NWYyZGI4NTcwYTljNzBkMDg0NzFiZmU0MTIwZTY5NDI4YWRiOTFjODViZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiNDQ3MWEzMjYwNjY3ZWU2MzljZjc4OTUxZWE5ZjZkNWVlNmU3MjViZWRlNjQ5Y2VmMDhmMDdkNWEyOGI5MGMifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/android_dnssd_shim.c#L77-L81",
+          "version": "repo-lines-v1:sha256:b0b6b77794f11e33fe024cc9560e6c1d8716c07c3e36e94dae17405715a4ee08:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjg5OTIzN2Q1MzNjY2U5ZDIyN2EyMjAxZTcwNjllMjhjZDdkM2RjNjBhODY3MTk5ZjFmMzJiOTAzYzhiODdiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDA2ZmI0MTJhNWFmNjUzMDg4M2UyNTU3NTk5NDE5MTYwZTI3OGRiY2Q2MzZhNjlhNjdiMDI3NDM0ZjgwMGI3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjkxZWM5MDJmMTIxMTE4NGZkNTM0MGQ0ZmM3MjFjNWI0YzJlMmY0ZWFiY2JmNDc1MWY5ZDZjNWU4ZDFkZjBkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDIyMzMxMmE4OTJkYjYxZjA5ZWI0YzQzY2RkODI3MTYwZTNhOWJlMDA1NjBiNDcwOGY4NGUyZTAzZjRmYzZlYiJ9"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L112-L120",
+          "version": "repo-lines-v1:sha256:f7340d1c42bf12735c3d213f91a650b09d1385f0f3a51971d89612394ebeceb7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODcxM2QxZWY0OGQ1Y2JhMWJmMzZlNTRjMWU5OTYwZGI4ODYwMzBhZjI3OTdlYTkzNzdhNjgyMjA0NmIxMDk0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODZkZGZkYWE4NjU0YzI5YjVhYTU4MzIwMTQ4NmU3ZDg1ODdiODEyNjUwZDQ4NzdmNzI2NzliOWM4YjA0MDQyYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWU1MjQ4YjQ5NjEzOWI3OTQ3MGNiNmQ3ZGE2ZTk1YzdmZTliNjQ2MTM2MjU5YmNiODc4NWFiMmRjYTM5OTIyYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_907c967db46a44de98cf3dc82f740c02",
+      "statement": "dnssd_register_raop and dnssd_register_airplay build the RAOP and AirPlay TXT tables when nativeStart runs. Content depends on features, pin_pw, the public key and the codec list (cn: 0 always, 1 for ALAC, 2,3 for AAC), so later preference changes only take effect after a server restart. The RAOP service name is HWADDR@Name.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/android_dnssd_shim.c#L236-L248",
+          "version": "repo-lines-v1:sha256:0698eb526e99ee9226023d9db587f3123ee2a4051702d4305b706460e58a5f90:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmZmNlMTNjOTJiNTI3YmNmNTVjM2NlZjEyMTU3NmUwMWU0YzVhM2NiOWQ4MWVmMzBhNTE1NjRiZjdmZmEzNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlOTlkMGFmOGY1YzljMzkxMTFmZGNiMjhjNWI2Y2E2NmVlMzE1ZmY3YTQ1NWUzOWZiMDg5MTdhMGRiOGJjMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/android_dnssd_shim.c#L80-L177",
+          "version": "repo-lines-v1:sha256:bc1605e74b37302598df6fac8d1d0ca92b607fcf9f9b21170df50cb4a407e333:eyJzZWxlY3RlZExpbmVDb3VudCI6OTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZjY0MzEyYWU2Yzc3NzE4NTFkNmQxYWI1N2QxMzRhYzE5M2U1NDY0MGE1Y2E2MjNlMTEzMmUzYzQwMGY4MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzN2ZhNGU4ZDEyMmRiMTQ5ZjQ0ZTQzM2QwMDE3MTg1ZWZlMTEyOTJlNzYzNDcwZDY1MWQ2MzcxMGU2Mjk1ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlMzI5ZGUxM2EyNjViMDQxODY5ZjQyY2VmZDFjNjEyZDY1YTFhZjEwYzc2OWQwYmY0M2RkNjk1OTMxMmJmNGIifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L133-L160",
+          "version": "repo-lines-v1:sha256:a0a8bea48de1a9e348503672fc801bd6fa4eae5a360cae8df57ee0a823ba73e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNDY4MWVkZTBhNzJiMzNhZTc0NTEzNzgwZjc2OTMzZDJjMTVjOTc1OTQxOTIyZTNkYTJjM2Q4NjUyMGY5ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlMmNlY2YyOTg3Yzc3ZmRhZjUzODhhMDg0MTkzOGI0ZjE3MWMxNDIxMTIxZDUzMzUzM2YyNjg0ZWRhMzE1NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyNzJmNWFmNWQ2YTZhY2Y2OGI1NDk2ODE5ODBkZTA0OGM4YzdhNTUwNmRhMGQzOTFjZjFhYzdkZmE5MDMwZGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f5585d750d6d415d8a3947a0aba56eeb",
+      "statement": "The shim's TXT tables are capped at 32 entries with keys up to 32 bytes and values up to 128 bytes. _txt_set replaces existing keys and silently drops overflow entries.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/android_dnssd_shim.c#L15-L57",
+          "version": "repo-lines-v1:sha256:6f47959078b569a792338c95ccb27ceee237b648a130f945f94ed70213995ab3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjODNmMTFkZjQ0YzIxNzIwYTUwNzAxOWY4ZGM0N2EwMGJmZGRjMWQ0NDZlMjg4MmY1NGI1ZTFiZmNmNWFhYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiYTgxMmJhODYxN2FiODIwZGNiNmJmOTJkNTFhZGZiMzZiYzMzMTU2ZTIwYWQ3MjgzNjQwOWEwY2RmMzc3YTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2ZWQ1OGQ5ODA5MTI3MTcwZGM5ZmM4MGNmMWJjZTE2YTdhMDMxYjRhZjBlOTIyZTg0N2VhZTc3YzM1MmExZWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b03e31d8b9184df68cd41d2d9167df19",
+      "statement": "JNI functions expose the shim's TXT records as HashMap<String,String> plus the RAOP service name and server name. AirPlayService._startServer reads them after nativeStart and builds the MdnsService list: _raop._tcp only if ADVERTISE_AUDIO is on, _airplay._tcp always, both on the bound port.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L216-L285",
+          "version": "repo-lines-v1:sha256:abe16abb957bef276c6c2a441ee3a97eab5024c538f0c205df5ec7338527d77c:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmODdkYmZjNTE5OGU1OGQ1ZmZlMTk2MWU0ZmUxMDViYmI4MzNiYjJmNDYyNGY0YjU0OTc2MTRjZWJhY2IzZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlZTY2ZjAyNjQ1YjIwYTk3ZjY3N2UyNzdiNTZhNjAyYTg0YTMwNWM3NzkwYTA1YmVjMzA0NjI5ZmFlODhiZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyNzJmNWFmNWQ2YTZhY2Y2OGI1NDk2ODE5ODBkZTA0OGM4YzdhNTUwNmRhMGQzOTFjZjFhYzdkZmE5MDMwZGEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L451-L475",
+          "version": "repo-lines-v1:sha256:96d571568b274661f00ddcd3436da768a658e763a4c03c4aaceca67225f31702:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5Zjg5ZmJlZWFjZTNlNmEzZjIwOWU3MDEzODNmYjU3OTA4M2QwNzYzYzA2MGRiZWY5NjhjYmUzYjgwMjZjZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiM2RlZWZhYzRmNjJkOTM3NWZhYzEzN2FmNjVjMzk0MTc4NGRhNzZmZDY0NzRlNGJjYzJkZDdkZjRjMmQ0MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMTFjYzI5OWQwN2IyZmZmYjQzMDRlMWNhM2FjZDFkYzkyZjEwN2JjMDQ0MTE1NDk4ZWNjZmMwNjE0MzliZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_15d1e02671d7427a845d174a009183b8",
+      "statement": "Prefs.USB_ONLY selects the publisher. When it is off, NsdServiceManager.register publishes through NsdManager. When it is on, only UsbMdnsAdvertiser runs and NSD registration is skipped. USB_ONLY is a restart-requiring preference.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/Prefs.kt#L116-L116",
+          "version": "repo-lines-v1:sha256:b5b00e08fc62306019accb60a1bdd45675a78355a41ae5f749540000c8954278:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjViMDBlMDhmYzYyMzA2MDE5YWNjYjYwYTFiZGQ0NTY3NWE3ODM1NWE0MWFlNWY3NDk1NDAwMDBjODk1NDI3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjViMDBlMDhmYzYyMzA2MDE5YWNjYjYwYTFiZGQ0NTY3NWE3ODM1NWE0MWFlNWY3NDk1NDAwMDBjODk1NDI3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjU0Y2JiZjFhM2M1OTRmZTFkZGI1MDUzMzk5MWE5YTUwM2I0OGM4ODYyZjA0MDVmOWRmNDE0NDdjZTJlNWU2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L465-L475",
+          "version": "repo-lines-v1:sha256:dd91128d7f5427b09482b22d2c9ff202bb8688abe556513845a476dfc47922a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMjA4ZWVkNDU1ZGEwYmE5NjE5ZWY1NTRkOGU5ZGZhYzA0MDc3ODA0MGM1MmQzMzgzZGU5M2IyNTMzMDA5YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjODk5YmVhZWVjMTQwNzIzY2UxZGVkOTRlOTRkZTdiNWExOTBmNjZhNTgwYzZjYjZjMmI3MzM2ZGI0YTgzOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMTFjYzI5OWQwN2IyZmZmYjQzMDRlMWNhM2FjZDFkYzkyZjEwN2JjMDQ0MTE1NDk4ZWNjZmMwNjE0MzliZTUifQ"
+        },
+        {
+          "resource": "repo://app/src/main/res/values/strings.xml#L122-L124",
+          "version": "repo-lines-v1:sha256:1448221383123e8c4616b11878079a347bac02ba00a9ebe7e94e5d2e4c4aa3ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGJhYjY3ZTUyMjAzNzNhYTE1ZmIxODQ1ZGFhMWQ0YWZmYmZkYzMxOWZjNGIxZTFlZDQ3ZjdjYzkxNjY3NWUwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Q5YTBkN2VlYzQ0ZWZjN2M5YWY1MTBmNjdiYWJmOGM5NDViOTMzNDBhNmU4MzdhMjc5NzkxOGNkM2MyM2NmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmU1MmNjYWUyNGFjNDEzZTQ4NTVkNTFmYzE1YTViOTYxYjFhYzcyMjU3MzM2YjY1MWJhMDUyNzA3NGY2NTA0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDE0OTFiZjUyZTZiNThkODBjODc3M2EzODM0MjUxMWJmNTU1MGJmMjUyZTNmOTA2Y2JkNjFlNzhkMGY5YzlhNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_76109d2b13354180a3f3b9cd7f2fc6b2",
+      "statement": "NsdServiceManager holds a non-reference-counted WifiManager multicast lock, acquired on every server start including USB-only mode. It registers each MdnsService via NsdManager PROTOCOL_DNS_SD with TXT attributes. Its listeners only log, with no retry or UI surfacing of failures. release() unregisters all listeners, ignoring exceptions, and drops the lock. AirPlayService calls it in _shutdown and _failStart.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/discovery/NsdServiceManager.kt#L11-L59",
+          "version": "repo-lines-v1:sha256:b190ea5573838d41e065a39bf304dd4f88bd5fb36d7943383aba099637edc787:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkOTMzYmExYjI0Mzk5MjQ4OTQwNmVkYWU4MjIzY2YzNjgzOTIzZmU2MTQ1M2UxODUzZGEzOTYyOWY0YjAzNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwODM0MmQwYjQzMzc0NjZiYTkzY2Y3MzhhMzgwODA3YzIyMGQ4NjRkNTQ3MDE5MGIwZjMwNGEzMzU5MDMzZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2OTgyMTk3NDg4MWU2MzdkYzhmNWI5MDk3YWZjYzk2NDgxZjYzYWRmZmNmMTBmZTNhNWY5Yjk0YzQ3ZDgxZDQifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L385-L385",
+          "version": "repo-lines-v1:sha256:f0af7559483faf81c8976a28e24a00d55b04463f15597adf1fe3e5fbafd011c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBhZjc1NTk0ODNmYWY4MWM4OTc2YTI4ZTI0YTAwZDU1YjA0NDYzZjE1NTk3YWRmMWZlM2U1ZmJhZmQwMTFjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBhZjc1NTk0ODNmYWY4MWM4OTc2YTI4ZTI0YTAwZDU1YjA0NDYzZjE1NTk3YWRmMWZlM2U1ZmJhZmQwMTFjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQ1ZjY2YTg5Y2M4ZjNlOWM5ZTFmMDc5NGE4NzFiNzZlYWIxMGQzOWY5MDY1ZTI0ODEzNjhlNDBlZjA1YTY5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWU0ZTFmYjRjNWEwZDE3ZmE0OTc1OWVjZWRmZjYwOTY4ZWY0NWFiMzdhOTExOWExYmUwMWY5MTdmYzgyMjMzMSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L518-L560",
+          "version": "repo-lines-v1:sha256:0887a632cfbd8ee9f61300524c39fc80ea8a79b83c7c3dfedfce525baddcb042:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTUxMjAxMGNlMzE2NDUwNjgxMzZmMjcyODk5NmIyNGE1NDU1MDdmMjM4NjA1ZTM0NThmNjNlYmI4MWQ4NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiZjU0N2NhMTMzZWJmZWZkYWJlZjhkYmExN2NhMWJjOGExN2IwNzhiNmNmMzQzZjE2NzlhNDc4MTNiZjI3ODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYjg1MjI1NDQ1ZGYwODJmYjc4MWM4MDZkNjVlNDdlZDI0MGNkZjY4ZDNiYjc4M2VhMjFkYjZkY2Y1NWJlNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2MThmZDc2NjA0NGRkMGY0YWZmNjNjMDM3MWVhZTRhMmM1YjA2ZDVlZjRlYWVkN2EzZTU5NTNlMGJkODllNGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c27bd592caac444aaa8d00b521a2a4ad",
+      "statement": "UsbMdnsAdvertiser is a custom mDNS responder on a daemon thread for USB tether interfaces matching (usb|rndis|ncm)\\d+ (documented for Android 16 and below). Every 2 s it scans for an up interface with an IPv4 address and binds a MulticastSocket on 5353 joined to 224.0.0.251. It switches links when the interface or address changes and ignores packets from outside the link's subnet.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/discovery/UsbMdnsAdvertiser.kt#L176-L180",
+          "version": "repo-lines-v1:sha256:66c6824daf350d4f0aa0f65c4b6d71504f346e4004afd01c1bb1fc48246faa8a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjdiYWZhNDIwYWNkMmQzYmNlNGIxYjg4NjMyZGQ3NWRiMTQ2N2IzNTBhZmQ3ZWU4ZmNhMjIzNDI4OGE0NTJhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDAxMDZiNDE2NTYxY2FlMmJkM2Y4NDViMjYyNDAzYzk5M2I4ZmRiYjUyMDQ3MjRiNGM2OWNlYzgwMzM0NTNhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGMxMTVhOTUxMjdkN2NlMGY4MDQ5N2FlOGUwNTU4M2U4OGYzNzAzYTIzMGVlNTY2MDcwY2Y5ODc5YWQ5ZjBkNyJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/discovery/UsbMdnsAdvertiser.kt#L23-L132",
+          "version": "repo-lines-v1:sha256:7cb1c516ccd7657bfe3b54818969b0dd7229eea7914c7c23f80837da687f8eab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlYWYyMmNmMDczMjU5MmMyNDcxNDFjYmU2MWVmYTExMDEyNjEyZjVhMzEyMmI5YWY5YmJhZjUyZjU3MjRkMTk0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiMjZkMjU5MzY5NWEzNTExNTBjZTE0MTQ1NzUzMjA1ZWViNjc1OTc0NjliYjc0ZjQxZDRmNWFlYTJiYmI3OTE1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwMDJiZWE1YTQ3MjE4MmI3MTFkNGYxYTE4NmQyNDg0MDM3ZTc1NTA2NjEzMWU5ZjAyMWQ3NTAwMjMwZTQ3YTA1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c9ce31e2205499fb386f0b8a23bc04a",
+      "statement": "The USB responder runs a CHECKING/ACTIVE/YIELDED state machine. It probes with SRV queries for 2.5 s, then announces three times with doubling intervals, and answers queries. On seeing a foreign responder (a foreign SRV target or a probe for its names) it sends goodbyes for SRV and A records and yields, re-querying every 15 s. It returns to CHECKING after quiet time or a foreign goodbye, and sends a full goodbye on close when ACTIVE.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/discovery/UsbMdnsAdvertiser.kt#L134-L247",
+          "version": "repo-lines-v1:sha256:8cd62ebb2d5828e5ba3a65866603872ae139278ce6f2750936efa159411bab37:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0NzczYWRkNDQ0ZTQ5NTQ0NTAyNjgwM2NiZTZkY2VmZDY4M2Y5NzI1MDI2NTg3OGM0MGEwYjg3NjkxNDRjNTNhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5OTliZGVmZWVhY2E2MzQwZTAyOTBkYzg2ZTg4OWM4OWQ1ZTE4OWFhNWJhNDRiNTg1YjNiNzA3MzRmNGE2MmQ4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkODUzY2QzZTRhYzk0MDQ5M2NkOWI5NDk2Y2FjMmJmNjBjM2Q1OTc4OWM0NjM2MDRjZWYxODg3NDZhYmQ2MmFiIn0"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/discovery/UsbMdnsAdvertiser.kt#L340-L364",
+          "version": "repo-lines-v1:sha256:d41e65970e82f687bb306f817247cad3de63432acf1d0ebda2ea53d2c270e14e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmMzMwMjdiYzIwYjViY2M0YjEzOTBiNjM2YjJhY2E4YjA4NTNiZjUwMjA0YjAyMDlhMTdiOGY0ODQwN2M3OGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViYTMwZWRkM2IyYWMyNDM2MzM4M2Q0ZGZiYWIwOTAzNjM1ZTU2YWEzYTU1Y2UxZDJjMjFlMDJlOTE2N2EwYzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6fed416dacc34e65a02569e7741e549d",
+      "statement": "The USB responder answers PTR, SRV, TXT, A and the _services._dns-sd._udp meta-query, adding additional records. It sets the cache-flush bit on unique records except in goodbyes and legacy replies. For queriers not on port 5353 it replies unicast with the question echoed and TTL capped at 10 s. It ignores responses not from port 5353. It publishes a single IPv4 A record for a random host name airplay-usb-XXXXXX.local, and name parsing bounds compression jumps and rejects malformed packets.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/discovery/UsbMdnsAdvertiser.kt#L249-L338",
+          "version": "repo-lines-v1:sha256:db4d96e9506c900b243884ef775988fd509cb818a1fdfc668ea703e0fbac3b43:eyJzZWxlY3RlZExpbmVDb3VudCI6OTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhODRjYTQ2N2M5MjllYjFlMDllZTc0MDc3MWJiYWQ1YjlmOGE3MTg0MGE0YjFmZjFjY2M3ZTk1NzAwYjliOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliYjI1MGMxMWI4ZWVlZDllMDA0ODIxOGFlMDBmMmEzM2E3ODAyZmEzMDY2ZTA0MWMzY2RiNzI0MGYzMzVjMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMzlmMTg4N2RkMjlmMjUzZTU1MjBiNDg1NTQ3NGJkNWY4MGFiZWMzNDg0YWMxYWY3MGEwN2M4ZDU5NzBmMzkifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/discovery/UsbMdnsAdvertiser.kt#L393-L415",
+          "version": "repo-lines-v1:sha256:b2b3fea43c23687630682ded542dc5f569b76a60e3933efb2546e826d004be7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwYTdjYTg5OGY3ZWY2ZTFmNzIyOTU3MmRiNDdhODViMDAzMGJkZDIyOTYxNzIwOGI2Yzk3OTc1ZTFiZjk0M2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1OTE2MDY0NTYzZDVhMGIyZGUyYzc0MTc1NmIyODU5MTk1ZDFhNGM3YjM2ZmM5Zjc0NWNlMzdjMDk0OTliM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/discovery/UsbMdnsAdvertiser.kt#L44-L44",
+          "version": "repo-lines-v1:sha256:a1a3900f2b5ecfd9f5ef332998e77d58b1fb52e0b254f5471d3281215053b08c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFhMzkwMGYyYjVlY2ZkOWY1ZWYzMzI5OThlNzdkNThiMWZiNTJlMGIyNTRmNTQ3MWQzMjgxMjE1MDUzYjA4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFhMzkwMGYyYjVlY2ZkOWY1ZWYzMzI5OThlNzdkNThiMWZiNTJlMGIyNTRmNTQ3MWQzMjgxMjE1MDUzYjA4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzNhMGZlMTAxMzQ1ZTI0OTM4Yzg3MDQ5Mjc5ZTNiZjk4Zjg1YjE5YjUyOGNkNjhlYzJlNGIwMjYyYmVjOGY5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjAzNzdiNzcwZmQ3MDAzNTc0ZWNhNDU3N2UzYWFlZGM3M2YwNmNlMGRjZDdlMWRhNGU3YjQ0NzlmZTVhMzViYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6cf7010b66784cad80637e27fc8157fb",
+      "statement": "UsbMdnsAdvertiser is started by AirPlayService only after nativeStart succeeds in USB-only mode. It reports link up/down to the main thread, where the service only logs it. stop() counts down a latch and joins the thread for up to 1 s, and the loop's finally block closes the link. AirPlayService._shutdown stops it, and _restartServer reuses that path.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/discovery/UsbMdnsAdvertiser.kt#L54-L109",
+          "version": "repo-lines-v1:sha256:a3b5f19f76e1115c296b4fe1faad523d246466f38dfa02b0eb767db7f64b4132:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjMDFjMGY3NjI1YTQyYjMyNDcxNWU1MWI3MmZhNDY3Y2I1ZjAxZDFkYzU3MjgwNDVkODIyYjc5ZTZkOWY1YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMmNjNTM1YTYxMTc0ZDE4YzNkMmRkMDBiYjgyYmM0NWFmMTc4NzRhZTI3NGRlY2IwZDJmNGE3NjcwZThiZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2ZGY1OTdhYzc5ZDgxZjlkNjY1N2FlZjJlM2RmMmU5YmIwZmIxMzIzMjdkMDRiOTNjNTEyNzNhNjhlMGIzYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjMDRkM2IyZjk3OGE1M2E5ODA5Y2RlYmViM2ViZGM4ZDJlODljODg5NjJlMmRhOTY0ZjNhYTVjOTJiMmM4YjEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L469-L473",
+          "version": "repo-lines-v1:sha256:ee882eff7f305cdb13def83ca13d7482f8bb869110aca3d651dbe4280eb60e52:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjRhOGRlZGNlNzcyODQ5Njc2NzMwZDQzZDkxZTE2ZTZlNTQ0ZGQ0ZDk2MTM5MWY2YTZhZmQzYTY5NmRhNzdjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODY5ODI1MTc5MjRmZThkM2UxNTY2NzExNWIxZjVhMjAxOGUwZDU1Y2U1YTAwMWIxZTJkNWUzMWI4YjI0MTIyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmFiYWRlZmNkZmZkYjZjZDA4ZjZjMzdkYWFkYzU0N2QzZTQxNDA2MjAxYzc5ZjNiNTE3NDQzM2M1ZDZmNWY4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjlkYTVmYjMyYTFmMjM5YmFhYzU0NTBhMmFhZWYzMmI4MzRmM2ZlMmUxMTYyYjk1Y2Q3ODU0YWNjNDQ3ODVhZSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L542-L560",
+          "version": "repo-lines-v1:sha256:3c32610e800394169df2c7ba2b4f6e1fb1e73889c206ed5b96708ab6f2a1ce0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhMGQzZDY4NzBlODUxYjc4NTAxNTcxYzdhMjY4N2E0OGMyYzIyOWFlZWZmZjNkNDdiZWI2NTJlMDc1YTZiZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiZjU0N2NhMTMzZWJmZWZkYWJlZjhkYmExN2NhMWJjOGExN2IwNzhiNmNmMzQzZjE2NzlhNDc4MTNiZjI3ODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxMWYzMjAxZTI4Y2I1YWJlNzE0MjBlYzE3MmRmMmE5ODE1Y2M0NTBmMDc4OWRlYmNmZGQyNTZlOWVkZTM4ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2MThmZDc2NjA0NGRkMGY0YWZmNjNjMDM3MWVhZTRhMmM1YjA2ZDVlZjRlYWVkN2EzZTU5NTNlMGJkODllNGYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-21T08:15:36.132Z"
+  }
+}
