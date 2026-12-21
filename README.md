@@ -4,6 +4,12 @@ This is Peninsula School District's (PSD401) fork of [jqssun/android-airplay-ser
 
 Experimental: `persist.psd401.airplay.legacy_pairing=0` makes the receiver advertise its AirPlay features without bit 27 ("supports legacy pairing", mask `0x08000000`), so a sender skips `/pair-setup` and `/pair-verify` and connects faster, as Promethean's stock receiver does. On a rooted panel run `adb shell su 0 setprop persist.psd401.airplay.legacy_pairing 0` and restart the receiver; unset or any other value keeps today's features, and "Require PIN" keeps the bit on because PIN entry needs pairing. It stays off by default until an iPhone and an iPad each pass 10 clean mirror cycles with it on.
 
+### Systems
+
+PSD Atlas, the district's system map, holds the record for what this repo runs:
+
+- [psd-airplay-receiver](atlas:node/8836e853-d376-4430-8a53-b0ee5a705a88): this app.
+
 # AirPlay Receiver for Android
 
 [![Stars](https://img.shields.io/github/stars/jqssun/android-airplay-server)](https://github.com/jqssun/android-airplay-server)
