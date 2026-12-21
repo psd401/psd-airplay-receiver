@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/airplay-service-lifecycle.md": {
+      "pageVersion": "sha256:53f958a1244c11b1b8a52c2e365a7bb1b399a6dd9fdd0dd610ea6de327ae141e",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/architecture/native-audio-engine.md": {
+      "pageVersion": "sha256:3b028eb6bc4502fd1bd09dd22e06cad848233dc151bf4624f8203d31cd92427f",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/architecture/native-bridge-and-callbacks.md": {
+      "pageVersion": "sha256:32b5e91187d2aac1dd116a77759d7d45102f213a77a5e7416eb37bd775dcb5eb",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/architecture/rendering-pipelines.md": {
+      "pageVersion": "sha256:66933710e35d02d82786dfa6f4755997c28dbe056f4ad1ce35e5582b1392f41c",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/architecture/system-overview.md": {
+      "pageVersion": "sha256:7760ddbadae964da3719fcf4c9fcfae4ba33b04fb03701d493d39af77e6f74d7",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/architecture/ui-layer.md": {
+      "pageVersion": "sha256:038cbf0fa2d549e44fc9e970d40ddf88cf01373bc6d406b751e87fa9208d629a",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/concepts/connection-logging-and-privacy.md": {
+      "pageVersion": "sha256:b684ebf0587d773ed3bafe1e1ddd6940bb88e1a532cd4fd19da755f17b915668",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/concepts/device-naming.md": {
+      "pageVersion": "sha256:3f3d60515efc9a6c08821756986c281b2550a642d4239456dd448abb677d0c69",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/concepts/legacy-pairing-switch.md": {
+      "pageVersion": "sha256:b2ec21c61fcd295a1b8cb2dcff331e337b90e7bfb64df3b7bc9b4b8910d09840",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/concepts/psd-fork-customizations.md": {
+      "pageVersion": "sha256:e6ffa1c8c3afd3a564734548fc4bd7a7da54f3c0228d8c1212bed93ac3e2d482",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/concepts/settings-and-prefs.md": {
+      "pageVersion": "sha256:c94f87f81a07b068ca26110b661208c595ebbc25265db01b1208b5c7d6ed4119",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/integrations/discovery-mdns.md": {
+      "pageVersion": "sha256:f4b9e9198d9fe34331f2ef456c3a37ed7be73638034fb5c55b4421fdf44586ea",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/operations/build-and-native-toolchain.md": {
+      "pageVersion": "sha256:09d15fb6a5048818f5cb61368bef6713684cf355a43172d82e37acfcbedccfcd",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/operations/debugging-on-panels.md": {
+      "pageVersion": "sha256:e336c923bf8fc6474af58986c4c8c0817bccea43bd7c5dc4a6700e0e0e99d68b",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/operations/uxplay-patches-and-upstream-sync.md": {
+      "pageVersion": "sha256:08ea922b683d00ec7c6b4c6bbd57614a7b73ea82479ef614bbee84f95149e787",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:7482f5a0482ce5ced03612076669bc5b69492bed0e03d45b682d418ab9955e32",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/testing/unit-tests-and-ci.md": {
+      "pageVersion": "sha256:da8c9af92999b6887043e4f2ad55a76ded499b968bbdbb2ff08adb43097ce88b",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/workflows/boot-autostart.md": {
+      "pageVersion": "sha256:7bdc1cc0d76c6f315dee8093a6b7df19fa5d0619efb421abc7233f07d25128bb",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/workflows/hls-video-playback.md": {
+      "pageVersion": "sha256:b9bbd589a6bc3a9436d08c681efabad76dc36744e51af6102b53468c57070090",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/workflows/music-metadata-and-remote-control.md": {
+      "pageVersion": "sha256:ceca045105539197f22b109d9c3481c0dfa01153d0b401cf2248d52939d73b95",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    },
+    "/openwiki/workflows/sender-connection-and-session.md": {
+      "pageVersion": "sha256:8d7092a19e6ac1b633bfef1d59ea5aa407edee7e280b216078f6c47b9c8998f2",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "0a3c34d5-514f-4ae7-a91b-a373d5f22610",
+      "gitHead": "05c392cc0e1cb3ece4587b3a78a12d035efecc12",
+      "sourceFingerprint": "sha256:3db8cc8514aaf45a6bacf8259b1903762234c6a572889e87bc9f287c9e2b99ff"
+    }
+  }
+}

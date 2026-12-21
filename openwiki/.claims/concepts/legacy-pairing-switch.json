@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b2ec21c61fcd295a1b8cb2dcff331e337b90e7bfb64df3b7bc9b4b8910d09840",
+  "claims": [
+    {
+      "id": "claim_2a0ce837875e4aed8168c8f4cee30adc",
+      "statement": "PsdPairing.advertiseLegacyPairing returns requirePin || prop.trim() != \"0\": only a trimmed value of \"0\" for persist.psd401.airplay.legacy_pairing drops feature bit 27, any other or unset value keeps it, and Require PIN always keeps it.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdPairing.kt#L5-L17",
+          "version": "repo-lines-v1:sha256:9f7a9cf6fa54f278786d15d8d17616877c8a1ebd7ed0826a1a5b3c44a0612eb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMzM4ODU2ZDIzZjY1MWY5YzhmNmQ4NmNhYmZmZTBjYTVlM2YzZDE0ODhmODRjMTA5Y2ZmOGFhNGNiY2FlMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyZjJkNDIyMDVkYmQyOTBiMjJjZWI5NzIzODgwZjAzZjQ1MGQ0OWMzMDNjODhlOTg4NjIwZTg3YTIzNzNhYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdPairingTest.kt#L11-L33",
+          "version": "repo-lines-v1:sha256:47bfbd175679b9a2f3ae0f572503b8a344f1126650fb0ee624134e7cd1821140:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDllMzM0YWE5OGEyZjcyZTE4MWQ2NGFiNGQ3MDBhMjMwYTI0YmU2OTA1M2MzNzU0MjgxZDg2NWQ0MzA1MGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4YWY1NTUzNGNjYWE2MTkxOTFmMDNiMGY1ZDU5ZjMwZjdhN2MyNzU1NGZiNWJkN2ZmOTk2YWQ2ODM4YjRlZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwMzFkOTViOWY5Yjg0YzcxYzY0ZmE2NDE5M2Q5MGMyY2VjZmIzNDhjZDVhNmI5MzUyMzQ0YzEzZjkyZTVlMDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5159a9b81ad44a8855cf72c427680ed",
+      "statement": "Bit 27 is mask 0x08000000 of features1; clearing it from UxPlay's default FEATURES_1 0x5A7FFEE6 yields 0x527FFEE6.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdPairing.kt#L5-L8",
+          "version": "repo-lines-v1:sha256:89ead6b4dae5c08e91d26b311f18b7469d6a6e86b37250652ce012734f3d3764:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIzMzg4NTZkMjNmNjUxZjljOGY2ZDg2Y2FiZmZlMGNhNWUzZjNkMTQ4OGY4NGMxMDljZmY4YWE0Y2JjYWUwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY0NTZlZjc4MzUxODJlY2VlNmE4MWNjZTQ0YzkzOWRkM2U4MzRjMzcxODEzY2RiNmM0OTJlOGNlZjlkZmQzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDJmMmQ0MjIwNWRiZDI5MGIyMmNlYjk3MjM4ODBmMDNmNDUwZDQ5YzMwM2M4OGU5ODg2MjBlODdhMjM3M2FjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFkYjc3ODFkNzU5NjhmNzljYTE5Njc4ZjczYzM2NDNkOWI4NzQzMmYzZTc2ZDI4YjdlMmEyYTYxYWFkZWU0ZSJ9"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdPairingTest.kt#L35-L40",
+          "version": "repo-lines-v1:sha256:6f9808fae82bea534283404dc433f30f60b0ec8c4387f2d81fd337e2b85813d2:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDEyY2U5NDBlY2IzNGY0NjMyZjcyNDgyNjQwZTM4N2E3ZTE5NDdiYWU4YzUyNzZkNmJlYzY2NGI5ZTgyOTg3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQ4MzIxMTk4NWNkOTgxNzUzODk4M2EzYWI3YjdjMDUyNzZjOTUwOTkyMGZiMTcwYmI1MjI3MzY1NTFjMTk5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9a8f143e9494e1c99cc2b07644a5821",
+      "statement": "During server start AirPlayService calls NativeBridge.nativeSetFeature(handle, 27, false) only when the decision is to drop the bit (and logs it); otherwise no call is made so advertised features are unchanged. This happens after nativeInit and the mirror/audio feature calls and before nativeStart and TXT record retrieval.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L390-L400",
+          "version": "repo-lines-v1:sha256:5731a38b6feeba0c5cbadda5ee37d9174679c790705e786a5770a9d391928194:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4MTU3MjI4ZDY3MDAzODQyMjRiZWE5NmNlOTZiOThjODUxMjg3ZDY1MDY5M2Y1ZDcwNzUzZmY0NjY0MGJhNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NzdkZGNlMTk1ZjFiYWY5MDY5NWQ3YjU1YzhmNTc3MDRjODU0OWIwZjE3NWM2MDQzYTM2YjZhYWExZjVlMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhYTljOGM3MTIzYmU0ZjUwNzZhNTUxYzQxMGY4NDE4YjViZWVhYmFmOGU1OTNkY2IxYmNjYWQ4NDA4MzM0ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1OWJhMWI0OWE4YzA3ZWE3ZDk5NjJmYTZmZWU2NzFmYWExNThmOTRmZDQyY2UwNGNjMGZkMjU5YjVkZTQ0MmYifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L428-L437",
+          "version": "repo-lines-v1:sha256:0a49850f8c745876b9cbcddbc20bb9e5ae266c0d622cc7c4b35a2e857e79ec55:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlOTJlZDc2NDhkZDc1YmQwZmE2MGEwNmU5YjRiNTI1YzcwNzYwMWU3YTI3Yjk4ZGRkNDFmYTE3Mzg2YzMwZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyZDFmM2E5OTY2YjA1NjBiNzJmNzk5YmZlYTJiNzEwODNhNzEyYzZhNTc5ZDg1MDZhMTliNmVhNjY3MGI5NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2M2MzZjkxYjAxMmZjMGYwODI0N2E3MjYwZDVlNDMxZjkwNzJlMmQzYmE0NDk3NmViMGQyNGQ3MDBhMDNhODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlMzgzNjFjMmFhNjk2NjA2NzA5NjFkODFlZTMzZTZkODUyMDgzYmYzNzA5YTI2YjAyMzRkZDhjZDNjMjVkYzYifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L451-L468",
+          "version": "repo-lines-v1:sha256:3dd78c18e0a84b7d94e579378a212d4e0af52e613a0e0b31d20cc81f22d308b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5Zjg5ZmJlZWFjZTNlNmEzZjIwOWU3MDEzODNmYjU3OTA4M2QwNzYzYzA2MGRiZWY5NjhjYmUzYjgwMjZjZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiM2RlZWZhYzRmNjJkOTM3NWZhYzEzN2FmNjVjMzk0MTc4NGRhNzZmZDY0NzRlNGJjYzJkZDdkZjRjMmQ0MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiYmNiNmU4YzZmNTJjZmY2NWUyNDgwMzMxZTJkY2RmNjk1MjM0NTZhZDQ3NjlkMjhlMTI3MWUzY2ZiMTFhMmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a0227a6c8dc041639af22723f9bcf528",
+      "statement": "The JNI nativeSetFeature wrapper silently returns on a null handle or dnssd context and otherwise calls dnssd_set_airplay_features(ctx->dnssd, bit, enabled), the generic single-bit feature toggle also used for other features.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/native_bridge.cpp#L344-L352",
+          "version": "repo-lines-v1:sha256:b78c6b4d3775d62ec60078af639c94cdb2c6cf3d4ba897b05ede7bd44f6da204:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTI0NjgxZWRlMGE3MmIzM2FlNzQ1MTM3ODBmNzY5MzNkMmMxNWM5NzU5NDE5MjJlM2RhMmMzZDg2NTIwZjk4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGMzOWJkOWJmZTg1ZWU3OWUyZDg3YTg0ZjE1ZWQ0M2JlOWVhOGM0NDZjYzZlZmI0Yzk1Nzk3Yjg4YmFkZjg2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzI3MmY1YWY1ZDZhNmFjZjY4YjU0OTY4MTk4MGRlMDQ4YzhjN2E1NTA2ZGEwZDM5MWNmMWFjN2RmYTkwMzBkYSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/bridge/NativeBridge.kt#L30-L30",
+          "version": "repo-lines-v1:sha256:f38109d2f98e6fe643e373a137e90d58baa10fbaeff7308b5a9816b2b42d50ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM4MTA5ZDJmOThlNmZlNjQzZTM3M2ExMzdlOTBkNThiYWExMGZiYWVmZjczMDhiNWE5ODE2YjJiNDJkNTBhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM4MTA5ZDJmOThlNmZlNjQzZTM3M2ExMzdlOTBkNThiYWExMGZiYWVmZjczMDhiNWE5ODE2YjJiNDJkNTBhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzY2NTgxYzQ3NTRlMWNjMDcxMTMzMjIwZjI5NjcyYjU3MWIwNTVjYjU3Y2E0NGQ4NWEzMDliZDU0Y2Y3M2RiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDJhNzgxNWRiMDIwNWZmNzI3NzY4NGJjMjkxOTM3N2NhYjFmNmQ2MDJlNGJlZjRiM2IzYWI4MjVkMjAzYzlkMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_def784e694074d9c8a5ac18df9127083",
+      "statement": "The property is read through PsdName.prop, a getprop subprocess helper returning null on any failure, so a failed read leaves the bit advertised; the property is read only at server start, requiring a receiver restart after setprop.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L5-L5",
+          "version": "repo-lines-v1:sha256:77704b6c6f5eeb2fb3bcdfcf10ea069dea739bad8073ceec58fd53e397b433a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc3MDRiNmM2ZjVlZWIyZmIzYmNkZmNmMTBlYTA2OWRlYTczOWJhZDgwNzNjZWVjNThmZDUzZTM5N2I0MzNhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc3MDRiNmM2ZjVlZWIyZmIzYmNkZmNmMTBlYTA2OWRlYTczOWJhZDgwNzNjZWVjNThmZDUzZTM5N2I0MzNhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjUzY2FmZGZhZDc3ZWQ3ZTY2MmM1N2MwNmY5NWJlNTFhMjUxMGUzZjQzNDk5NzgyZWE3NzM0NzRkNjdjYWI2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjM1MWMzM2FhMDZlZjhiNzUxOTUyN2YyMTIzOGM5NWRmYTk0Zjg5MDBhM2U2ZmUwNjRmNWVmMjhhMDcxOWYyOCJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdName.kt#L42-L46",
+          "version": "repo-lines-v1:sha256:5a82f7e933fc424877af5f6d54e43254fce43f6d7dc74c4d905359694889183c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGYzZTRkM2U4ZGM0ZTE1NGFjZDljZGY0NTRkYjUyMDI0MzlmZjFiMzk1MDEwYjQ0MmY3ZDg5NWY5MmUzMWM4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ0YWYxNjk0MDBmY2Y2YjE5MGIxYmZhY2M0ODc0NzFhOTE3OGY4ODg5MzBiMWFlOGM3MDE1ZjA4MzIwNWNkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjUzZWJkMjgwMzY0ZGM2YzgzYjNkOGFkNTUxMGRkMDI1Mzg1ZTdjY2NlOTRiZTQ4MmQxYTllYWEwNDYxMWE0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmNlNWFiNTljNDRlMTFjZWZjNjNlYTBkZGUyZGQ2ZGQyN2EwYTJkODBhMjU5MTg2YTQyYzhjN2U5M2RjMzNhZiJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdPairing.kt#L15-L16",
+          "version": "repo-lines-v1:sha256:77afc4a39314349b09d9938afd99ae8b62df42104779268f1c57b809af7dd034:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmNjYyNmI3NzhkZmFjMzljMmYxMTMxMzc2YzA5YTJkNzRhODFjYjk0NWMyNDkwZTFmMmM2NDZhMzY4ZTllOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWZhZDg3MDFjZjlhMTRjMjVkZGY4NzhlOGE4ZWZmMTU4NTc5ZWM3MDZkMGNhY2M3YmI1Y2EwMjJlZmZiMjE5YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzM5NjNmNmJjNTIyMzBmYThiMWU4YjZjYzA4NGVjMDhmNmUxNGFhMzEzYzE0NGE1NmU5NjI2ZTc5ZTFlNjA4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9fc1c845e6414b6ea03250b6f4c1ecd6",
+      "statement": "The switch is experimental and off by default: README documents enabling it via adb su setprop and states it stays off until an iPhone and iPad each pass 10 clean mirror cycles; with Require PIN enabled the bit is kept because PIN entry needs pairing.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L5-L5",
+          "version": "repo-lines-v1:sha256:77704b6c6f5eeb2fb3bcdfcf10ea069dea739bad8073ceec58fd53e397b433a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc3MDRiNmM2ZjVlZWIyZmIzYmNkZmNmMTBlYTA2OWRlYTczOWJhZDgwNzNjZWVjNThmZDUzZTM5N2I0MzNhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc3MDRiNmM2ZjVlZWIyZmIzYmNkZmNmMTBlYTA2OWRlYTczOWJhZDgwNzNjZWVjNThmZDUzZTM5N2I0MzNhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjUzY2FmZGZhZDc3ZWQ3ZTY2MmM1N2MwNmY5NWJlNTFhMjUxMGUzZjQzNDk5NzgyZWE3NzM0NzRkNjdjYWI2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjM1MWMzM2FhMDZlZjhiNzUxOTUyN2YyMTIzOGM5NWRmYTk0Zjg5MDBhM2U2ZmUwNjRmNWVmMjhhMDcxOWYyOCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-21T08:15:36.132Z"
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:66933710e35d02d82786dfa6f4755997c28dbe056f4ad1ce35e5582b1392f41c",
+  "claims": [
+    {
+      "id": "claim_fe34d2c5208a4823bc986c2e6a033fe3",
+      "statement": "Mirroring frames are fed to VideoRenderer.feedFrame from native threads under a single lock; a codec is started lazily only on a keyframe (and restarted on H.264/H.265 switch or resolution change), non-keyframes arriving without a codec are dropped, and any codec exception stops the codec so decoding resumes at the next keyframe.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/VideoRenderer.kt#L123-L186",
+          "version": "repo-lines-v1:sha256:e660d040a49133df72e947f7c2abc97a25acb2b1a872fae97936fe2690ca4cba:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxYTY2MGFjM2RmNDJmZmZmOGQ0ZmU0MDFlZDk4MzJlYmIzNTA1MDYwMzk1NGU3ZWIxMDg0OTUyMTk4MTBmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzODJmMDk1MWVhNDhjNzdmNmUxNjEzYWUyYzE3NTNiNjI3ZjBhMjdlY2NiZjU5YzAwZjEwODVkNjAzZjQxYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3YTk4NDIwMjYzNDM1YjVhOTRlYTRiYjU3YmVkZDQzNWZjZTczNWEwNzU0MzJjNmYxOTExNWIzYjNiZDVmODEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/VideoRenderer.kt#L50-L56",
+          "version": "repo-lines-v1:sha256:9f51d2453bd575752756437a425775d6a035997f829df659c5820ba173dad84c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTE2OWYzN2UyMDQwNjU5OWUyOWYzOTEyM2RjODc4YmE3MWFmMGUyZGQ5NWI1ZDkyYWIxN2MwYzBmZDk5ZGZkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk3YWY2NWQ1ZWMzMDU2YzVlNTAyNTVmNTBlYTc3ZDNlYzJjNDI1YzUyMzZlMDBkNWNkYTRmODFlNWFlNjllMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTU1ZjBjMGI3YTZiYzY5NTlmMTUwMWQ2NWFkMjcxZmFjYmU0Nzc0Yzc3ZTc0NTc3OTZhMDhkN2IyOWM2OWMzZSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L661-L664",
+          "version": "repo-lines-v1:sha256:3ad19a508ab6dfede4c256373d26cbfe34b6a6f94bcabbe4b62135bd4abe7108:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBhOWZmOWJhZDgxMTM4MzY4MzY2MmY1MzJmZThhYjEwYWQyOTM5MjMwNmI1OGM3MTM4Y2NkNmY5YzI3YWZjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTZmYzJhMzc5ZWUwN2Q2N2EyNzE5NjlhZTBhMTAzY2U5NGFmZWEwZmIxZDhhMzhiMjc1ZDE4ZjhiNTgzNmVkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTBlOTE4NmM5NWNkMjllMmIzZDY5ZTI1ZTAwMjA3YjU5MGJmNjQ5YmQ2NjA3OTM2YTRiNTNhOTYzNmYzNjk4NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_87fe49b0c7b042098f2c4ba3ea393a66",
+      "statement": "Input buffers are acquired with a 20 ms wait retried 10 times (50 until the first frame is queued), draining output between retries, and the frame is counted as dropped if the queue remains full; the NTP time in microseconds is used as the sample PTS.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/VideoRenderer.kt#L148-L166",
+          "version": "repo-lines-v1:sha256:5275828afdf614ebbfa6c4fc61cec86a36c13207fcaa88ec5d76c36dac9092c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ODcyZTg4ZDI3YTcwOWZhYTQ0MGNkZjI1ZWVjMzQ4MTNlNzE4YTgxZDI1Yjg5ZTU2YjMyMTc5ZWQ5ZTU5MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwNWQzNzFhNDIxN2FhZjgwYjBjYzE2N2YwOWY3ZjdmM2VkNmZmNDVkMzY3NWYyMWU2MzAwYWQ4YTFmNDM5MDgifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/VideoRenderer.kt#L321-L327",
+          "version": "repo-lines-v1:sha256:286f26a13078cc96e900f846916b4b317315cdfc58a059cfd6a28658dd6ee614:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYzMzAyN2JjMjBiNWJjYzRiMTM5MGI2MzZiMmFjYThiMDg1M2JmNTAyMDRiMDIwOWExN2I4ZjQ4NDA3Yzc4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2U5ZjUzODFjM2M4MGU1OWRhMzA4ZTdhMmQxOWE4ZjZmNGJjZTQwODE4OTMzNDIyYTUzYWRiZjQ0MGY0NDBhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a239a56c728a4d0f85f255d01ad4f282",
+      "statement": "With scheduledOutputBufferRelease enabled, drainOutput anchors the first output PTS to System.nanoTime() and releases each later frame at the corresponding wall-clock time so it presents on a matching VSYNC; otherwise frames are released immediately. Anchors reset when the codec stops.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/VideoRenderer.kt#L253-L287",
+          "version": "repo-lines-v1:sha256:c937de7dd210d7569d67e5654fce417ef08c0643a9391a898177d2e3dfea1f87:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlYjdkYThjMjk0NGUzYmVlYzczMTRjYmU3ZTNjNDE0NDI3YjU4OGRmYzg0MzI5OTUyOWUzOTJmYmJmOGM0YmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlZGUzNzE0N2NkYmEyZWRjMWE0ODcwMGIwMWIyNWQ0MGNlNzAwMzQ1OWZlNWZmZjc2NDMzMjk1NGMzZTljNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyZTc2NDdlYjhjNTFlZTUyNzM2Nzc4YTBlNTRiYjM1NzIwZTRkNmIwZTJlYzhjZDRlYjIxNGRiZWVhNGFiMGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bdcc7f5f34ea4b12a1c3f958778ea33f",
+      "statement": "Codec start builds a MediaFormat (frame rate, adaptive max size, large max input size, optional BT.709 limited SDR, ALLOW_FRAME_DROP on API 29+), configures the decoder onto the pipeline's input surface using a low-latency option ladder that retries with fewer risky keys, and falls back to a software decoder if the hardware decoder fails entirely.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/DecoderSelector.kt#L74-L118",
+          "version": "repo-lines-v1:sha256:e92af941468cf71d0f3e8b1e1b73248d082a8b86b2a2b5c7643b0d6953833016:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NGE4YzBmMjQyOGZlNjc0NmQyY2UwZGQ3MTgxZmVhMTU3OTU3NTM4MmNiZDQwODRkM2FkMTQ1ODQ1NzNlMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2OTU3ZDY1ODMyZDJmNWFlNDI3Y2I3ODkwODFlNGRjODY4YzQzZTM1Nzk2YzZhZjQyZTk3NWQxNmNhZWNmNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyMWJiZTNkZmY4NTEwZGU4MTEyOTAzODk5MTZhZjEwN2EyZDY2ODIxMGFiYWJkYjEyOTcyYzM1YzJhOWEzZjQifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/VideoRenderer.kt#L188-L251",
+          "version": "repo-lines-v1:sha256:a18f0953f6e0f1d47eadc3927c48dd3bfbdaec680510db7062895e982a5daae9:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmYTU1NTRkMGJmZmYwMzllM2M3OGM1NzU1NzFhODE2ZDYyMTk1ZTk2MzhlMjllZDkzNjgyMDg4ZDRlZDdhM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyODFmNzZmMGQwZDQzMWFiZWFhNTFhODRkMTIxZGZkODYyODEwZTE5YTU2NTE2YWRiZGJiOTJlNWYyZWFiYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3MjcwODI1MDZlZGI4YjY0ZDViZWJmYmU0MTI5NGQ0MzY5OTkxZTRmMzU3NWQwOTk2OGI5ZmQzMTE1OTI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f6c0b006a85420aaeccb10aa8feb145",
+      "statement": "DecoderSelector (adapted from moonlight-android) chooses AVC and HEVC decoders from non-encoder, non-alias, non-blacklisted candidates; HEVC is used only if whitelisted (hardware, performance class, low-latency feature, or known vendor prefixes) or if AVC cannot meet the requested size and rate while HEVC can, unless H.265 is forced.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/DecoderSelector.kt#L120-L200",
+          "version": "repo-lines-v1:sha256:dbaf24aa500b0d16f4107104f662d25222d0b3e74322bbca3460eb3bd31865ea:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMjgwZjJmY2FmZjUzZDFjMzViNDRiZjUxZDFkNDE3ZDdlZTFhMDNhMTU2NGZjOGIxNmZmNWRjODYzMDM2Y2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzOTNjZmYzZTUwZTFhNWE4NmZlYTlmZGYwNzliZGQ0MTY2MmM2MTRlOTI5N2Y0OTYxYTdiNDEzYmVhYmVjZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/DecoderSelector.kt#L14-L72",
+          "version": "repo-lines-v1:sha256:983181bf7f885a0ec41648b2b9b692a213996c6bbe094b6b220753aa1032ad2b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NWE3ZWRhMmZhNDczN2I4MTFiNjVhZmY4NjQ4NDc3ZDU2YTM1ZWMzOTNlMzcwNGRiOWE4OTA2YmM4ZjI0OTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmZGVhNGFiN2Y1NzZhZDIyZmZlZTAwMWQ5YzNlYjkzZmNmMWE0YzYyN2VlM2EyMDA2NjE5ZTViMWJjZjYwYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkNDk5NWRiYTBkMjkyNDIwODk2ZjRmYzk4NjU5NGYzYWQxNTI1ZjdlYzYzZGI2MGI4MDRkNTZjYmI0NGEyMjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fc8b5ae8bb11425aa9b4318f396e6e84",
+      "statement": "At server start the service calls selectDecoders to decide whether H.265 is advertised to native, copies video preferences (SDR enforcement, frame drop, operating rate, benchmark log, scheduled release, max FPS) into the renderer, and clamps the advertised mirroring resolution to VideoRenderer.maxResolution (min of selected decoders' limits, default 1080p) except in forced portrait/landscape modes.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/Display.kt#L7-L13",
+          "version": "repo-lines-v1:sha256:a9b7cda2aa1465a367499ea7f0e52815393f4a44ea4015be1849883abe15c1b6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQzNGEyNGNjOTVkMDhkOTU4NjFkNDE2YTNhYzczYTNjZmU1NWI2NzJhNzAwNTM0NTRhNjVkOTE0ZmQ5MzA5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWQxOTU1ZGMzOWEyZDk2OTA1MzQ0NmY0MTBhZmFjNDMxYWI2ZjgxNGJkMmIzNjhjZWVkNTBjMDQ0NTQ5NmIxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/VideoRenderer.kt#L70-L85",
+          "version": "repo-lines-v1:sha256:2c73534c89111eaf34ecb149d74cc783251fa70a753da2251fcff3c3d18bea9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYzgxNzA4MTA1MTYyNDUzOWQyM2IyMDY0ODk4NWY1NGYwNjM3OWM2MTM1NjRiYzM1MDczNmM5OWQ0NzBkODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlYzQ5ZDk5YTNiYjc2ZjdkOTlkOTczNWE4MGI5MWIwMDQ2ODE2YjE1NTU3YzRiNDYzM2YwYWM1NmNhM2RhYTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0YTBmNmRkZjI1NzY1ZTZiNjMxM2U0MWNmMTU5ODI1MzZmYjc1Nzc5NzJhNDEzMjIxOGQzYTdhZTNlMzEwMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3MmNjYThlNGM0MTg1MzBiYzQwYjJkODU0MzM2Yjk5OGRhZWYxMDdhN2ViMGFjNjUwOGNjNzIzNmIzYTIyNGUifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L408-L449",
+          "version": "repo-lines-v1:sha256:326eb57484de889fee158d95d29ec37638d7b9e44d9d505fe91b176a5e06dace:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhOGQ3ZmJiYTQxOTAwNmVhMTgyNTNjNTRmYTY1YWU5MDEzMzM3NDViMjA1MzVhMzVlNWMwNzEyNmEzMjRjOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkZmJkMGVjNjdmZDUwMjFmZDgwYWVkOTUyMmM0NGFiMzgzMzgxNzIwODJlZGUzYmI4NDk2ZmJkYmJkYWU0ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwMGVmNTg4YzVkNjBkNmE2YmNlMGYyY2U4ZTc5YmIwZDM4NjI2NTM1ZDAxY2E4ZmRmODM0MjA3YWNjMjc0NDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwNmEyNTI1ZDAzZDk1OGQ1NDhhNDUyNjZmMGYyMGE5MjM1NTg2NTY2OGM2NDI5NDUwODZhOGZhOTMzYjQ2MjUifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L485-L505",
+          "version": "repo-lines-v1:sha256:193609dc6191394d6b0d928fd59b6ed9b34d244dd3259bc7806c56967dea36e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNDI2ZTU0YzVhM2IyMGI1NzM1YmU1YjVjODE2MGNhOTk2MzhmN2RjYjJiMGU3ZGNiYzdiMTliMGMyNThjMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4OTU1YjJhNTNkNjI0YmQwYWRlNmQ2ZjAxMGVmY2QxYTE0OWM0YTUzOTE4N2Q2ODljODk3YjI0ZDU4YmZjOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxMjFiMDA3ZDY1NWNjZWY2ZGM0YmNmYzI3OTc5MmZjZThmZWM2MTUwY2EwYjI3NzRmYzNhYzI1ZWJiZmMzNjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e1c9667d82c94ffba46ef8f6c83a6f15",
+      "statement": "The MediaCodec never renders to the UI surface; it renders into a SurfaceTexture owned by VideoPipeline, whose dedicated GL thread blits the OES texture to an EGL window surface for the current display Surface. Display surfaces can therefore be swapped (fullscreen, SurfaceView recreation) without restarting the codec, the last frame is repainted on rebind, and frames are still consumed when no display is attached so the decoder does not stall.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/VideoPipeline.kt#L15-L163",
+          "version": "repo-lines-v1:sha256:79b0623e707625717f828afe1870be27ecaeff3b2bab321acc25f7522ae58058:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiM2NmZTdjNzU3Nzk3Y2M3OWYxNDQwOGI4MzNlMDdkN2U4ZGM0OTAwYmM2NjQ0MTNkNzI5NTY1OTE0OTZhNDUyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiNTBjZjZhNDU5MjAwOWFiNmQzNDhmMTBkNWUwZTU3MTNiNGY3Yjc2MTZlYTFhZjU5ZDE2MGRjOTZjM2NjNTU5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxMTkxM2E0YmQ3MjhkYzQyNGU5MDM1NGI4NGJjYjEwZDIzNjM4NGJmZDkxNmYxNDg3MGNiZjczNGZiOWM3ZTRjIn0"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/VideoRenderer.kt#L58-L68",
+          "version": "repo-lines-v1:sha256:f11f0142f948c8f846e513f759d3a94a4b65d60a885b560da092e4391342e10c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkN2FlNTY4ZjliNzM0MTYwNGU4MmE2NDQ4NjFlOTg5YWQ0ZjkxZjk0NWYzMDU4ZmI2NzI1YTAzZmIyNTE2YTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlODhiMWZkNGM5NjAzYzUyZDdmNjlmODdmYTJkNzIxY2ZlMWJlNmNhYzM2OWYwNzIyZjU3YTljNTlhMTNiMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlNGZlMDU2NmU3YWNjMjU2NDhiNDkzOWQxYmQzMDdkMjMwNGE2OTE0YzY1MjNiMWI2ZjE2YWE1ZjU2Y2FiM2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e060de2f0b4405ebbead087a68c9c65",
+      "statement": "EglCore creates an EGL display, ES2 RGB888 config supporting window and pbuffer surfaces, a context and a 1x1 pbuffer; it is AutoCloseable and is used both by VideoPipeline and by DecoderSelector's temporary probe of the GL renderer string (used to detect Adreno generation).",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/DecoderSelector.kt#L21-L28",
+          "version": "repo-lines-v1:sha256:ccf538e48445953f99964833461158d0eccc0da41e7b9272c7dfed7386edea87:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2U2N2RhZTA3YmNhNWMyYjgxNGEwMmRjMzYxODUxZjYxMTM2ZTFmZGJjZjE1MWVlNTI0MWQ5M2FlNDk5MjFmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjJlMTFjNjUwZDYzNGYyMjY5ZGY2ZGRmNGU4NjUzNGMyODdkYzIzMDgyNWIwMzNhMWY1ZDY4MDk4ZGVkODRlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWRjODc4OTcwY2M0Nzk3NzJlOGNiNmUxN2VjOGVjZmY4Yzk1ZGJkYjQ0NzYzYjE2MzFkODc0MDVmNGZjNWYyOSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/EglCore.kt#L10-L59",
+          "version": "repo-lines-v1:sha256:9321bfba8280e02c569643303097777be8535ea32fd4f7eb794f08c719c955a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMjU1NzdhZGRiZGQ5NmExNDViYTE2NzI5ZDhkNmQyOTViZGFkMWI4NGE3MGZlZTdmOGVkNmRlMzI2ZjE1NTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyMTI4ZjBiNTc2ZWJiNWFmNDkxZDFiMzkzNWM1NjZlMDFjMzVlYjA4MTA3OGQwOWRlNWJhZWJiNjkxZjU2NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d55bef2e9baa41368aac81e09edeebd9",
+      "statement": "VideoRenderer's session lifecycle: startSession only resets statistics, stopSession stops the codec, and the pipeline persists until release() at server shutdown; the service drives these from onMirrorRunning and onVideoSize (which calls setResolution).",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/VideoRenderer.kt#L289-L293",
+          "version": "repo-lines-v1:sha256:3a69e03f645177a309ba1b2ecc3b8925efc95af912c93db84c85b35064677035:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQ3ODRkN2MxNjBhMWUzMTVlMjQ0YTI1NzdmYmZhOGZiNWExOWNkMzgwZWVkNjFlNTA3ZjQ1ZTk5ZjYzMTIwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2E2NTg3MTBkMzEyN2UwMjAzYTc0M2IyMThmMjRmMmQ3MGQyY2M5NmRmOWUwMzcxY2M4OWMyMGI0NWJlNjI5MCJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/VideoRenderer.kt#L87-L96",
+          "version": "repo-lines-v1:sha256:67fb56819a8987d6e383b8bad177ec46d75f7d389a9944fa4808139c5cbba2dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwZjRmNzFiMzFiOThmZjkwYTQxMDg4NWRjMWQ4NGJiMjVkMWUzY2M5YzIxNThkMGE2OTY5MjAzNjhlMDlmZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZTdjMTQ3YmNiYTdkOTgxMDRhYzkwMDk4MzFhNmI2NWZmZDQ4NTc4YjViMjgzYTcwMWM4M2I1NWE0ZjNmMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3YjYzZmJiZTI4YmU5NGM0ZjJkYzBkMWZjNGI3ZmRmOWZmOWU0Y2ViNDQxYzY4ZTdiMmMxOWYyYTMyNzA2N2IifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L713-L723",
+          "version": "repo-lines-v1:sha256:ca44906c4709b59516481b20873e8c795ef6d915766cba9a2a5d337a2300e50a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiYTIxYmE5NjQ1M2Q2NGVlZmY3MGNmOTAzNDYxZTJmNjMzYmYwYTQ4ZjI2YTQ2NjI3MGFkZDQ0ZTY5MzBlN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExY2NiODQwNTdiNzA5ZTQ4Y2ExMWI0YjNkMjUzYjE0Nzg1YjdhYjg1ZTlmM2Y4MTdlNDNmZTk2NWM5YWMzN2QifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L913-L922",
+          "version": "repo-lines-v1:sha256:646892791d1ba73c4111fd9f93a978b1eba120e64954e426d15cc9d0a1b772f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMTJkZTg1MzVlNzc4NmMzNzlhMWY5ZDJiMjVlOTliOGQxOGRjNjBiZGMxMjk5NGE5YmZlMmUzZjViZDA1ZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5N2FiOGRkZDNmMDJlMWZjNjQ4ZDI2OWQ4M2ZkY2Y2NzdlNjcxMDUzYTFlOTg1MjY4MTMyMzlmY2QwYTUxNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkYWEyOTEwYTBiNDQ4YmRiZmY3NjAzMWZiMjYyNmExMzk1Y2VjMDJjMzQxZmRjMjJmNjcxZDZkOWNjZjlkYTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_805791351fc049209b6a00e5d41ee936",
+      "statement": "VideoRenderer exposes fps, bitrate, frame count, codec name, dropped frames and frame-pacing jitter (standard deviation of the last 120 output intervals), refreshed once per second, with optional BENCHMARK log lines forwarded to the in-app log.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/VideoRenderer.kt#L26-L121",
+          "version": "repo-lines-v1:sha256:099c93720b35302c70a9536a961d33e3fa5c5f5ad145b7e32982c5ede2ee8af5:eyJzZWxlY3RlZExpbmVDb3VudCI6OTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2MGExYWVjOTliNmNiNjBiNWU1Y2RjNTc4ZjhhNjdhMTUxMjQyMTk2YTlmMmJjNDA3YmU0NzY2OGU0MmVmMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwN2I5OGVlN2ZjZDkxNGRiNzg5OTBiMzVmNTFiNzEyNjY5OWIzN2QwNDMwNmZjYjE3MmNmYzhlZGU3ODExMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3NDhlZTI0MjdkZjk1NmIwYzRmMzc2NWQ5ZDliZThjZTk5NDc0M2YwYzkwYjBjZWI1MmQ4OGRkZGZmZmU1NjUifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/VideoRenderer.kt#L295-L319",
+          "version": "repo-lines-v1:sha256:28744767451fbaadbaa1c40cf8e5fe2ea673c3b3e5fd53c9ac92e320841d47c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkNTI1M2Y1ZTRjZGJhYmM5ZjY1NzVmOWIwZjdjMjY3ZDc2ZjZhYThhNmUwMGYyZTA5OTkxMTRhNGFjZjY2NGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiMmI3ZGI4MzNhYzliYTQ3MDZlOTE0NGI0OGRkYjgxYzlhYjkwNTcyOTY3NDc3NWM2NmNmNjI2MjE1YmI1NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmYjliYjVjYjc0ZDg3ZjY4MzljYmVhYmIxZGYxZDg4NDI1MmRkNDUwZTcxOGVjNTUwNzc4MDJlNTcwNTZiZjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d7eb79e878124ebcaa9cdcd49d001542",
+      "statement": "AirPlayVideoPlayer wraps a Media3 ExoPlayer for AirPlay Video/HLS playback, posting every call to the main-thread Handler and recreating the player for each play request without reporting a stopped state (since senders poll right after /play); native code reads only the pushed PlaybackSnapshot.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AirPlayVideoPlayer.kt#L30-L86",
+          "version": "repo-lines-v1:sha256:ac0917011d95c38871d83fb059507c83c7d5dda5db57b59e65cf9f963f389a5d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0ZDczMGEwMzQ5ODdjYmM0MWY2YTFiNGIwOTVmZTJhOTIyYjA4YjQ1ZTY2YmFjNzFhYWIwZGYxZDRlZTFmMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkNjE0Y2I2MTkyYmNhMjgxNjQzMWU4MzNhNmQwODdkZGM2MjEzN2EwMjliMTUzYjg4NWJkYzgzNjhjZjliNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzYzg3ZTI2Y2MzMjIyOGZjZDZkYmMzMDM3NGY5YmRhOTNiZTFkZTU5ZGE3NTgxZWZjY2VmNGE3ZTZlMzc2MWIifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L675-L697",
+          "version": "repo-lines-v1:sha256:5fa4d6f8131f9ac8757bac0cf30fefbbbff571626841c272a123202f40208e7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZDNmODE3ZDRkMGRmYzQ4MDJiYWNhYzM2OGIwYTIzZTVlOThhMGQ3MmNmMWZlNThmODI2NDM0NTFhYjc4NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2ZjU3N2U2MGI5MmFiNzRhMDQzOGM1ZWU2MmNmN2IxZGRlMWIxOTU5ZjczNzljODk1Yjg1OTBjOWIwNzQyMGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzVkOTgwMjUzMjVjMGI2ODRjMjA0MjE2ZmQ4YTEyYmE2MTY2ZGFjNWZjYWJiYzk3YTlhZjY3ODY2ODc2MDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a9c9f31cbbf49eda67376474e8fd106",
+      "statement": "A PlaybackSnapshot is reported every 250 ms and on timeline changes and forwarded to native via nativeUpdatePlaybackInfo; its ready flag means the timeline is established (known duration for VOD, STATE_READY for live) rather than buffering state because the sender holds /play until then, the effective rate is 0 unless playing and ready, and duration -1 is the finished sentinel emitted by stop().",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AirPlayVideoPlayer.kt#L150-L192",
+          "version": "repo-lines-v1:sha256:88e33280eae7a67b87dd16a04bf62e1dad768f3bd4d9fe607b74bb3e19418d6d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhMGUyZDQxNDkyMTJiZjYxODBiZmZlNmEzOTI4Y2I2ZWE2NWUxNjhiY2E5NGE3MjNiMTJhZWQ5OWMzNTliZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxMjc1YzAxZjE1ZmE1MzhjM2QwZGNhODZmOWM2ZWIyZjc0YTEzZDQ1OWY4NDJmOWY4M2VhNTg3YjdkMDY0MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AirPlayVideoPlayer.kt#L17-L28",
+          "version": "repo-lines-v1:sha256:7de4be516fa8c735be911156a76015ce78e2fb4c6ac9d8a66f573dcf28100eeb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjYWQ4NDkzNzQ2M2U1MWE0NjE2ZjMxOWNkZDlhODZmNTI2YzIwMDhjYmM3YWU0ZTk5NjM2MWY4ZjI5ZmM1YTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlYmEyYmE5N2U0MGUzOGVkZjk2MzJkOTk3ZDVjYzNmYjYyNzY2MDlmNmIwODk3NzEyOGM5NTFmZDMxZjllNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlNGQ2ZjJhMGM5YjllMDQzOGNjMDRlMmU1ZThkMzJlMzI5YTJjMzc1MTQ2OTUyZTJmODhkMWI5YmQ4NWY1ZTQifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L324-L339",
+          "version": "repo-lines-v1:sha256:5eb0b95cfefe3d6dd701f48af7974e1171de49a295bf5f80e5fe33d80fea9755:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZjYxNDBmNzkzYTU4M2FhMzcwZGVjOWU1ODg3ODYxMzQ2ZTkxZGMwMDY4ODE2ZTFhMGE1NDU0OTJiOWViN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxZjRmMTI5NDJiOTczOTY0NjYzODcyOTQ2NGE5NzI0ZTQzMmVhNjA0ZGJmOGI4MzdlOGIwM2UwNzcyYjRiOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2ODQ1M2ViMTBhZjFjMTFjMGU4YTFkMGI3MzkwODAzNzA4YzdiYzNlY2I0MjU5ZjIyZjU5YjNiN2RmZWU5OWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_22f09c3409034b5692b8883510f8ca9c",
+      "statement": "AirPlayVideoPlayer distinguishes sender-driven setRate (pauses on 0, otherwise sets speed and resumes) from local controls setSpeed/setPlaying/seekBy/scrub/setScrubbing/setSkipSilence; player errors and STATE_ENDED invoke onEnded, which the service routes to _endVideoPlayback, and playback is also ended on last-sender disconnect and shutdown.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AirPlayVideoPlayer.kt#L50-L136",
+          "version": "repo-lines-v1:sha256:cba654180ad5803e1f0700261afedc4b6af3d916ff78d273470ab146520c1450:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmN2I5NjFjYWRjMmI2MDk3NmQ3Mzg4OGNjMTc1M2UwODYxMTIxNzJmZmVmMzQyNzQyYjA2OGZiZTNhNGIzMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5Yjc5YjdlMWI1NmMxZTNhMWM3NDQ5OGRhNmRhZWEzNjRmYmFhNmQ1OTc3Y2FiZjg2ODU4ZWI4N2FjODEyNDMifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L625-L639",
+          "version": "repo-lines-v1:sha256:c43d2b08b522400390c5daa834c3b9063f914933f03d493fe69b6d66954fb6b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MjRiZTM2NmIxODNmODYzNjVlN2MwMDRjZmE3MjlkYjQ1NjE4MWI5MjAwNDJmMDRhYjljZWM2NWRhMGJiOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmZWU4NDNlNDc4ZjkzMTZkZmJmMDBjOTI2ZWEyMzA5ZjgzODU2YmZkZDljOWY2ZGEzZmI3NjY1ZGU2MTcyZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3YjFmNzQ5NmMyZGJkN2U4Njk1OTcxN2ZjOGViNTMyYzAzMDRkZmU3Yjk1MzBhOTJmNzFhZTc2OTJhOTYxMGUifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L826-L833",
+          "version": "repo-lines-v1:sha256:c451cd0576f0794ddb9159b256549102e49af99e4eef4525f06b030b6e9009dc:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY2MWRjOGQ1YTZjMWE1Yjg1YWIxYzAwYmMxNTVhOTA3Mjg1OGNjZGU1OWM4ZDQ5OTk1NGQ1YzBlMDk1ZGE4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQ4MWNmYWI2OWE1Y2QwNWRlMzZjY2MxOTgyZWNjMDg5MTMzMDU1NGRlYmEzZThkYjYzY2ZlZjlkMDliZDEyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGM4OGZjNjQyOGEzMmEwYTE0M2M2ZWNlYjIxMzY2NzhiN2M1ZTc4MGFhNWVhNmIwYzU5MDk5OGQ2YzQyYWRlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzNkMzBiYjJmMzkyODk5OTM5MjdiMjEyZjMyZThjNzMyMjdhNmMwODIxOGEyMjE0MjNlMDQ1ODIxZTUwNTgwYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e01be3b52e44a3ea5164167d5777da5",
+      "statement": "The VideoSurfaceView composable supplies the Surface for both mirroring (VideoRenderer) and AirPlay Video (AirPlayVideoPlayer); the service routes surface set/clear to each renderer, and both ignore a clear for a surface that has already been replaced.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AirPlayVideoPlayer.kt#L138-L148",
+          "version": "repo-lines-v1:sha256:c3a79e0ccad33216f331a1bcad0f0dd149cc548ee69ddc3de5cf2248aa57f18b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlMmZiNjdlYzdiOWYwN2U3ZWFjZWI2OTAxMDY1YWZlNDJhODRlYjJjODRkNjkyMDJlNWU5Y2U1NzEwZGY3MDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxNmRiYjU5YWI3NjhlNDEyNzZhOGIwNTY5ZWUxNzc0N2YxZDI4MDRmMjAxYjNlYTM3YmUyOGY0MDBkNzdkZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5MjFjZGQ1OWVhYjg2YjU1OTVjODg1Njc3ODAwYmQ5OTE2MzQwNjU1MzA3M2YxZmI3NzkzOTNhNDVlMWQwODAifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L585-L599",
+          "version": "repo-lines-v1:sha256:6c75b4dcfed92587e8807f96d9ec205ff696ab5dfe4487e5672f39ef6fbfc73a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyODlkNGZjOGNiNmYyODc1YjFkZGEyN2NjMTQ1ZWRiMDM3Y2I2ODIxYmY2OWQxZjkwODI0MGRmOWFmYWJmNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiMjU3MjVhNzc1YjI3NTQzYmY1MzE3MDcwZTJkNmYxODE0MjZkNjRmZDE4YTZkMjEyOWI1YWEwZWEyYWVmMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlOWNjYmJiZGZhN2VmZWY1MTQxOThiODc1MzBjYTIyNjI3ZWRhMGQ5ZDk3YjBjYTE1MGE3ZDVlYWI3NWVkNjQifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/ui/VideoSurfaceView.kt#L13-L51",
+          "version": "repo-lines-v1:sha256:6905f6b08b5cc7affd94e14572a408d5176aebc200fdfe0f7320fb38a93df9c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhY2YyZWVkMjRjYmM1NjQ0ODlmMDMxNTZjMWZhZWM1MmRmMmFiNDhmMDdhMzczMWQ5ZjdlNWY4ZjA5NGExMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwYmQ3YTRjZWE4NjZlYzBmM2YwYWVhMTA3NGEwZjdiNjYxZDNlZjMwYzY2YWZiNTRhMDg1ZDg4MDg4NzJlNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e723784215e64474a8f94e68a0047706",
+      "statement": "AudioRenderer is a thin synchronized wrapper over native audio engine calls: attachEngine stores the server handle and pushes the AudioConfig and client gain, detachEngine zeroes the handle making later calls no-ops, start/stop open and release playout (stop on last sender disconnect), and setFormat maps ALAC/AAC-LC/AAC-ELD compression types to a codec label.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AudioRenderer.kt#L7-L103",
+          "version": "repo-lines-v1:sha256:1b5dd3325da16ed17841b1e8cbb05e3635b34e25e61c41f1e705733f4e21ff2b:eyJzZWxlY3RlZExpbmVDb3VudCI6OTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2Y2M4Yjg0YmJkZjFlOTg2N2I4N2JmZDllYmJmY2QwY2YwYzY3Y2MzZmIyYmVlMjFhMTQyNGEwODFlNzg1NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0ZmE3MjFjMjg1OTg3Y2I4MzFiNTc0MTM3ZTdhZWNkZjljZjM0MzE2NzliMmE2NmM4MmZhMmZiZjA5ZTJmNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L401-L407",
+          "version": "repo-lines-v1:sha256:65bd9b6ea1c50af9500042a394dc08ac7de5b47d9d7e4840c6a3e3cd96ed4807:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWIyZTc0OGM2YTNmZDA5ZGM2ZDc2NDMyZjU1ZmIyNjNlMzVmN2RkODQzNGZkOWZiYWIzYzc2NDdkYzkxNDM4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzE1ODk2MTVmODY2N2RhMjQ5MzhhYTVjNDY1OTIyYTExNTE2NWZiZjdkNDhiZmE4ZjYwYzY2ZDllNDIxOTQ2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGI1Y2Q3OTgxMzQ0YjdiMzNlMDQwZGRhZDU3OWUwZDJhNjQxZGU1NmI1MTI4MTZlMDQ0NDI0ZWYzNDU4ZjZiZSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L701-L712",
+          "version": "repo-lines-v1:sha256:164b8c5f598b9600e9766ffba77c40666525a4c7960afd76b86fb7f448a67e85:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5ZmM3MDZjNmM3ZWI1ZGM2ZThiYWE1NThjZGVjNTY0ZWRiNGNiOWFiZGE1MDlhZTM2YWQ3ZTUzODgxMzgzYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmNzVkOTgwMjUzMjVjMGI2ODRjMjA0MjE2ZmQ4YTEyYmE2MTY2ZGFjNWZjYWJiYzk3YTlhZjY3ODY2ODc2MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3ZWFmZWU1ODc4MzhhZjZkZmM4NmUxMzNmMDgyMWM4M2U1ZTRmMTg1NGMxZTRjMWQzNmJkMDAwYTdlMDUxMzAifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L826-L834",
+          "version": "repo-lines-v1:sha256:4b82f57128d08f132cc33ef6e2b5c5422596530053215e32dd01c57ad5fb0a2a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY2MWRjOGQ1YTZjMWE1Yjg1YWIxYzAwYmMxNTVhOTA3Mjg1OGNjZGU1OWM4ZDQ5OTk1NGQ1YzBlMDk1ZGE4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODVmZjEwYWFlYjBkYWViNGUxMjFhNjZiYThhYjFmNjJmYWE3MGNhNDM4ZTY0ODg5NmMxM2I0YmU0MjdiY2IwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGM4OGZjNjQyOGEzMmEwYTE0M2M2ZWNlYjIxMzY2NzhiN2M1ZTc4MGFhNWVhNmIwYzU5MDk5OGQ2YzQyYWRlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWE0ODkwNWZmNWFjNzc0YjcyYWFmOTY0ODlhZWU4NWE0ZWQ2NWNmMzVhNDQ2NjVmZjc4ZmY1YjU0N2M0Njk3OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4fce92319c8b4dcc87d10fed0800a9bc",
+      "statement": "Audio tuning is applied live: the service observes audio preferences via audioConfigFlow, debounces them and calls AudioRenderer.updateConfig, which pushes AudioConfig (cushion, percentile, Oboe buffer, forced software codecs, priority, low latency, benchmark) to native; AudioConfig defaults must match preference defaults.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AudioConfig.kt#L3-L16",
+          "version": "repo-lines-v1:sha256:d6e26e4bc3743b644387f65e5edf238ed39385840557c29b34dea9a1668f95f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4MzBjOGI1ZGY1ZWZlZWUzOWFhYWU4ZTNjNzFiZWJhNWZiY2Y5MzBjOWM1YjkyOGNlYWVmNmJhNGY0ZTExMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AudioRenderer.kt#L50-L62",
+          "version": "repo-lines-v1:sha256:f011013f8814fd515d8590bd7196cf7b9624627a950a93990837eb8cca93751d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxMTg2Y2JkMGYyZTFlNzJhYzBjYjdiMDBmODJiYzhjMTk0ODdiYjRiZjgxZmFkMzJhMjQxZDQ3MTc2NzBlMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ODU2YWE1N2Y2MWEwMWQyY2U5MjQxMTAyMDRhMjQ0OWU3NDYxZTRmYjE1ZjI5M2UxNjJmZTZkYTI1MjQ4MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlZDQ2ZWNiNTgwM2NmNTgzZjliNTI1NzEzYjNkZGNjNGViNjhiM2ViM2UzYTkwY2QwZGVlNjU5NWI1MzBmZGMifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L340-L344",
+          "version": "repo-lines-v1:sha256:183ac89207c4d80d427990592a4483f6b8dc69518045d5c0147ddb1b2d389ee3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI1OWFmMGFlMjFhODk2MDFkNTk0ZDQ5YTA2OTMzZTViMTU0NWJjOTYyN2E0YzRkYWFlYzAzYzlhNmQwYTE0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2VkNjZiMzhlNjZlMWI3MDNkYWI1YTE0YTUxZGMzMjkwYWQwYTJjZWM0ODBlYzI2MmYyMzZjNmY0NGM1MzJmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTRiOGQxMTUxYmUwMjQyYjAxNmQxZWU5MTY1ODY5MzQ5MjE5ZGY1ZDc0NjZhNzQwOTBhZTM2ZDI4M2M3MDJjNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_985072d9a2ba44e388c53f31e95dfc9e",
+      "statement": "AudioRenderer.audioDebug reads a 64-byte little-endian direct buffer filled by native, decoding fields positionally, so the field order and widths must exactly mirror the native packed AudioDebugData struct.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AudioRenderer.kt#L64-L103",
+          "version": "repo-lines-v1:sha256:7d1cff975c7e8cc391839e19ab2758534483e1a73ae8cacf6c304845243e216b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0NWU0NDNlNDgzOTRjYzI5N2UzZWFjZjU4MWU5NzliMDViZDdiMGIwN2U3NjQ5NzVhZTMzYzRiMmVhZDNmY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyYTA0NTA0MjU1YmQ2YmI4ZjJkNDNmMzkzNmQ3ZTg3ZWJhYmEyZGRhZjI3NWVmOWFmMjNmZWExMDFiN2FlMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d235d53eb5ea4b0e9b63763ea4d6705d",
+      "statement": "The service applies a single sender-volume-derived linear client gain to both AudioRenderer and AirPlayVideoPlayer, so audio and AirPlay Video playback share the same gain handling.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AirPlayVideoPlayer.kt#L118-L122",
+          "version": "repo-lines-v1:sha256:99458acbd666fc2332073bbec6f7b951f458c370953895a05ed67d0bbfcf9d5d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGU3OTk1ODQxM2Y2OTYwMTBjY2ZlOGFhYTZkMmZkNjMzY2E2ZWMzMzU3NWYzMTVkNDQ1MWMwNDliZWQwZTYyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTc2ZWM5N2NiYTM1ZDgwMDI0OTEwY2I3ZmRmY2NjZjQzMzNiODViYTYyZGQ0YWUzNDExYzdiMmNmOWQyNTAzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOThhNjU1ODM1ZGQzMzA2ZmQxNmU3ZjAxMzIyNWUyY2VlM2Q2ODZiY2ZkMDZmMzc1NWU1ZjlmZDBiMWJhODA5YiJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L772-L776",
+          "version": "repo-lines-v1:sha256:1c78e5ebec32c9401c0b789e16c2bdb7a94cc27530e463e6b1542cecfe514272:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY3YjUzMDczYzNjMjMxZmZiY2EyNGNkZmNkN2JjNjZjZGJjZGE3NDI4Mjk0NDQ5MDNjNWE5MjZmYmU2ZWI0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGU0NTU5M2U0MjdlODZhYmFjYzQ2ZTUxMTNiY2YzZDE0ZDg2NjYwMDQwZDVlZGNhMWYwMDE4YzIxMjNkOGI1YyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-21T08:15:36.132Z"
+  }
+}

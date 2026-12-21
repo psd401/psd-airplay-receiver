@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3f3d60515efc9a6c08821756986c281b2550a642d4239456dd448abb677d0c69",
+  "claims": [
+    {
+      "id": "claim_218ea50b2d014a5db9267d300bbc848d",
+      "statement": "PsdName.resolve picks the advertised AirPlay name in a fixed order: typed server_name, persist.psd.room_name, Settings.Global psd_room_name, PSD-<serial>, PSD-<wlan0 MAC hex>, then the upstream default. Every input is trimmed, and blank values count as absent.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdName.kt#L11-L40",
+          "version": "repo-lines-v1:sha256:f2b9e13ea1d60635bcfb62776ca6b0d946fbf4c3b14031078defe0ba70154e71:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkNzQwZTk2NjFjNGQ1NjRkMzIyNzQ5ZjA4YTZiMWU0YjU2ODcxYmI0NzhmYTBiMmNhYjkzNDIzMjRhNzJmNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMThlOWI1MTFiNmUwZDlmNWIxYjkzODQxZTNmM2RmNGU2YzRjYWY5ZmRkMjIxZjFlOGRmODk4MGIzNWMyY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4NTZhNjdlMWIwMGNiMTlhN2MxNTU3OTczNzdjMWMyNWEzNDM0NmRjM2YyZDI1NTA1Y2UxNWVlNGRjZDZjMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkY2I4YWU0ZGI2ODJlMjAzNzAwY2I0MGNmYzdhNjA4NzZhYTdhNThiNDUxODY0YzVkMWU2N2ZhMzkzMmY5ODAifQ"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdNameTest.kt#L13-L38",
+          "version": "repo-lines-v1:sha256:875848606fb7087a5c73aebf4a0bc3e55d4a56dc5f1c9e2cdeae016c3e990bff:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3NTMyMmNlN2QzZWY5Mjg3ZjlhMjgwMzlmYTRhYzhhMTBkYTAwNmI5ZDRiNjVkOTMwYmJlM2ZjM2YxNzEyNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllODdmYjYxMzk4OTRlYTFhZGZhOWM1NWVkOTJlNDczYTcwMzk5MzljYjAwYWQzMDQxZjAyNzI3MWUyYTJmZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyZWYwZTA5OWIzMmE2MjczZmE1N2ZjNTIxMGYwMmQ0MzExYjg3MGNhNDc4NGM3ZGU1ZjcxZjMxMmIwZGM3ZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhMjZhMWFiMTM2NzAxNzYxNzU0MDBiOWRlYzU5MDJjYjM4YmNiZWZlM2IxZTcwYmI3YzRhMGY1ZjY5MmI2MTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a7793842c494461b11e3a5c95469dee",
+      "statement": "A typed name equal to the upstream default (Prefs.SERVER_NAME.def, 'Android AirPlay') is treated as not typed, because upstream stores no unset marker. Typing the default therefore does not override the OS-level room name.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/Prefs.kt#L75-L75",
+          "version": "repo-lines-v1:sha256:390cc1f4208c5954631557652ef85840fcda8c14307bb7099fe0776e838a064e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzkwY2MxZjQyMDhjNTk1NDYzMTU1NzY1MmVmODU4NDBmY2RhOGMxNDMwN2JiNzA5OWZlMDc3NmU4MzhhMDY0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzkwY2MxZjQyMDhjNTk1NDYzMTU1NzY1MmVmODU4NDBmY2RhOGMxNDMwN2JiNzA5OWZlMDc3NmU4MzhhMDY0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjA0ODMxODNkMzQ4YTI3NGM1YWM5ZGQ0NGNlODk0OWZhZDFiODEwNzJkZDhjNTg5OTZmYTNkZWUwMDg1ZDMzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2U1NGRkZjJkOGJmODljZWNhNDllOTdkM2NlMWJmMGY1ZGY5NTczYmE3ZTMwMGY1Mjc0ZGUwNDhlOTI4ZjM3MCJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdName.kt#L19-L22",
+          "version": "repo-lines-v1:sha256:bc68af65cbc79d3cc5c92c17383c885ecd2fa4e589bbc32198d411ef9ae9ad2a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVkYWRjODBlNjc4MGEyMDdhYjE1MDY0OGJlODRjZWZhNDU5YzliODEyMTZjNjk2YjJjOTFmNTMzOGQ1NjYxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQzOWIwOGUyMTI3NzE3NDFjOTdiZjYzNDM0ZDcxNGMzYTM5ZWJhMTM2MDI2MTU3NTEyNzFkYWRhZDYwYTRjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzdhMGE2NWEwYjgzZjUzMGY5MjFhY2Q1NzI3NWM1M2ZmNjA2MTQxZDRkMWFiODViYjBjNWM4MzIwZDJlNmFmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmU0MTQ4ZGEzMWYwYTYwNzRhNDk2Y2E3NWJhODA4ZTFhYzRiMmQ3MjA3OGY5ODliMjkyNTBmNDcyMWJiZDE5NiJ9"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdNameTest.kt#L16-L20",
+          "version": "repo-lines-v1:sha256:68a4873023994375e56c0569427ceba5bfe553426494c2e7a275487c7e336a4a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjkwMTVlMTE1NjVkZGZmODhhNTVkMDE2ODljZWVhZWIzMTRkZmY1ZTZmMjAxOTQ2ZGU0ZjMxYzNlZGIwMDI2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU1M2EyNWI2N2U3NGU3Yjg3ZjJmNmUyNWRlNmRlZDg5YmNiZDI1ODM2YWEzZGIzMmY1MzI5NjRiODhlMzViNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTM4ZDY5MTc4ZjhmZTU0N2I2N2I4MGNkNGRjMDY0ZjE0MzhkNjA3MGRlZjlkMjRjYTU4NTk0Mzg3NTBlMGYyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDAwNmU2OGIwY2Y1ODMxYjE1MmMxMjRmYWRkNGFhYjk1NzUwY2M0OWEyYmZlNDAyNDUzM2UyYmFlYzJiNTQ0YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_642924c19f67406e91ff6ea598a3c9cd",
+      "statement": "A serial equal to 'unknown' (case-insensitive) is rejected. The Wi-Fi MAC fallback accepts only six colon-separated hex octets and rejects the all-zero address and the Android placeholder 02:00:00:00:00:00. It uses the whole MAC as 12 upper-case hex digits so panels get unique names, and a rejected MAC leaves the upstream default.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdName.kt#L17-L38",
+          "version": "repo-lines-v1:sha256:75ab87aecb5104097995466b6338c6b366ea41b52c17ee10c93c76cd41bde14b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzNGEwNjkwNmRlMGQwODQ5ZDM4MjA0NDNhZmJkMjNiZjA5YjRhMWM2OWY0MDU3ODQxZDY0OWJiN2RhODlkMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MWUwOTlmMGU0YzVhYzdjZjIyNDE0N2Y1ODZlM2FkZDlkYTljZGMwNTRkNTMzYTA3NGVhMjUyZmM5YjdiZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2ZjZjY2FiMzNmNGQ0ZDJiMDU4N2ZhOTg4NzY4ZjYwOTAzYjkzNDdjZDhkYjBiMDk0MjRiZWRjNzI5OWFlN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1M2ViZDI4MDM2NGRjNmM4M2IzZDhhZDU1MTBkZDAyNTM4NWU3Y2NjZTk0YmU0ODJkMWE5ZWFhMDQ2MTFhNGYifQ"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdNameTest.kt#L28-L66",
+          "version": "repo-lines-v1:sha256:0231c4df6aa706c36ebe91db48ae57fe265aa6a447d343908f94460ee63538f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkMjY1YjdkNzE3Yzk2ODI2NTJlYjVlYTEzNjhmZTM2OWU2NDkxYWM0MGUzNWQxOGZkZTE2ODU2ZjQxMDFjODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiYmI2OWY5ZjMyYjk4ODBlODBkZGIwMTdmZTgwNzBmMjMzZTk1OGY4MzUyYzEzYjg1ODE5ZjQ3NDdkMGU3N2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhOGRjNTBkZDRmYjRjZWRjZmFjYzQ5OWJmZmU4M2UyYjZjODYzNGQxNmMyOTE5ZTA5MmU3ZTNlNWEzOWI3MTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ce511f5a71545ffac3e66d26b4bc55a",
+      "statement": "The Context overload of resolve gathers its inputs from the environment. persist.psd.room_name comes from a getprop subprocess, psd_room_name from Settings.Global, and the serial from Build.getSerial or Build.SERIAL with a ro.serialno getprop fallback. The MAC comes from /sys/class/net/wlan0/address. Each read is wrapped in runCatching, so failures fall through to the next step instead of crashing.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdName.kt#L12-L16",
+          "version": "repo-lines-v1:sha256:f41b05983ce0253e1361ac7a4bd29ae4c1b4ab3a16c0fc708a4dd2037cdf1cbd:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWFiMGY4ZjY1ZjU5MTgyZDg2OTFhNGQ1MjY3YWQ4NzA5YmM1MjZkYzc3MmFmYTg4NjkxZmZhNzA2NjMwOTYxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzZkYmMwNDIxZDY1NDViYjE5NDBlZDdjOTdjZjg1ZTlhYTMyYzY5ZWY3MzY3NWNmOTZiODFiM2Y2YTlhNjYxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDRmMTIxYzBiNGYyYmU0NGFiMzczZDU4ZGIwZTViNmE5MjNmYzYzNDY2Y2JiMWFjMzU0Njk3ODQxZTI5YThmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzE0ZTEzY2M1ZjE2ODljMTA5MzRjZjBhNjYwYWNkMDIxMmRjZDJjMzQ2YWFhYmRhYWI3YmZlOGRjMjkzZmEzNSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdName.kt#L31-L34",
+          "version": "repo-lines-v1:sha256:fa462a96bcc221c44c98c3fe570bc225f5245cb820acf91cf031d4051d31d290:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2I4YmY1YTRkNzlhOGI4ZjRjOWIxNGNiYmExYzFkMDk0NDllYWNiODNlOWE2ZTc4N2U4NTRkN2I5NGRiOWY3OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBhYzIzOTJhZjJiZDk3Y2MxYTM0OWIzMWQ5MDRlODNiOTFlNWUwOTg3MzJhZjgzOWU1Y2NhZDZmNjdiODU4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzFiNTUzODQ4MGE2NDNjMTQwZThiMmE4NzQ0ZmVmMTRjZDlmYjQ1ZDgyOTUzYTNlZjM4NGYxYmUyNGVjNTEzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjE0MzIyOGY5NGFkZTU4MWM1NjIyMWZiMDYzNTVjMjg3OTIwN2Y2OTYwOWRkNzdjN2Y1MWQ1MjZjMDQyZWVhOCJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdName.kt#L42-L52",
+          "version": "repo-lines-v1:sha256:9f31bde84fb3148c6570e2debc8b649db6a2f5234e17e5921251dbd0b2cd670b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmM2U0ZDNlOGRjNGUxNTRhY2Q5Y2RmNDU0ZGI1MjAyNDM5ZmYxYjM5NTAxMGI0NDJmN2Q4OTVmOTJlMzFjOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlZGIzZWNjZTEzOGJjMDdhMzg1MThlNDY0NmZiOWQxYWY5NWRkOTQ1ZGFiMjcxMjdmYTUxYWRkZjIxY2M0OGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1M2ViZDI4MDM2NGRjNmM4M2IzZDhhZDU1MTBkZDAyNTM4NWU3Y2NjZTk0YmU0ODJkMWE5ZWFhMDQ2MTFhNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd9b13faf1c7486f831607be3116d9db",
+      "statement": "The Wi-Fi MAC is read from sysfs because a priv_app may read sysfs_net while bionic hides the MAC from apps targeting R and later. wifiMac(file) returns null when the file is unreadable.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdName.kt#L15-L16",
+          "version": "repo-lines-v1:sha256:a38f8571313b75e6772e682e7d1f9d3f76bad8ad399f32ce1a7ade7e4de73211:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGZmM2QxYTQzNjkyZTRkZjYzZDNmNjkzZjZkNTBiZTczZTMwNGQzODIzOTRlMzg5ZDliMGNlNDYwNmJmODM1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzZkYmMwNDIxZDY1NDViYjE5NDBlZDdjOTdjZjg1ZTlhYTMyYzY5ZWY3MzY3NWNmOTZiODFiM2Y2YTlhNjYxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2U1ZmQ4ZWY2YjcwODJlZTgxYTljMWRkMGFlZmYwMDEyNzMzMDhlY2UxNDJlYzQ0OTZmNzVjMjk3ODhmNjJmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzE0ZTEzY2M1ZjE2ODljMTA5MzRjZjBhNjYwYWNkMDIxMmRjZDJjMzQ2YWFhYmRhYWI3YmZlOGRjMjkzZmEzNSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdName.kt#L34-L34",
+          "version": "repo-lines-v1:sha256:50ac2392af2bd97cc1a349b31d904e83b91e5e098732af839e5ccad6f67b8585:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBhYzIzOTJhZjJiZDk3Y2MxYTM0OWIzMWQ5MDRlODNiOTFlNWUwOTg3MzJhZjgzOWU1Y2NhZDZmNjdiODU4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBhYzIzOTJhZjJiZDk3Y2MxYTM0OWIzMWQ5MDRlODNiOTFlNWUwOTg3MzJhZjgzOWU1Y2NhZDZmNjdiODU4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2JkYzI5MzY0YjczMWUxZjViMTQ2OTQwZTQzZDE5ODNhZDliZDMyNWMyNmRlYjQ3YTE1Y2MwMmYxNjk1MmQ5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjE0MzIyOGY5NGFkZTU4MWM1NjIyMWZiMDYzNTVjMjg3OTIwN2Y2OTYwOWRkNzdjN2Y1MWQ1MjZjMDQyZWVhOCJ9"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdNameTest.kt#L68-L77",
+          "version": "repo-lines-v1:sha256:59d832583d47b5fa251ab33b420aa5e7de04baa0e899efc5ea55c8cacead0ff2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3YWRmMTU3YTYwNjNkMTM3ZThkZTRlYWUxM2QyOWRhMjI3ZTQ4ZjVjZDY2YjQyNTMyZmJiMzIwOTIxZTNiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ZmNhNzFjYmEwMjhiYTIxMmUzOGMyNDY5NDU5NTA2NjU4NTBjNjllODk3M2QyZjMyYWQ2NmVjMjdhNTE4MDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiMjc3ZWI2ZWVmNDNjNDM1MzFjODM3MGFiYWIxNTgzMDc1NTQxZTBjYTNhMzg4MzlkZDViZjNiZjEyZjczMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_414f506d4677424a832756745fa0cc31",
+      "statement": "AirPlayService._startServer resolves the name once per server start with PsdName.resolve and passes it to NativeBridge.nativeInit. It registers the _airplay._tcp mDNS service under the native server name, falling back to the resolved name. SERVER_NAME is a restart-required pref, so changes apply only after a restart.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/Prefs.kt#L75-L75",
+          "version": "repo-lines-v1:sha256:390cc1f4208c5954631557652ef85840fcda8c14307bb7099fe0776e838a064e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzkwY2MxZjQyMDhjNTk1NDYzMTU1NzY1MmVmODU4NDBmY2RhOGMxNDMwN2JiNzA5OWZlMDc3NmU4MzhhMDY0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzkwY2MxZjQyMDhjNTk1NDYzMTU1NzY1MmVmODU4NDBmY2RhOGMxNDMwN2JiNzA5OWZlMDc3NmU4MzhhMDY0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjA0ODMxODNkMzQ4YTI3NGM1YWM5ZGQ0NGNlODk0OWZhZDFiODEwNzJkZDhjNTg5OTZmYTNkZWUwMDg1ZDMzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2U1NGRkZjJkOGJmODljZWNhNDllOTdkM2NlMWJmMGY1ZGY5NTczYmE3ZTMwMGY1Mjc0ZGUwNDhlOTI4ZjM3MCJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L380-L400",
+          "version": "repo-lines-v1:sha256:f11239c1cf0b2cc9b28b436c16a28bdca05131e041554e1008ab514e7e5e4bdb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MzkyZDI5NTMzOTUwZjViYjMwZDdmMzYxYjM4Nzk4MjZhN2JhZGE4MGRkMzQxZGExZmQzNDAxNjQyYmVkYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NzdkZGNlMTk1ZjFiYWY5MDY5NWQ3YjU1YzhmNTc3MDRjODU0OWIwZjE3NWM2MDQzYTM2YjZhYWExZjVlMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0MGNjOWJkZmVmNGMwMWFjMmQyNDgxNGE4YWY0MDU1ZjM5ZjljNjhlZTBhNjAyNGQwYjU2YTlkNDFlN2M1ZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1OWJhMWI0OWE4YzA3ZWE3ZDk5NjJmYTZmZWU2NzFmYWExNThmOTRmZDQyY2UwNGNjMGZkMjU5YjVkZTQ0MmYifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L463-L467",
+          "version": "repo-lines-v1:sha256:4f6d5bad35e00c9faab669bed2ff89a9698e402fb4b8cd6ba780080560b92a0a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY0ZjFhMGYzOTc2NWQyNDg2YWEzNjc2YTA1Y2VkOTcxYjAzMTgzOWFlYzY4MGE4Y2Y2NjU5M2RkZGEyOTc2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDkwYTFiODY0ZWU5OTkzNTE5ODA3MmRlMDU3Zjc0MWQxYzc2M2RjOGZlNDU0ZTQ5ZmQ1NDc2MDJhYWM5MGViMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2QwYWRhODUxZTI5NzQ4MWMwNGU1NTg2YTU0OTczNjE2ODczZTljZjgyZjcyMmFlZDQwMWE2MWJlN2RlNTI2MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzM5ZmU2MmY3Mzk2MGEyYjM4NmY5OTE0MTAxYWNkZjM4MzRkYmNhNjU2NDBkMzE5NDQxZTkwODY4YTI3ZTU2ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5fc069dfae0f4ff0b9302dec3318213a",
+      "statement": "MainScreen shows the resolved name by calling PsdName.resolve, remembered on serverName. PsdName.prop is internal and is reused by PsdPairing to read its legacy-pairing property.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdName.kt#L42-L46",
+          "version": "repo-lines-v1:sha256:5a82f7e933fc424877af5f6d54e43254fce43f6d7dc74c4d905359694889183c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGYzZTRkM2U4ZGM0ZTE1NGFjZDljZGY0NTRkYjUyMDI0MzlmZjFiMzk1MDEwYjQ0MmY3ZDg5NWY5MmUzMWM4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ0YWYxNjk0MDBmY2Y2YjE5MGIxYmZhY2M0ODc0NzFhOTE3OGY4ODg5MzBiMWFlOGM3MDE1ZjA4MzIwNWNkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjUzZWJkMjgwMzY0ZGM2YzgzYjNkOGFkNTUxMGRkMDI1Mzg1ZTdjY2NlOTRiZTQ4MmQxYTllYWEwNDYxMWE0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmNlNWFiNTljNDRlMTFjZWZjNjNlYTBkZGUyZGQ2ZGQyN2EwYTJkODBhMjU5MTg2YTQyYzhjN2U5M2RjMzNhZiJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdPairing.kt#L15-L16",
+          "version": "repo-lines-v1:sha256:77afc4a39314349b09d9938afd99ae8b62df42104779268f1c57b809af7dd034:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmNjYyNmI3NzhkZmFjMzljMmYxMTMxMzc2YzA5YTJkNzRhODFjYjk0NWMyNDkwZTFmMmM2NDZhMzY4ZTllOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWZhZDg3MDFjZjlhMTRjMjVkZGY4NzhlOGE4ZWZmMTU4NTc5ZWM3MDZkMGNhY2M3YmI1Y2EwMjJlZmZiMjE5YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzM5NjNmNmJjNTIyMzBmYThiMWU4YjZjYzA4NGVjMDhmNmUxNGFhMzEzYzE0NGE1NmU5NjI2ZTc5ZTFlNjA4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/ui/MainScreen.kt#L723-L723",
+          "version": "repo-lines-v1:sha256:d70455be581af3ec6036bf30846ba55d2efb22929fd8142c41a07f0e1f7a1f2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDcwNDU1YmU1ODFhZjNlYzYwMzZiZjMwODQ2YmE1NWQyZWZiMjI5MjlmZDgxNDJjNDFhMDdmMGUxZjdhMWYyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDcwNDU1YmU1ODFhZjNlYzYwMzZiZjMwODQ2YmE1NWQyZWZiMjI5MjlmZDgxNDJjNDFhMDdmMGUxZjdhMWYyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTE5NDFmZjcwZTVhZDcxY2JiZDFjNDk3YzVkZmZmNTY4OWIzZTlhMDZlYjkwMzQxZTdlNDBhZDQwOGY0ZDI2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2ZkNGMwOGUwN2IxODdlOWY4N2RjOTk4MmY4NTQ0Yjg1ZDQyZWM5ODMxN2QzYjBmNDJmZDhjYmViYjFlNWE4MyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-21T08:15:36.132Z"
+  }
+}

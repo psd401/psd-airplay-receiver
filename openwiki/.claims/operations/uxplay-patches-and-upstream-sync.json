@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:08ea922b683d00ec7c6b4c6bbd57614a7b73ea82479ef614bbee84f95149e787",
+  "claims": [
+    {
+      "id": "claim_7b7e846a2cc54803960fb3f51709794f",
+      "statement": "applyUxplayPatches runs git inside third_party/UxPlay: it collects the files touched by all src/main/cpp/patches/UxPlay/*.patch (sorted by name) via git apply --numstat, reverts them with git checkout, then applies each patch in order with git apply --unidiff-zero. This makes it idempotent, makes the numeric file prefix the application order, and fails the build with git's output if any command exits non-zero.",
+      "evidence": [
+        {
+          "resource": "repo://app/build.gradle.kts#L94-L109",
+          "version": "repo-lines-v1:sha256:fd99c3cd09604a2e23f574eed9dccd267f18a7b7fa30c4b0c295aceca2118280:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNDVmNDgyZDlkMTk4Mzc4NDU0MzY3OWIwOGE5NzUwZDE0ZmRjNWZhOWI0MTQwZjdlODZjMWNhYzZmY2E0YWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhZDJlZjgyYTRjNjUxNWY5OTlhMTE3ZjljYWE5NGYzMzJkODJkMTYyYzQwYjQ0NjM3NDU1OWJiMTRiM2RmYzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b341467c12f4050940d678aae718368",
+      "statement": "Every Gradle task whose name starts with configureCMake depends on applyUxplayPatches, so patches are applied before native configuration; PR CI runs only testDebugUnitTest, so a patch that no longer applies is not caught there.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L13-L18",
+          "version": "repo-lines-v1:sha256:d067bc1a2233a8f1c70e61c81572a08be8984d481c02f1090fcd8ea3b8eadc0f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE1ZGI3MmU2NTEwMDQxYmEyYWVkN2MzZjM1MTA3ODE2ZDIxNzIwZjU4YjgwZDdjZWM0YzA4ZGNmNjlkN2VkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWM0OTZlYmMzNTIzOTRhOTlhOWU3MTY1Mjg1MDBlOTNjYzc2MDEwMzE1NjNlYzAxMTg4NmY5M2JiZGNmYWM2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2Q5ZjJhZjdhZmQ5NjEwZmRjMGY5OThhMTNlYWUzNGJiMGUzYTQ0NmNmNWQxODBiYmZmYTU1MWNmYTE3YzM2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDRlNDMxOTliODJkMjBjMTc2ZDRhMmQ5ZTM4OGE5MWJmMzliMGI4OGY3NjQ0MjBjZmNhMjdlNThhMzdkM2E1NiJ9"
+        },
+        {
+          "resource": "repo://app/build.gradle.kts#L111-L113",
+          "version": "repo-lines-v1:sha256:e6b2e4b15dd656f8b32b01c089cb6fd493a096eedbe11179f11778d74e7b3ad7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWY1OGI5ODU2NTI2MDNiYTQwMGNkMzBhMmU1ODA0OGJhMGMzNWEyNjU3YTE0NjBkNDVkNDE3OTBlNGFiZTFmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTllNzYzNTVjZjExOTk0ODBjM2Y5OTgzNmIxNDg2Yzg0MWQ4OTFmYWFkOTA0YzYwOGUwOTMwMjJkMzc1N2FlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGZmZTMzMDc5NGUxZTAxZmY0NTIwYzA3YzExODk1ZWZlMGNmOWJhODU2Nzg3ZTY0NGZmYzBmZWE0ZGM0YmZlMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd85e365776745d5b6429919ff0e359f",
+      "statement": "Repo rules: UxPlay changes go only in numbered patch files under app/src/main/cpp/patches/UxPlay/; nothing is edited or committed inside submodules under app/src/main/cpp/third_party/; upstream sync is done by merging upstream main into a branch off the fork's main and opening a PR, never rebasing or force-pushing main; PSD changes should stay small and in their own files so merges stay clean.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L5-L11",
+          "version": "repo-lines-v1:sha256:5d8a96543ec07fc159ccac586b683f98c02cbb3cb93dc574510d9e5079598dc0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmNjMzQ0Y2VjYTVmMDgwOWUyZGUyNzRjN2YwY2Y2YTk1ZDY5NmMwYmY3ZmIyYmRmZmUzMzQ0ZDY3YjI5OWY2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI0N2VjZTMwYTRlZWVmODY0NGQwYWU2YWU3MDc3NzIzODQzNDI4YzliYjhkNmM3NjE2MDk0MWZiMDE0MWE2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGYzMjBmZTU4OTM2NjgzMzgyNzY3YmI0YjM5MDRmN2E5NzBlNWE3NjNmMWVlMmU0Y2Q0ODBkYWE1MDYxNzBkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzU2OGRiOTFlM2I5ODIwOGFjOThkNDBmYmRjYzkwODhjMTc4ZDhmNmVjZDdiNTJhZDI4NzU1NTliZGVmNjZhMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_78fb85f7ed3941a8bbc6a98904f0c5eb",
+      "statement": "Four shallow submodules are pinned under app/src/main/cpp/third_party: UxPlay (FDH2/UxPlay), libplist, openssl-cmake and ffmpeg.",
+      "evidence": [
+        {
+          "resource": "repo://.gitmodules#L1-L16",
+          "version": "repo-lines-v1:sha256:2c73c5cb0b8653b85c013c11e0af602c7fa72d9a6c17fddedb85156f1a1617e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4NzIzZjZlOTFlM2E4MGJjNjY2MWY3ZmMzZTdkMDQ2NjFlMTFjODUxODg3OGYwOGE0NDg4MmFjNDQ5ODQ3Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZmM1NjA4ZjVkMjljZGJhM2UwZjY3Mjk1ZTBlMmExM2MxODQzOTBhYmY1YzMyODVhOWNhZmEwYTQ3ZmM0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36664a60b4324469b11eed4be80a5672",
+      "statement": "Dependabot proposes weekly updates for the gitsubmodule, gradle and github-actions ecosystems, so a UxPlay submodule bump can change the base the patches apply to.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L4-L20",
+          "version": "repo-lines-v1:sha256:92465035291839d122a96385053b0c5f8ddac39e761a0de4c21380fd755cae65:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NGFiOWJjYjk4YjU2ZTIwYjRiN2RhN2Y1N2U1NzUzMzYzNTk0NTgzZWUzZGU2ZDNiNWJkYTAyNGY3MmNiZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlOGQ4ZDcyZDQwZGQ3ZDU2OTg0NDRjOTNiM2M0ODNkZTNlMTQ4ZTBkNjNmNjc2OTlmN2ExYjdjN2RkYzA5ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxNmJmN2YwZjRiM2I0NTE3MzkwYWExOTNhNmU0YmYyZGUwMjBjMDQ0OTJhNGRlYzhmYzU2YjRiY2Q0NDI2MmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d87fe0dc7c54589b29040c88db6c9b5",
+      "statement": "The native video callbacks in android_raop_callbacks.c consume UxPlay hooks (video_reset reasons, on_video_wait_ready holding the /play response up to 10 seconds, on_video_playlist_remove, on_video_acquire_playback_info, video_set_codec_and_size), so the bridge and UxPlay patches must stay in step.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L253-L271",
+          "version": "repo-lines-v1:sha256:cb14beb7180e0eefc281f4792fc9b3d3ccda238a4a25622fc1d48405698117db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5MDQ0Y2JjZmVjMTMwYWRlNDg0NWIzMWZjNzgzNzliYjAzMzE5MmJhYWFkZmQzOTI0ZTM1YzMzMjQzNTk1NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4ZmNhZWFhZWRiMTkwZGUxYjJkNDI2NWY0MTMzNDExMWQxOTc5YTFmMjY3NzRhNTQ1YmU0M2I5NjljYzE5MjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliMDJhZWFlNjM4YjcxNGE4OGU0N2MyNGMzNDM1OWE0OWZiNTMxZmRkNWI5Y2UyMWE5NTcxYjM3ZmY5NWYxZjMifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L376-L464",
+          "version": "repo-lines-v1:sha256:c54cbaa08d749b9451281f4cd28f4c0fc5bdebe8236da378fd0fb7630ca59398:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MDIwYTliY2IzMTZlYzI5MjQ0MDE3NmExM2M2NGI3ODNjZjJkZmE0YmY0ZDVhYmNmNTVjMjI5ZmMxNGY3ZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViYzlmNTU0MDA1MTNiMjZjNjY5NzA3MDczMjk0ZThmNWZiNTkxNWZmOGZhMjkzY2E1NDU2NzgzNmJmZmFhZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzNjM4MmQzMGE5NTliY2YyZDBkZDc0MjUzMzg2ZmNhMmUwMGQwOWZhNmM0NjljNDVhMTE1OTRjZTUwOGRlMTIifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L466-L504",
+          "version": "repo-lines-v1:sha256:549172e0c1e54aceece0a84f3d2f9c0dc0d7763ae8bd8ea3e6a05444e6ec2d38:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxY2JjNjNjM2VjOWUyMTY5MTc5YjVmYjYwOTQyMmQ0M2YyODdlZmEwOTk2NWU3ODcyOWUxMmQxNWM0YTY1YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiZTllZjk5NmExMDk4ODgwNDg4NWYyZGI4NTcwYTljNzBkMDg0NzFiZmU0MTIwZTY5NDI4YWRiOTFjODViZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f51b5e64fe3542dda4796784daae02c8",
+      "statement": "CMakeLists.txt lists UxPlay core sources explicitly, so a file added upstream is not compiled until the list is edited.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/CMakeLists.txt#L94-L118",
+          "version": "repo-lines-v1:sha256:ac36ef6dc5841a33cbd7ae502bbd82d44afd608ee4cef76bc54d4e77e0bf74ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0MzQ3OTVmNWY2ZGM4YjNkNzFmNGU1YWEwODgxMTNjNmQ4ODQ4MzY5Njg3YzBiMWI0MWJiNjgwZTczZjQ2OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjNTdlY2YzZGIxYmZjZDBkZDNlN2ViM2JiYjIwZDdhN2VlNWIxYmNhMjBlYmU4YjMxMjQ2YzNjOTdjMDNjOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0M2M4ZTA1YTRjNWE2NDkyY2JhZDY1ZWYyM2U3MDNhMGQ2MWMxMTE4YWZiYzBlMTU4MzNiOWYzYzZjMjg3ZDkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-21T08:15:36.132Z"
+  }
+}

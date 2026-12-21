@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:da8c9af92999b6887043e4f2ad55a76ded499b968bbdbb2ff08adb43097ce88b",
+  "claims": [
+    {
+      "id": "claim_4644e455c9d44188867fc06e57acaf3e",
+      "statement": "`./gradlew testDebugUnitTest` runs only JVM unit tests for the Kotlin sources: it triggers no CMake task, so it needs no native UxPlay/OpenSSL/FFmpeg build and no submodules, and is what psd-ci runs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L11-L33",
+          "version": "repo-lines-v1:sha256:1fcd33d3df8904807cef62261fceb9e8e7e68ad755745577742e6e00ac5de020:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlY2IwYjkwMWU4N2MyMTkxMTZiNTAwOGI2MDIyNmFkNTU0OGRjMzM1YmNmODQwNzQyNzRhNGM5MmYzNzlmMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2MWM0Y2NmMjQ4YzBmMWZiNzFhNjA1OGZiMDkyMjU2ZGRkOTNjMWQxYzQyNzc1Y2RiMjAwOTQ1NGQzYWE0YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjZGRhZTRlN2E2MzZjMjBmNTUwYWNiNmE1NGYyNzA5YWUyY2I0Y2RhNDE1ZDNhN2U1MjQxZTM3MTg1Njg5MjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmOGJmMjdjN2NjYTFhZjMzMGMzNGFiZjY1MzFmMTFmMDZjZDExNWQwNTViODkwYzBlZTNkMDNkYjJlZDNlOTMifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L13-L17",
+          "version": "repo-lines-v1:sha256:21045426a991a4d54fbf00d398a5551babadb487e3e9e1184839250474bc31d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE1ZGI3MmU2NTEwMDQxYmEyYWVkN2MzZjM1MTA3ODE2ZDIxNzIwZjU4YjgwZDdjZWM0YzA4ZGNmNjlkN2VkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmJjZTFiYzc3ZGYyMmU2M2Q0ZmRjZjNiNmRjMzAyZGI5MTE0NDg4ZTFlNTNlMTZjYzQ5ZDYwZjU0YTk4MGNiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2Q5ZjJhZjdhZmQ5NjEwZmRjMGY5OThhMTNlYWUzNGJiMGUzYTQ0NmNmNWQxODBiYmZmYTU1MWNmYTE3YzM2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDZhMDNjMDAxMzhjZjA0YjhkOGJlODI1NzkwYmM1NDc3Y2I2MGM1M2I3MWY2ZmEzMGU2YzU2MTc3NTg0NmZlMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e802b7dbbaf417b8e0680fdfe337f2c",
+      "statement": "The unit tests are plain JUnit 4 tests (only `testImplementation(libs.junit)`), one file per Psd* class under app/src/test/kotlin, made possible because each Psd class takes its Android/native inputs (library loader lambda, property strings, timestamps, events) as parameters.",
+      "evidence": [
+        {
+          "resource": "repo://app/build.gradle.kts#L142-L142",
+          "version": "repo-lines-v1:sha256:2e73ea530b1d621541b4dba5da22f0aeb7d8fde08997011ade13210bb6267fb2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU3M2VhNTMwYjFkNjIxNTQxYjRkYmE1ZGEyMmYwYWViN2Q4ZmRlMDg5OTcwMTFhZGUxMzIxMGJiNjI2N2ZiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU3M2VhNTMwYjFkNjIxNTQxYjRkYmE1ZGEyMmYwYWViN2Q4ZmRlMDg5OTcwMTFhZGUxMzIxMGJiNjI2N2ZiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjY3NWZiZjJkM2NlMGZmNGM4NWE0N2EzMjQ4MTY4ZmQ5ZTU0MWZjYTVmNjg3NzY2Mjc0YTZlNjFiNzlmMmM5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdBootTest.kt",
+          "version": "repo-file-v1:sha256:c487366543584a343c521454ac4068558c60fed2c8cb9d9fc3eb9ff5b698eb95"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdConnectionLogTest.kt",
+          "version": "repo-file-v1:sha256:f1622c321b0d1836d23c87383a99703f95d83cb48d1c08f24cb56adeb865f2e0"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdLaunchTest.kt",
+          "version": "repo-file-v1:sha256:391af8d287bea2d096fae5d7f5463440580b2461aa714cdde2a51b5ed2984f3f"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdNameTest.kt",
+          "version": "repo-file-v1:sha256:e3aa6c65385efe862cf6ddd7f21190409b62f9b0fa0fbdd3755fe14f16a62ab7"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdPairingTest.kt",
+          "version": "repo-file-v1:sha256:272e0c128c97ac35af7e19e2c624085a4152629d3e3a40dae55f04a6d2ac49e6"
+        }
+      ]
+    },
+    {
+      "id": "claim_6554b20901084c8fa59b8219300a99e3",
+      "statement": "PsdConnectionLogTest enforces the FERPA invariant that device or user names in UxPlay log input never reach output lines, that only constant UxPlay error text is written, that loopback connections are not logged, and that a full 32-entry table evicts the oldest connection with a summary.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdConnectionLogTest.kt#L136-L217",
+          "version": "repo-lines-v1:sha256:18b9ef3bf81e61c938b23365ffd8eb60c9aa58e782988a377f35a120b4ab1258:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NjZjNTk2Zjg4ZTBhMjY2ODkzNmZkMWFhNmRlYWQ1MjU5Y2IxYjdmZWRhZjJmZWQ3Y2YyNzkwMGJmY2E3MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlN2MzNGJlMzdiYTU3NThiZmVhMzIwOWFlZTA4ZDBkNDZiNjIwYmJiNDkwYzA3MmFkZDZjZWRiMzVjY2UzZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_53c02f158be44b9bb50fb11b3268bed6",
+      "statement": "The tests pin PSD behavior rules: PsdBoot skips the start when the native library fails to link, PsdName precedence (typed, persist.psd.room_name, Settings.Global psd_room_name, serial, Wi-Fi MAC, default), PsdPairing drops feature bit 27 only for a `0` prop without a required PIN, and PsdLaunch launches once per connected period only for PIN/stream events.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdBootTest.kt#L10-L23",
+          "version": "repo-lines-v1:sha256:8f06ebeda92f0708cef6a490e6b774add156965a77931b0795a23f053c1791b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNzA5Y2UxODNjN2RiYzllNjMzOWI0NDE4MjlhOGEzZjEwY2Q5ZmRmNjE4M2UwYzhiMjcwNDIzYzZlYTE3YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyYTE0Y2Y5MTMwMTI0MWYwNDRlMjc0NDVjNWQyMTRjYzY3OTk4ZTA4NTQzODc2YWM1Njk0NjQ3ZWNiYzcyNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdLaunchTest.kt#L11-L41",
+          "version": "repo-lines-v1:sha256:87f389067160db7f9717110e90d6de94ca501d7063bc7977b15923ed6bc8b114:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxM2Y0NjllNDk4Y2RlNGZkYmEzYjg0ZWVlOTU2NzQ1MDBkNWQ1N2I3N2I1YmNlZDJmOTViYTI1YzQ0NGNkOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyYTE0Y2Y5MTMwMTI0MWYwNDRlMjc0NDVjNWQyMTRjYzY3OTk4ZTA4NTQzODc2YWM1Njk0NjQ3ZWNiYzcyNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdNameTest.kt#L10-L78",
+          "version": "repo-lines-v1:sha256:e23539df20e5271cca40e3613c254cd1c31a7ee27660ab66b82bb2e16fa59f33:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MGViOTdjZmVlMjllNGQwYzA0OTI0NTAzMDdkMjJlZmM3ZDIxYWNiNTc2ZGM5NzkyYzY3MGM0OTRjNmM3OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2OGY1MWUzMzg0MjMxOGNhZjlmMTBjYzRkZmJjYjNjYzczYjQ2NzYxNTU4OTZiZWI4ZGM0NGQ5MzEyNDUyODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdPairingTest.kt#L10-L41",
+          "version": "repo-lines-v1:sha256:4775c2661043ad121cc2ae284d52f932ea975c48e647daf4fe2477c33a4ca26b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2MDA3ZDlmZGNlZTUzMzg1MTE0Y2NmMGI0MmM5ZmU4MjJmZDVlNjFiMzJmZmE2ZWZiODlmNTM2YWRmZDNmOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyYTE0Y2Y5MTMwMTI0MWYwNDRlMjc0NDVjNWQyMTRjYzY3OTk4ZTA4NTQzODc2YWM1Njk0NjQ3ZWNiYzcyNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8793a03050145bfaa683c7ac04469c4",
+      "statement": "Repo rules require writing a failing test before each feature or fix, and a 2-line ABOUTME comment at the top of each new code file.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L25-L31",
+          "version": "repo-lines-v1:sha256:2285c6bafc66488cfecb018d4c02991949e45885a33fe7a0c0beb9633269628c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTI0YjA4N2M0YzA0MjJmYTg0NDUxNDY4MDg5YThhYzczYzBmYjFhYzRjYTg3OGZlMmU0MzUwOWY0ODZhYmI2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA3YTE1YTUzYWJmOGRmODU4NWIwOTcyNzMyM2NiODc0YmJjYTIyMWRhYzU4N2RjOWIyY2I4ZTRlNmM2ZGEwOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQzMjg4ZTZkNDcwMjNkNTI3NjY5MTAyMjc5NmJjN2E0N2VlZTU4OTYwNWNhOTNhMTQxNjUxNWI4Mzc3YTMzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmE5YjE1ODk1N2Q4OTBmNTJjN2Y0MmNlMjdmMDA2N2Q4YjdjMmI0ZmY1MmU2NjRmNmRjZmUzMjA3ZTQyM2YxZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5bae0f51ddef489991b7bb9e423e2e65",
+      "statement": "psd-ci.yml runs on pull_request only: an `android` job runs testDebugUnitTest on JDK 21 (30 minute timeout, per-PR cancel-in-progress concurrency), and a `psd-ci` job (if: always) calls the org reusable with the android result so it fails when the gradle job did not pass; gate is off and assembleDebug is deliberately left out of CI.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L46",
+          "version": "repo-lines-v1:sha256:cb08fae7616c4b05574d344e3ce5721595f539342ac0e8910e712e62060d374f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllNjliYTkyMjU0MzU2MjA2Zjk2MmEyMTVmMGMwNTMwMGFjNTI4ODkzZmJlOTRjNDE3MDc0ZjNhYzA3ZDhkODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZGVlYTQ5YmRlOGM4OTRiOWU0YzM0ODgyOWI3NDgzM2UzZjU5ZWQxMjIxNWNjYTI5YTAzYWI5YzExNzk2ODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_889a88c4c286458a946a5fa9025cd13a",
+      "statement": "security-scan.yml calls the org reusable (zizmor, gitleaks, LICENSE check, dependency review) on pull_request, push to main, a weekly Monday cron and manual dispatch, with allowed_spdx set to \"GNU\" because the GPL LICENSE file never spells GPL-3.0.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L1-L26",
+          "version": "repo-lines-v1:sha256:ee4f6d18ecdaa838ee2d200e8b6b9b62e34de2d55e80275f694ad753268d11ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0Y2IxYTNiZjM0NTUxYjI5ZmFlYzIxZWRjYmY4OGY1ZTJjYmI2ODEyYjk0MTk1Y2I4NTk2NjFlNjU4ZmJmYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4OTdmM2EzMDViMDVmYmVhYTZjOGM2ZjM4NmRmZTA4YzRhZThhNzMwYmI2YTUxMzU0NWRlNWNhNDcyODNiNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_69e4a3388c2b4567ab96e368122e7091",
+      "statement": "claude-review.yml calls the org reusable on PR events with BEDROCK_API_KEY and id-token: write, but PRs opened and last pushed by Dependabot in this repo are routed to a same-named no-op skip reusable because Dependabot callers cannot grant id-token: write.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L1-L28",
+          "version": "repo-lines-v1:sha256:12cedc9cbc53584d96a099e7f3a9a98f76da4bd26cf8308d32730bf3e70a47e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNzk2NzJjMTUyODg1N2NjNjdiZjc4Njk0NGIwNzFmYjBkMzg4YzRkMWMwMjhjY2Q5Njc0MDUwYzQzMjNhNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmNjgxNmRhMDE1YjA5ZDM4Y2E0NDIwZjY2OTY1ZTQ1M2YzMTYyNzBhYjJkYzFlYjUyOGMyM2FkMDBhOGI3MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3474025973ce43ddbcaba15bd65758fb",
+      "statement": "openwiki.yml runs the org openwiki reusable weekly (Monday cron) or manually, with no push trigger, writing via the psd-automation App; .openwikiignore excludes third_party sources and UxPlay patches from the wiki.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L1-L23",
+          "version": "repo-lines-v1:sha256:983a90e96cbf4076955241454b37e3cb43bfb1748fd2e1d42768067e6134aa1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3YTkxOWM5MDA1NjgyYWFmN2M3YmVjMDA0Yzc2MmEyZTMyNWQwMjhmNTdkNjg0YmRkNjE5YzcxYjMzNDEyMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.openwikiignore#L1-L4",
+          "version": "repo-lines-v1:sha256:f1891e1f353cdd3704762fac22e6cf0974c752ccf62ba54f4a1e7194d87b6f86:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzljYTQ3YTNjYTYwYjBjODYwMGZjNzY3NDc3NmZiODU3ZDc3ZjEwYzBiZGQzMTI2M2ZiOWQxZjk1NTE5ODM5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTI3NGFiMWE0NWU5ZmFjNmE4ZDMyMzhlYWM3Y2YxYmNlYjk1N2IzMjNmOWMxYTEyZTRkZmY5NWQ1YzI3YzMxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ea36781120c459487bda7e4aeecda0c",
+      "statement": "apk.yml is restricted to workflow_dispatch in this fork because upstream's push-triggered signed release needs STORE and LOCAL secrets the fork lacks; when run it builds assembleRelease and bundleRelease with no Gradle cache and publishes apk and aab to a GitHub release tagged v<versionName>.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/apk.yml#L1-L52",
+          "version": "repo-lines-v1:sha256:921a61fb7f85c42a5cc0a83422805e223885551077beb0622523d543d7ad19a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5NWJlMTNkZjIyMmIzM2Y4NDBmMjY3Njc5ZGEwY2VhYzdlMWMzOGQzYWVmNjJkMjVjZDEyNTViNTA4NDBmMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMTNjZTQyZThiZmM5YmM5MmI4MGI5YThlYWRiYWU4OTU0MjJhNzY1NzFkYTNjYjk2MWQxYjBiYzdlZGYwNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d4c346a8ab04bd5bffeaa00d6810b85",
+      "statement": "All workflow `uses:` references are pinned to full commit SHAs with version comments (including the PSD401 reusables by release tag), and Dependabot updates github-actions, gradle and gitsubmodule weekly, with a 7-day cooldown on the first two.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L1-L20",
+          "version": "repo-lines-v1:sha256:0acb43349d0243f3786b042555480e52643fa2d2a6d77c6dafe8a76d49d8ecce:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODhjODA1NTc1N2JlMjI4MmY3YThmYjc4NzkyZjZlMTM0MGE5MjRiOGUxZDRhNzk1NjQ2M2QzYmZjYTVkNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlOGQ4ZDcyZDQwZGQ3ZDU2OTg0NDRjOTNiM2M0ODNkZTNlMTQ4ZTBkNjNmNjc2OTlmN2ExYjdjN2RkYzA5ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L27-L40",
+          "version": "repo-lines-v1:sha256:c2274ced006f49be2783497d1b98ffe2702df9b95ac6e27622c6c04b57ea2f4b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzZDRmZGEzNDc1NDk2ODZkYTEwODkzOTc4YzczNTk2ZjI2YzZmM2QzMjQ2NjIyZGRkNDcwMTY1MzIyYjUzMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZDJiMDU3Mjk5MWI5MGE5MzFkMTMwM2UwNGUzYmYwNGI5ZDhiMjU1NTVjMjUzNWQ2MGMxYjZkYjJjMDg0ZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlMmUyMzkzM2I4YTYwNDNmODVjMGFkMGZkOWVkMjY5ODE1MzJjODc3MDY0YTRhYjIwNGYxNzk1N2FjMjljYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkOTc3OTRlYjAwZmQ1MjAzNjBhMjA0MjZhMDViMWE3MTlhMjAyN2FhOGNhNDI1YWE3ZjQ5NDkzZWMxZTA2MWYifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L33-L37",
+          "version": "repo-lines-v1:sha256:84923458b79147392456aab3928bc3b259d6721771770c408d3bd0e16ff48bd8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U2OGJhMWU5M2RhMGIxNzI0ZDYzZTFlNTcyOTM2Njg1Y2FkZWQ0NGM0MmI5YTUzNTAzMmUyNWIwMzhlODcyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDYxMDEyZDI3NTYyNzNlNDg0OWY3MGU5NDUyMjEzNzFkNTdkYmFmNmEzYmFjYWQ2MDI4YTBiMmU2NWI1ZTU3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTYyMzc1ZTNhM2U0MDkzN2ZmZTE3MzYwYTIzYzMwOThhYjQ2Nzk5NWRmZGNjNzQ2YzA5YTBiZTk0YzFkMzc3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWIxYmM1YmM0YTIzN2Y1NzhlNmFmNGE0MTVkMDY0N2Y5OTEwYjAzYjM2NGUxZTI3YzFmMWRiYWE3NDNkMDNiYSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-21T08:15:36.132Z"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:09d15fb6a5048818f5cb61368bef6713684cf355a43172d82e37acfcbedccfcd",
+  "claims": [
+    {
+      "id": "claim_4e2dcffa08a94128b939663d20d8e13f",
+      "statement": "The ABI list comes from the Gradle property `abis` (comma-separated), defaulting to arm64-v8a, armeabi-v7a, x86_64, and feeds ndk.abiFilters of the debug and release build types; `-Pabis=arm64-v8a` produces a panel-only APK.",
+      "evidence": [
+        {
+          "resource": "repo://app/build.gradle.kts#L14-L15",
+          "version": "repo-lines-v1:sha256:c5aa3fd29f9877b02eb8e726056354ef98ee02fac4c9ed0c0c0e3275470cf1e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzRlODRjYTI1N2EwNDgzZmJhODQ2ODI3ODgyZDNmY2M4YmNlOTJkZTJjNDI4Zjc4ZTkzZDAxNzUzMThkM2E2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjAwNDU0MDk2ZGVlMzM5MDA3ZTY3NjhmZGIxMGEwMGEyNWYzZjM1ZDA1ODIyMzlmNmJjNzQ3YWUzYTAwN2VhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjA1NWNhZDlhMDhiYWIwZmFmYWViOGM0OWYwYzkxZDE5MzgwMzc1MTc0OWE1YjIyODRjZjQzMDdiNWQzYjk2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDgxMTZmYmJjYjdkNzA5Yzc5OTBhMGFhOTYxZjgyM2ZkNDVjNGZkZWY0M2IwMDIzYmVmMWE5Nzk1MTJkNzcwZSJ9"
+        },
+        {
+          "resource": "repo://app/build.gradle.kts#L54-L63",
+          "version": "repo-lines-v1:sha256:9cc0898f1be6d2228e4a8bdb713037081e5fe9af71f3d88d463683373e8db00b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzYWFlNDUwMDc1NWYyOTE0OGFjMzFhZmJlMDllNjQxYjgyNTljN2RlYmUzMWM3ZThhMDExOTgzNGI0YmM4ZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1MWQ1MmM3NTE0ZTIzNWRmZGIxYTEyYjAwODZkNDRlNTRiMTU5NTU5NTFkYThiOGZjZjBjYjRlODQ2OGNmMzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9ce1b052b3f4af39b7abbdda2b2582c",
+      "statement": "The `sanitize` build type copies debug, forces arm64-v8a only (clearing other ABI filters) and passes -DSANITIZE=ON to CMake, which enables UBSan everywhere and HWASan only on arm64-v8a, applied also to FFmpeg while OpenSSL stays uninstrumented.",
+      "evidence": [
+        {
+          "resource": "repo://app/build.gradle.kts#L64-L75",
+          "version": "repo-lines-v1:sha256:7f52c6e5a533ae45e2b67dd7bc8ee110ceeceb6c4395aff008dd78d02a58e675:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwODdlNDA2ZDMzNzY2YTkzZTg1MzIxMmU0YzkxZjUwZDM0OGVkNzg3MjczMjgzY2ZiNGE2M2Q4NTdjNmU1YTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2ZWExMDZkYTcxNGZiYjliODliMThiNjdlMTExZGVlMTQ5ZmU4NWJmMGQxZDU3YWFiMzg0NjU0NWI2ZWZjMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2NWE1ZTc0MWQ4MWE5YTA3YWZhYzlmYWJlMzlkZTc5Yzc0OTA4MmEyNzUzZGExMGQ2M2FmMTdkNWJiMDZjZTQifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/CMakeLists.txt#L23-L35",
+          "version": "repo-lines-v1:sha256:9bd00f563f650f2ddf688a5fdee3bbcefd6439538b54cb64170a7a0b2d46a857:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ZTk3MDA2NGE2OTAxNmEwMTQ1OTNiMDRlODllMjYyZWJhY2FlOTNkNjExYTY5ODJjNGI2NmVhZTc5YjRkOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ODBjNjIzMTY4ZWE2YzBhNzg5ZDNiZTAwMDg1MmE1NjlkZjUxOThlZWIzNjUwY2Y1YjJhNzVlODYzZjIxNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExZTE2ODI0NzVjNDc2Yzk1ZGZkYTFhN2VkYTZmNjQxOTc5ODg4Yjk2MjgxN2QyYjNlY2YwZGJjNjgyMTE1OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4ODhhMTc5YzE3ZTg2NjQ1NDYyZWZlZDE3YWIwMDViNzkwZjFhOGFmYWQ3OTgzMDhlNDJjYzVhMWJkZWRhM2QifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/cmake/BuildFFmpeg.cmake#L33-L39",
+          "version": "repo-lines-v1:sha256:b255aa70b148214e69c321e3a72eb831a5424095ce6501e6d68635dfcc3da1a0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGYxZDg3Njc4Zjc0OTYzMGM0MWYzOTlkNWMzMGM0ZTI2OGE1ZDg0ZjRiNjQ2M2E2YzgzMDYxNDVhYjUwZTBjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTU4MGM2MjMxNjhlYTZjMGE3ODlkM2JlMDAwODUyYTU2OWRmNTE5OGVlYjM2NTBjZjViMmE3NWU4NjNmMjE3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTJhMGMxOTRhODg2OWE3YWZlNDJjZjMxMDJmMTAwZTdmMDkwNzc5ZGJhMmUxNDhiNDYyNDdiZTg5ZWY2OGFlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmE2Y2Y0MDBjMGVkMDhlMDNhZTY3MjdjYWU3N2YzNzdjYTk4ZmFkMGM4MTFkMzA1YWM3MTI4MjkxNGJkNjkwOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_676fa0bb1f9244279f6c516be8979a1e",
+      "statement": "The release signing config exists only when local.properties contains a storeFile key (with storePassword, keyAlias, keyPassword read from it); local.properties and *.jks are git-ignored, and the upstream apk.yml workflow materialises them from secrets and deletes them, running only via workflow_dispatch in this fork.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/apk.yml#L6-L42",
+          "version": "repo-lines-v1:sha256:5f8065b8b45565f780ce63b53c9228f05d4da5544a547fbc6f18f98da69278cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjZjg3OWY5YTcwOGM1ZmE3NGFkNTI4ZDA3MzE4MTJjZDU3YTdhNjEyYjY1ZGI2YmI0NTQ0NWIxZjBhMjUzNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczOWM3MzlhZDdkOTUyMjQ2NDJiNDdkZjQ0YzM0NWFmMTE0NzRkYTQ2MGJiZGYyNDA4NmFkYjUyZmMyNTA0YmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4NTQ1OTc2MmZmYjEzOGJhM2RjYWUzYzUxMTRmMzZjMWQ1OWI3YmJlMGU2OWVmMzRmNzFhNDc0ZDliZmZkZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxZmQ4YWJiYzU5ZGJkZWQ0MzNkOTVkZWQwMmY5ZjBlZjYxY2IyNzIxNTM1ZDA4YjljN2Y4ZGM4MWEwYWQxNGQifQ"
+        },
+        {
+          "resource": "repo://.gitignore#L1-L12",
+          "version": "repo-lines-v1:sha256:a2c9f35e446dc7755bc67ec038a767ded6d9346ae886aa3a5f2a1ddf8c585212:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4ZGVkYTc0ZjE2NjU2MjY5ZDdlMzY4YzQ4MjM0YWI1OGQ5OTI4YjIxMGM3OGI5ZjgyZTk2ODk4OGUzZjFkOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhYzM2MTNlNmEzMjU4MDJiOWM2Njc3YjU4YTEwZjEzNGUzZTE3MDFiOTM4OTU2MDlkZmU1N2E3MjdiNzZkNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/build.gradle.kts#L10-L31",
+          "version": "repo-lines-v1:sha256:523f9c7d64ff6d300a642d2ad10188df59e3f18ae1b056282b8c4f98f3687482:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkMmQwYTYwNDlhNzYzYWY5NDhkMGQyNGNkYmNhMWFjYjA0NDFlM2NkNjdlNTgyM2NiZTJjMDE5MDNiMmZlY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlZDcwOTJjMDY4ZGQxYmQyOTk4ZjVlNDdjOWM5ZTRmNTRjMjMwZDdlMGIwYzJiNTEzOTcwOWRhMGYxZDU4NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlNmZhNzRlZWM4NWU1OTczNjVkNDZlOTAxYzBiZjBlOGU3ZDM3NThlY2I2ZmE2ZDQ3MzQ0ZGI5MzQyMTU0MGIifQ"
+        },
+        {
+          "resource": "repo://app/build.gradle.kts#L58-L63",
+          "version": "repo-lines-v1:sha256:347de0be77886dc49f950fc820444b8c9f3f0e6513af68b69dd2f2cfdd695480:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRiNjE4YTgwNzRiMTIwM2ZiYWIwZTE2OTZkYTdlYTlhMzlmM2VlM2RlMjA1ZjYzOWMwMmFhMjg2OTA3YzY5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzliZjQ1M2VmM2RkMDNjM2ExODMwNzBjMzY5ZWM3NTU2NTdmYmZmMTZiOWJmY2UxMmJjYjczMjg2MjFkOGM3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTUxZDUyYzc1MTRlMjM1ZGZkYjFhMTJiMDA4NmQ0NGU1NGIxNTk1NTk1MWRhOGI4ZmNmMGNiNGU4NDY4Y2YzMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_43bd7f057e0c4a8aa0764868ddecb165",
+      "statement": "Every Gradle task named configureCMake* depends on applyUxplayPatches, which resets files touched by the patches in third_party/UxPlay with git checkout and re-applies all patches in src/main/cpp/patches/UxPlay in sorted filename order with git apply --unidiff-zero, failing the build on any git error.",
+      "evidence": [
+        {
+          "resource": "repo://app/build.gradle.kts#L94-L113",
+          "version": "repo-lines-v1:sha256:634434c4652aaa719b7bfa71443552aa62d0b43a4ad0d0820d1b6a3d25f12ef7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNDVmNDgyZDlkMTk4Mzc4NDU0MzY3OWIwOGE5NzUwZDE0ZmRjNWZhOWI0MTQwZjdlODZjMWNhYzZmY2E0YWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmZmUzMzA3OTRlMWUwMWZmNDUyMGMwN2MxMTg5NWVmZTBjZjliYTg1Njc4N2U2NDRmZmMwZmVhNGRjNGJmZTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a9b06e239544f7f867c1fe248b3d150",
+      "statement": "OpenSSL 3.4.4 is built from source through the openssl-cmake submodule for Android with the NDK API level derived from ANDROID_PLATFORM, and PatchOpenSSL.cmake/scrub_mkbuildinf.cmake strip -ffile-prefix-map flags from OpenSSL's mkbuildinf.pl for reproducible output.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/CMakeLists.txt#L12-L21",
+          "version": "repo-lines-v1:sha256:79da68f5089100e5400c269624735a185ff2d665d7b0ce3349eae2d146619520:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0YTdiYjAzOGVlM2QwMTkwZTMyOTUzYThhNzBhMjRhZjUyYjAzYzA5MmE3YWQwYmViOWU1NmU1ZGIwOTQ4ZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YThmMzhmYzZkNmNmMGJmNzNkZDMwNDA5MjQ4MWVkMDcyNzU1MGEwNjA4ZjRiMDg3NzIyNWY5ZTc3MTkxMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlYzllOWJjNzBhMTQzZTMxOTA1NTg2Yjg1ZmY0Y2U2ZGI4YWU3YzJiZTNlYjU2MjIwM2Q1ZWVhYzJhMmViZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyNzQ4MzgzM2M0ZWMyZmI4MjY5YjYzYzVmNWYyZjU4Mjk0ZmQ4ZTBmMzY2Y2I2NzExMjg2ZjIzZmRmMDYwOTYifQ"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/cmake/PatchOpenSSL.cmake#L1-L5",
+          "version": "repo-lines-v1:sha256:901cdd37974cbc5614b4b4f2086a6bf8e331ea7ee97dcc0ed625465b7dd8c777:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiYjk4YzA5Mjg0ZGUyMjU1NDY5MWUzOTBiZDMzZWIwZTIxZWRmYjQ0ZjE3OWFlNDBkNjM3ZmI4YzVmYzYyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/cmake/scrub_mkbuildinf.cmake#L1-L8",
+          "version": "repo-lines-v1:sha256:b2a739e66283ca65ca9c1106c4e3a212322d7f996befc5cb0a694c061f5ce5ae:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRiODkxODRhMDBjZTAxNWFiNzVkYjA1MzE5ZGYzNzNlMjVhYzBjMDRmODJlMmNhMzZkMjhjN2MxOTlhYzUyOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTU4MGM2MjMxNjhlYTZjMGE3ODlkM2JlMDAwODUyYTU2OWRmNTE5OGVlYjM2NTBjZjViMmE3NWU4NjNmMjE3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9ba139e706c4e568eac45b179143ba8",
+      "statement": "FFmpeg is cross-compiled as a minimal static build through ExternalProject (ffmpeg_ep) from the submodule, with only the ALAC and AAC decoders, no asm, no network, exposing imported targets ffmpeg::avcodec and ffmpeg::avutil; it supports arm64-v8a, armeabi-v7a, x86_64 and x86 and fails for any other ABI.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/cmake/BuildFFmpeg.cmake#L1-L78",
+          "version": "repo-lines-v1:sha256:9ecacc9bff30277ea3546479b765e2a142a024c6165b039e16c46ab93aca6eed:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZGNiMzAzNDEyZGJlODZjOTFjZWQ0NGE5OTlmOWYzMTMzNWU4ZDQ0YWRkNTA4MGNmZjBiNGVjZWE4YzYyNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e41594f99ee4354a9d901910112ff65",
+      "statement": "The airplay_native shared library is assembled from explicit source lists: UxPlay core sources, statically built libplist, llhttp and playfair, plus PSD's android_dnssd_shim.c, android_raop_callbacks.c, native_bridge.cpp and audio_engine.cpp; it links crypto, plist, Oboe (prefab), ffmpeg::avcodec and Android system libs, so new upstream UxPlay source files need CMake edits to be compiled.",
+      "evidence": [
+        {
+          "resource": "repo://app/build.gradle.kts#L88-L91",
+          "version": "repo-lines-v1:sha256:e05bffc37affb1f6ec208200404e0055870c3278ab6938b693e9f8c640027e50:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWFlOTZhZWQyM2ZjZjI5ZTQ0ZTQ0NmRkYzY0ZmY5ZTJiYjBmOWY3YWY4YmJkNjg1MGU1ZGJmNzM1NmM0OTAzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTkwYmNlZmJlMjY2ZTg1OWFmMThlYzk3Mzc2YTVhZWU4MjZlMjM1NmI4MGFmY2RjZjYyYWQ4Y2RmZWI5MjZhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTYwOTE5YTNhZDE0N2M1ODgyNWUxZjRkYzcyMWUzZGM3ZGE5ZTU0MGRhZWJhOTMyNzYyNWNlMDU1NTdlNjI5YyJ9"
+        },
+        {
+          "resource": "repo://app/src/main/cpp/CMakeLists.txt#L37-L162",
+          "version": "repo-lines-v1:sha256:849df3b914a4be4156653e4799cabd56d65107268fac579b40e3da19747616fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzNGE3ZjY0MmNhNDg0ODkyYjU4YzkwY2JkNjdhNmM3Y2NjYjExMGJlODFlZWFkNThiZGJmNGQ3MWQzMDQzN2M2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmYWZiYTA1MjdjMzk1M2M0YjZlMGU1YjU3MzliYTgzNjEyZjgwNTNiY2RjOTQ2NjczMDE5M2NkMWQ1OTBiNDA4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0NTM3ODE1Yjc4OWEyYjY3Y2NmOGI0YmUxOTYxYWExN2E5OGNhM2YzNjQyM2JmNzVjNTQ4MjJmZjU1MjdjMjA4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_5cc708dbdc0a4eefba897ad9cbd7169e",
+      "statement": "Four shallow git submodules (UxPlay from FDH2, libplist, openssl-cmake, ffmpeg) live under app/src/main/cpp/third_party and Dependabot bumps submodules weekly.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L1-L20",
+          "version": "repo-lines-v1:sha256:0acb43349d0243f3786b042555480e52643fa2d2a6d77c6dafe8a76d49d8ecce:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODhjODA1NTc1N2JlMjI4MmY3YThmYjc4NzkyZjZlMTM0MGE5MjRiOGUxZDRhNzk1NjQ2M2QzYmZjYTVkNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlOGQ4ZDcyZDQwZGQ3ZDU2OTg0NDRjOTNiM2M0ODNkZTNlMTQ4ZTBkNjNmNjc2OTlmN2ExYjdjN2RkYzA5ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.gitmodules#L1-L16",
+          "version": "repo-lines-v1:sha256:2c73c5cb0b8653b85c013c11e0af602c7fa72d9a6c17fddedb85156f1a1617e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4NzIzZjZlOTFlM2E4MGJjNjY2MWY3ZmMzZTdkMDQ2NjFlMTFjODUxODg3OGYwOGE0NDg4MmFjNDQ5ODQ3Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZmM1NjA4ZjVkMjljZGJhM2UwZjY3Mjk1ZTBlMmExM2MxODQzOTBhYmY1YzMyODVhOWNhZmEwYTQ3ZmM0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d00dd1c90ffe453c8e8aaf082885a028",
+      "statement": "The panels have no USB device port, so the APK is installed over network adb (adb connect <panel>:5555 then adb install -r app-debug.apk).",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L13-L23",
+          "version": "repo-lines-v1:sha256:e7b44c726788144d56a1a2a7803ba0fd7dafd9dac64afb3b24bd9994d692e492:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNWRiNzJlNjUxMDA0MWJhMmFlZDdjM2YzNTEwNzgxNmQyMTcyMGY1OGI4MGQ3Y2VjNGMwOGRjZjY5ZDdlZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiYTE1YjIxNjJkNDk5ODY0ZGJhMmRkNTVhYjRiNTFiNmUyYjE5ODNiMGM2NWRjYTU0ZmQwZDkwMGFlNzc1NjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkOWYyYWY3YWZkOTYxMGZkYzBmOTk4YTEzZWFlMzRiYjBlM2E0NDZjZjVkMTgwYmJmZmE1NTFjZmExN2MzNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlMDJiODgzODQ5YzY3OGE2YTY2MTVjMDZmY2IxOThkZDRhYzlhYzEwYTQyOWE2OWM5YzI0YjI4MDYxZGU3NDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e489a702ae941e5b87a096a56308f93",
+      "statement": "PR CI (psd-ci.yml) runs only testDebugUnitTest on JDK 21 and does not run assembleDebug, so native build breakages are not caught by PR CI.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L10-L33",
+          "version": "repo-lines-v1:sha256:627612f25c4d3b89e78bc2213f7afb7b63bc8a4e1ac2a00fd9626d2133de0c8a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZDgwMTU0ZWQ0MmZjNWM3NzliMTMzMTU3OGI1OGI4OWM4MDFlYWNlNzRmMjRjZDQ4ZWI0YTIzNTc5NDBhOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2MWM0Y2NmMjQ4YzBmMWZiNzFhNjA1OGZiMDkyMjU2ZGRkOTNjMWQxYzQyNzc1Y2RiMjAwOTQ1NGQzYWE0YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmMWQ3MGQ3MmJhZDIzMWQ0M2M1NzVhY2VmNjk0NjU4MGU0MzljODc5Nzk0ZWQyZWExZjRhNDAzNDAyNDUxNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmOGJmMjdjN2NjYTFhZjMzMGMzNGFiZjY1MzFmMTFmMDZjZDExNWQwNTViODkwYzBlZTNkMDNkYjJlZDNlOTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0305c704f94461385454e7ce0b2b2bb",
+      "statement": "The app targets compileSdk/targetSdk 37, minSdk 23, NDK 27.0.12077973, application id io.github.jqssun.airplay.psd, and builds native libs with c++_shared and flexible page sizes enabled; release builds enable minification.",
+      "evidence": [
+        {
+          "resource": "repo://app/build.gradle.kts#L17-L63",
+          "version": "repo-lines-v1:sha256:a9cb1cedba9f5b4d06ba69b97842559eef6359c8afb1cba4f4ba77f412083264:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3MzM4MTNlNDAxMmQ3MmRlZmQxYTIwMmEzMDU3YWRjMjI2Mjc4ZDUwYzg5Njg2NjQxM2M5ZGVhNGVhNDQwOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1OGUyNzA1ZDEyM2FlNzZiZjUxZTI5NzQ1MDY4OTgxMTg3YTQyMDM5YWVjMGViZmZlODBiMDFhMzI3OTVjMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1MWQ1MmM3NTE0ZTIzNWRmZGIxYTEyYjAwODZkNDRlNTRiMTU5NTU5NTFkYThiOGZjZjBjYjRlODQ2OGNmMzMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-21T08:15:36.132Z"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7bdc1cc0d76c6f315dee8093a6b7df19fa5d0619efb421abc7233f07d25128bb",
+  "claims": [
+    {
+      "id": "claim_d3ca728e2cc945de99c8e9e1fcd9e34d",
+      "statement": "BootReceiver, registered for BOOT_COMPLETED and QUICKBOOT_POWERON, starts AirPlayService only when the boot_auto_start pref (default true) is on and PsdBoot.nativeLoads() succeeds; it then calls ContextCompat.startForegroundService with ACTION_START_SERVER.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/AndroidManifest.xml#L57-L65",
+          "version": "repo-lines-v1:sha256:d2d188ccc78dd17b9144de882e7b43fcc1bd0ef8601b3259c704a998897d27e1:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzk0MTY0YTE0YTNhNzYwZTUwYTk4NzZjMDI0MjUyZTYzNTliMjhjMWE3YjE4OTFmZjExNDNiZDA1NjhkN2UyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJlMWNiZDY2NzJlODUxNzZmMWYwYjM1NjE5Mjg1ZDU1NDc1ODFiNTg1ZjZkYzkyMmE2MGYzY2YyMDRkMDc3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2ZmMGZmYjMwNWRkODUxM2Q2ZmE5YTQxMGIwOGZiYmY2ZWQ0MzFiZWI1YTFkZjRkYmYyYmE3OGZmODg2YjYxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjE0ZmVmMDg2OGQ4NWVkNjcxYTA2ZTBiMWNiZTc1NzQxZmFiZDI5YTQ5MjNiZTEzZWQxZTcxZTdkM2NkOWQzZCJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/BootReceiver.kt#L10-L27",
+          "version": "repo-lines-v1:sha256:67652dc329205f18cd13bc9579337a9990585e835c6f38d6e76a1ef550add032:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZDYxMGM2NjA4MzhjYjFjNDFhMzVmYjAyMDVjMDVjMWVjMjg1MGY2NWZiMzJjN2U2NTlkZjgzMDYzMDU3MDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0NTRmMjVjNzRjMzQxMTUyZWI5YTRkZmFiNjk0MDUyODY5Y2U4MzBiNDAyY2EzNGNjNGM3MjNhNjc4OWVmYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/Prefs.kt#L78-L78",
+          "version": "repo-lines-v1:sha256:87d4dc0b1c8682dcdc785e65c91e4a79c7a829365285b9ce39814aa42b244082:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODdkNGRjMGIxYzg2ODJkY2RjNzg1ZTY1YzkxZTRhNzljN2E4MjkzNjUyODViOWNlMzk4MTRhYTQyYjI0NDA4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODdkNGRjMGIxYzg2ODJkY2RjNzg1ZTY1YzkxZTRhNzljN2E4MjkzNjUyODViOWNlMzk4MTRhYTQyYjI0NDA4MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTE0NzM1MmQ3ZDQyNGVlYTM0YmI2ZGMwZmIxMDUwMGI1NzFlM2MxMmY3NGZiOTVlY2YxOGU4YzAyYjE5ZTU5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Q4NzdlZDBlZGRhMjU1YzYyM2M5NzIwZTY0MjdhOGE1YmNiODVlZjBkY2RlNzYzMDJlZDlmMjdiZWQ0YjVmYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6491b2ac7f54b338bd8e5a21f13e609",
+      "statement": "PsdBoot.nativeLoads loads libairplay_native via an injectable loader and returns false only on UnsatisfiedLinkError; BootReceiver then logs a warning under tag PsdBoot and skips the start instead of crashing.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/BootReceiver.kt#L17-L22",
+          "version": "repo-lines-v1:sha256:3dff98af24f2c84fb8d8b6fd29f7bf28b4f6e368a6d4f55426f46b1c95e3b4bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTg3ZTBmMzFlMDRlNjU2Yzg1MjBkMmE2ZWQ2NzEwY2IyODJjZjA2ZjU1MzRkNDk4OWQ5ODRmMTNlMTdmMzBlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzI0ZGVmZWFiYTFkNWEyZDdjMjU1NzU2MzYxMzA1Y2NkYzc2MDY5YTgzYjcyYmYyY2UyYWY3OWU4M2FiNzI0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWMyYmE4MDUxNzUxM2RlYzM3ZDkzNTVkNjMyYzY3N2RkZjYyODk0NDQ0NTczM2FiNGI5OGZkZTRhNjY5ZmQ5NCJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdBoot.kt#L5-L13",
+          "version": "repo-lines-v1:sha256:f1cda6fd2de74d0867571b8ef11b76d64789691e3eb61f552ac8c3656d7a8447:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODViNTU1YzdkMTZiMGJmNzlmYWQ1ZjY0YmI5ZjFmOGQyNjBjNDkxYWE5YWRkYmVhMWExNDMzMGI0ZTM0NDdiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzJiYTY1YTc3MWNlZTkyOGMwMWIyNWJjNzQxMzA5ZmJjZGU5NmQ1Mjg4NTY4Zjg3ZjYxZWVlNTJiZDg0YjEzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdBootTest.kt#L10-L23",
+          "version": "repo-lines-v1:sha256:8f06ebeda92f0708cef6a490e6b774add156965a77931b0795a23f053c1791b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNzA5Y2UxODNjN2RiYzllNjMzOWI0NDE4MjlhOGEzZjEwY2Q5ZmRmNjE4M2UwYzhiMjcwNDIzYzZlYTE3YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyYTE0Y2Y5MTMwMTI0MWYwNDRlMjc0NDVjNWQyMTRjYzY3OTk4ZTA4NTQzODc2YWM1Njk0NjQ3ZWNiYzcyNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2774098d7924e3ab4f4ac4566f381a6",
+      "statement": "On imaged panels with an empty /data, the system-image copy of the app receives BOOT_COMPLETED before psd-firstboot.sh installs the /data copy, and its native library does not link from /system, so the guard makes it skip the start while the /data copy is started by the first-boot script.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/BootReceiver.kt#L17-L22",
+          "version": "repo-lines-v1:sha256:3dff98af24f2c84fb8d8b6fd29f7bf28b4f6e368a6d4f55426f46b1c95e3b4bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTg3ZTBmMzFlMDRlNjU2Yzg1MjBkMmE2ZWQ2NzEwY2IyODJjZjA2ZjU1MzRkNDk4OWQ5ODRmMTNlMTdmMzBlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzI0ZGVmZWFiYTFkNWEyZDdjMjU1NzU2MzYxMzA1Y2NkYzc2MDY5YTgzYjcyYmYyY2UyYWY3OWU4M2FiNzI0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWMyYmE4MDUxNzUxM2RlYzM3ZDkzNTVkNjMyYzY3N2RkZjYyODk0NDQ0NTczM2FiNGI5OGZkZTRhNjY5ZmQ5NCJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/PsdBoot.kt#L1-L3",
+          "version": "repo-lines-v1:sha256:de07eba413e5ab04d8fcc9756ba83a307311ea39334fc4d258f4d153f725f3fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI3MGExYjUwZDUwZGZjNGE1NmM5YjgzNWM2YmI1M2MyM2NkZGVjYTU1MDQzNDhiNzI1Y2YxMDI1YTQyM2JiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQ1YTIzM2JmNTNhZTI3YjYwNThjMzc2YTE0MjMwODk5M2EyY2MwZDNhOGExZGU1NmRmMTZlZjA3NjdkZmQyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGM3Y2Q1ODQ0ZmVkYmRjNjEyYmViOWQ1ZGE3MzVjMzlkYTM3YzliOTZmMzE2MGMwMDczMTNmNzFkMGRkNmFmOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c7b1f677a6b4de1aeef33f2975632e3",
+      "statement": "AirPlayService.onStartCommand handles ACTION_START_SERVER by promoting to foreground, starting the server, stopping itself if the state is not RUNNING, and returning START_NOT_STICKY.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L360-L367",
+          "version": "repo-lines-v1:sha256:3327963c0b4e0b373bfcbfb1f564d80e3120c32ac818b2000ad7e99acd926550:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEwYjQyMDc4NWY0NGFmNjM0MmJiNTI0NGUwMTRmMDkyZjBkZGRjODAxM2I1NzZlMGI4YTZiNzczOGE5NmQzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODdiMDU5N2RiYzQ0YzcxNmJkMmI0N2QzNWM3MTYzYmQ4MTNiZDk1ZWY1YmZjMGJiZWFlZjBkNjNhN2JjOTAyYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f82aa6b1cada4edf9416d04915da3b94",
+      "statement": "The boot_auto_start pref is user-togglable from the settings screen switch and is not restart-flagged, so it is only read on demand at each boot broadcast.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/Prefs.kt#L75-L79",
+          "version": "repo-lines-v1:sha256:6b096e760e45874ecf985ced07b01015f795e15ba15e34e240eff5e4b5b0b4fc:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzkwY2MxZjQyMDhjNTk1NDYzMTU1NzY1MmVmODU4NDBmY2RhOGMxNDMwN2JiNzA5OWZlMDc3NmU4MzhhMDY0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ3Y2M2Mzk5ZmQwZmViMjIzYWNmY2ZjYTJhMmQ3NDdiZTY5ZGQ0NzIzN2IxNWM5MWM3NzFhMGY0ODFiMDkwYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjA0ODMxODNkMzQ4YTI3NGM1YWM5ZGQ0NGNlODk0OWZhZDFiODEwNzJkZDhjNTg5OTZmYTNkZWUwMDg1ZDMzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzMwNTRjNDVhNDUwNWU4N2IzOWQ1ZWU2MzFkNGJjYmRhMzg5OGQwNWE2N2ExNjU0MmFjY2YwZDgwMDlhOGZkNSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/ui/SettingsScreen.kt#L105-L110",
+          "version": "repo-lines-v1:sha256:4360cb8c8a100c46ed5f9a2e61786a8156efd151474e574322c64b809e8a0eb6:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTgwZjAzYmRhMzRhNjgxM2M1NzJhMjE0NGI0YjQwY2Y2NWQ4MDljYzM4MzIyOTk1ZWI2NjJiMTQ5ZGE0YjQzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM2M2YwMWIxYjAwOWQyZDczYWUyN2RlNDcwYzVhZmUyN2FhZDU5YzJmMmIzZmExOTJiY2U0MzU4MWE3MTdkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjEyMjUxMmViYWI3ZmQyZDEyM2U2MWFiNjVjNjdhOWQyYjk5OThiNjYyMjYzOTA1ODBmYWQwODRiNzAxMmRjZiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-21T08:15:36.132Z"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c94f87f81a07b068ca26110b661208c595ebbc25265db01b1208b5c7d6ed4119",
+  "claims": [
+    {
+      "id": "claim_15c60b20d1774d40a348a5c75eacd77d",
+      "statement": "Prefs.kt defines a typed registry (BoolPref, IntPref, StrPref over a sealed Pref) in which every pref reads back its default when the stored value fails validation and refuses to write invalid values (returning false); all prefs are auto-registered into Prefs.all via the bool/int/str/tri helpers, all stored in the SharedPreferences file named 'settings'.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/Prefs.kt#L13-L72",
+          "version": "repo-lines-v1:sha256:3ddb0a6a8a0fcb1a06d7ca88dbcb3139ecbd0691584926bd5cb601e69286d238:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxNzUwZjA0NjgwZjc1NjEyNDE0MWM0YTY1ZGY0YjdjZWI0YjgxZTQyMWQxZDA3NTE0OGYxYmEyM2VjYzZiY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4NmEzZjRmYjM5ZmU4YjY0MGI2Zjg1OTcyYWE1MzY2MWI5ODhmMjAxOTIwOTdkYWFkNjdkZTZkNzU3YTYwY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmOGQ4ZTZlY2FlZGE4MjIxNGRiMDYwYjYzNjhkNjk1ZjAxYjIwZWZmOWRmMWFiMzE0YTZiNTIxYjA5NGVjOGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c9d083d6c5d4b1b9369fc647c75d8c9",
+      "statement": "Tri-state prefs (h265, operating_rate) store 'auto'/'on'/'off' and Prefs.forced converts them to Boolean? (null = auto); resolution accepts auto, portrait, landscape or a WxH string matching a regex.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/Prefs.kt#L54-L100",
+          "version": "repo-lines-v1:sha256:60bd68b2a9cb6b84de0f40c4479290129663329f857014dbb8886cc4192b6e31:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NjcyODNhYzYwNTYwZjI4MWZjNTIxZWVmNGI2MmY5ZWYxMWQxZDRhY2Y4MGNkNjk2MjA1YzliMTUzOTgzZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2ZTkzZTQ5ZjgzYjUyNjIwOGJmNjQ0ZThjYzcwODhkYzI4YWMyOGI4MTg3MTUyNTEwM2IxZGYwMjBhZGNjNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzMTM4ZDllNTIyNjFlNzZjNjIwYzNmODQyOWZjYmQ4ZGUyODQwNGM1YjA5MjdhMjQ5M2FiNThjNGQ5Y2EzMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1NzVlOTI4ZmVmZTY2YWNlY2M2YzUyMDg0MDhiZjczMzRjNjY1M2Q0MjQ5ODRmMGEyZTg1YWY4MzIwZDRhNDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2d40eb15652438d9ee1a41c4d1cd5b5",
+      "statement": "SharedPreferences.changes() and observe() convert the preference file into coroutine flows (listener registered via callbackFlow, observe emits the initial value and applies distinctUntilChanged); MainViewModel.pref exposes each pref as a cached StateFlow and set() writes through Pref.write, so UI state follows writes from any source.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/Prefs.kt#L43-L52",
+          "version": "repo-lines-v1:sha256:209a2549d6f0e6bba6022676fd5fc7901e2f8ec400ecd146ef2fd89dcaccfb94:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNTQ1YTRiY2EyZDJhODQyMDU5MDhhYTY2MTMxMWMyNjY5ODQwZWRiZWIzMmM2YTA2ZGY1YjI2ZGJhNTNlYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyMzkzOTRmNmRkNjE2OWZmMDNiN2E4YWJhOWQ0YWIwNDkxMmFjNDU1YzJiYmNjNjk0NGMzNzY5NWZiNDU3YmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4YTI2NGMzNmFmN2NmYzNjODY3ZGMyOWNhYTdjYWU2ZWE3ZmVjMGE5MjAzY2U3NWQyZmFlNGJhNzMwY2M3ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5ZmY1ODA3MjM1M2M3ODg3YjFhMTU5YThkNjlhYzAyNDJmNjc1MTZhYmNmZmZmZDk5MTE1ZjAxOGQ3NjYyYTEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/viewmodel/MainViewModel.kt#L112-L119",
+          "version": "repo-lines-v1:sha256:a342d65660471e7c1ac840e43770418111d0c0dcaaf911a796cb55e64fa63bbe:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQxNTY4OTA5Y2UwZjg5OTU5MzAwMTZkODZjMGIzNDE0OTM1M2EwMDYyNmNhYjE1YTQ3ZDAyZTE3ZTZjOGZjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I1Nzg5NzYwN2FmN2JhMzMyZjIxOTVlNGFlZDI4NTNlOGEwYmQzNTQ4YjYwOWFlNjUyMjJmNGZlYmU3NTFmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmM1ZWFmOWQ1M2UxYWVhNGIzMWQ5ODU2MzBhMWM5MWUyYWVhNDRjMTZiN2MzN2QxNzAwMWFlNzAzYmE0ZDIyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjQzNmE2MDVjN2NiMGJjMmE3NDEyYWVkMDM3M2VmZjRhOTljNzY5NWRkMzdhODA1ZjkwY2ZmZjE2NjI0NzJiMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_04aa9da4d03d462389367d885c9859a8",
+      "statement": "SettingsReceiver is exported but guarded by android.permission.DUMP and handles SET_SETTING (key/value string extras) and LIST_SETTINGS; set looks the key up in Prefs.all, parses text via the pref's parse, validates via write, and replies via broadcast result code/data (RESULT_OK or RESULT_CANCELED with an error such as 'unknown key' or 'invalid value'); list returns a JSON map of each key to its value and default.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L46-L60",
+          "version": "repo-lines-v1:sha256:8a97fe9b89bd9c9e97bf5f23aeb429196bf6e9efc23757af96ac372429f6380e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMWIwY2M3OTMzNzFmMTc5ODhlMGViZjUyZDBkMGI2ODJlOGMwOTk2ZDUwMDQ0Yzk1N2NiOTI3NjY4NmQzOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmNzk4NTI5YjVmNTZhNzA3ZTgxOWI2ZjI0ZDY5M2NhYzlkMDg2NmY4YzMwYWQ0YjAxZWVjNzk0NjQxZDM3YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlNWY3YTRmNjE1MTUyNzAyNmZhNTgxNjM5YjAwY2Y4Y2U3NTFhZmFkMDg1MzA1OTJiMjcwNmIxOWU3YjY1OTYifQ"
+        },
+        {
+          "resource": "repo://app/src/main/AndroidManifest.xml#L67-L75",
+          "version": "repo-lines-v1:sha256:2b3f5183f317672476d4116f547975632e164b4d9cb7cc1335035696a0876059:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzk0MTY0YTE0YTNhNzYwZTUwYTk4NzZjMDI0MjUyZTYzNTliMjhjMWE3YjE4OTFmZjExNDNiZDA1NjhkN2UyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJlMWNiZDY2NzJlODUxNzZmMWYwYjM1NjE5Mjg1ZDU1NDc1ODFiNTg1ZjZkYzkyMmE2MGYzY2YyMDRkMDc3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTVjZjBlNTc2ZWNlMTM0NDQxZjAxMDgzNmRjY2FmYzBjOTc1NjZkOTg4Mzk5ZWZjM2JkNjU5YzQxZWZiOGYwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2RiOTE1MzQyOGQ1YzM5YWY2ZGRiYjliNWUxNTNmM2UzZjhjN2YwOTQ3YmRlMzRlNmVkZGE3NjcxOTM0ODkyNiJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/SettingsReceiver.kt#L10-L43",
+          "version": "repo-lines-v1:sha256:a5be4f9f54ff24b6cc8598cbdf7058563c7746d5c45fb7ff4b44018a96db9280:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2OGEzNTk2MDZjYzE5ZDEyZmUwOGRjZGUyNWY4ZjE3MTc1N2MwOTllMzM2MTAxM2Y3MTI2MjFlMWE2NTAyOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxMzk5ZjM0YzM1MDRiNTYwMmZhNmVlMDdjMzE2YTBlMjM0ZGM4MTg2ZTNhODRjOTQ2ZTcwMjI1M2JlMDhmOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9b4b245145d41b995f053fa92e934c4",
+      "statement": "Because the receiver and UI share the same SharedPreferences file and Prefs registry, ADB writes trigger the same service observers as UI writes; FALLBACK_MAC_ADDRESS is a raw string key read and written directly by AirPlayService and is not a registered Pref, so it is not reachable through the ADB interface.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/Prefs.kt#L54-L64",
+          "version": "repo-lines-v1:sha256:23e0e30a0ecb0afa91e6b91c24952f061a14100a52599ecb2201812ea478659a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NjcyODNhYzYwNTYwZjI4MWZjNTIxZWVmNGI2MmY5ZWYxMWQxZDRhY2Y4MGNkNjk2MjA1YzliMTUzOTgzZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzMTM4ZDllNTIyNjFlNzZjNjIwYzNmODQyOWZjYmQ4ZGUyODQwNGM1YjA5MjdhMjQ5M2FiNThjNGQ5Y2EzMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmODM0ZjQyZjJmYjdiNDk5MjUwYTllYzgwMDdmM2Y3ZDUyYmE0ZDE5NGZiNGZlNGU4N2VmMmJiNWQ3M2Y0NzYifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/SettingsReceiver.kt#L19-L26",
+          "version": "repo-lines-v1:sha256:f0ce10aad0f4b5890e938e43d87093d1e1cf2e952e43d49c785d818e8e0149be:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJkYmNmYmJhNGNjMDAxODRlMDE0ZmRmZDE4Y2M5ZWRhYWJmNzA2NjYwM2I5ZWUzYWY0MjAyODcyMDZhODFiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTkxYjI1MTYzM2U2NTZjNDJmNjA2OTRiZWI3YTI0NGEyNTFlNGJmOGIzNDliNzA3YmFmOGQ3YjY1MjNhNWJlOCJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L1080-L1091",
+          "version": "repo-lines-v1:sha256:50853ad61f204ada54fdd8bb19d47862b111e0cc4f4e5a849d4fcb7e221f680c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NmM5ZjkyZTVkOTE3NzhmZGVhNWM3YWVjYjhmZmZkZDdiMmZiN2ZmNWM2ODdhZjU0ZTg4YTVmM2MzZmQyMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNjFhYzc0ZDY4YmY4NDRkY2M1MTEyZjE4ZTA1MjlkNTM4MzY2NGZjNTkyMmJhZTUwY2ZmNDBiNTUyMGY1OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4NDM2MmQ4ZTYxZjdiMzg3OTRlZmRhNDljNTZjNzA0N2Q3NTkxOGE4ZDg0ODk5MzkzMjdlMzcwODI1NGFmOGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1614e9f222241f3b9be957f8b697e66",
+      "statement": "Prefs flagged restart=true are watched by AirPlayService.onCreate: any change to such a key, after a 500 ms debounce, calls _restartServer, which does nothing unless the server is RUNNING and otherwise runs _shutdown then _startServer (stopping the service if restart fails); non-running servers simply pick up new values at next start.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L1229-L1230",
+          "version": "repo-lines-v1:sha256:37be3b067e97f203d8e942e4ccf36821d86688d2f70dabfee2159045aa35457b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQ5Y2YzMjZhNDBiM2FiMTIzYzI4NGQwMzlmOTliNGFlODI3NWExMjIyOTUxMmNjNDJkZTM0M2EwNjViZjYzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGFmMjZkZWI0ZjhjOTczMTgyOTcyMTk4MTllNTQxNzM5NDBjNjM5M2IzNDRjZDViZGJiMjUwZTdkZmY3N2Q1ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWJlYjI0YmU2M2Y5YTExYzdmNTA1YTk3NzNhZjMyNDdlYzBmNjcxNjMwMDQyNzRjNjZiMmU5MzgzMjBkOTQ3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2VkZjNlN2FkODhhYjRhZjQ1Y2NhZGMzNDFkZjM3YmEwMDgzNzBiZTE5ZjgzMWY3OTM1YTFlZjg5NjRmMDZkZSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L352-L357",
+          "version": "repo-lines-v1:sha256:a0eb2f456e1055457b9c7aa6340bc1e8f498c5b45d22af5035f93a5dc95ebb8e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI1OWFmMGFlMjFhODk2MDFkNTk0ZDQ5YTA2OTMzZTViMTU0NWJjOTYyN2E0YzRkYWFlYzAzYzlhNmQwYTE0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWUyOWFlNDhhM2ZhMjlhODZlNTEzYTQ3YzBiYTE5OThmOTRlNjdmNTBiMDRjYTgyNmU4NTkzMjViN2YzZjFhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDU4NzczMTllMDUzZWU2OTcwN2UwYzI1YTM3OGMzMTVhNzQ1YTkxMmZjYzE1MjBiY2E3OGFhNDFiNDY4YmM1NSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L542-L547",
+          "version": "repo-lines-v1:sha256:ad92b81c0a067985873db37d0bbeade1032b474879c54f8f3a90644ab323454a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGEwZDNkNjg3MGU4NTFiNzg1MDE1NzFjN2EyNjg3YTQ4YzJjMjI5YWVlZmZmM2Q0N2JlYjY1MmUwNzVhNmJmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTExZjMyMDFlMjhjYjVhYmU3MTQyMGVjMTcyZGYyYTk4MTVjYzQ1MGYwNzg5ZGViY2ZkZDI1NmU5ZWRlMzhlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGRlY2Q3MDUwZTQyOTEzYzc5Y2QyYWEwMDhjOTU3ZmFhMjcxYjliMjQ3NWI3YTBkN2VhNzVjYTY4YjU0YzRjYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9418ef4512284749a17b46e4b81a2489",
+      "statement": "_startServer reads prefs and pushes them into the native layer and renderers: nativeInit gets name, allow_new_conn and require_pin; nativeSetH265Enabled/SetCodecs/SetHlsEnabled/SetFeature/SetPlist (maxFPS, overscanned, audio_delay_micros only when audio_latency_ms >= 0) and nativeSetDisplaySize configure advertisement; video renderer fields take enforce_sdr, frame-drop, operating rate, benchmark log and scheduled release; server_port goes to nativeStart and usb_only selects UsbMdnsAdvertiser versus NSD registration. The native layer does not read SharedPreferences itself.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L373-L483",
+          "version": "repo-lines-v1:sha256:24401d776b5c400ee8d851dd7c202ff44919945d25d4ca89d24870c7438f588c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTExLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwZGE1M2RlZjdlY2MwNDNjOTZiZDYxZmMzYjA5NDhlNzBlMmMwNWZkZGQ5NGY3ZDk0YjY4OWRhNDM0N2IxOTZhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkZDg5MzAzMzQ4N2VjNGZjYzExMDA4YTVkNjYxODhjZDBkZjhlNzMyNDYwNTlhNzk5YTVkZGI2YTA0NjBkNTFjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0NGY5NWQ1MzgxM2E1OGJhNjZjNGM2MjQzMDU5MWMwYmFmM2U2ZDQ5Y2FmYzU5Yjc3YTU3M2QwMDQwNmMzYzkwIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_42b9e121300449468ce59cb5bf322a44",
+      "statement": "Resolution handling: _displaySize derives size from the resolution pref (auto follows device orientation, portrait/landscape force orientation, WxH explicit) and clamps non-forced sizes to the video renderer's maximum; on orientation change with resolution=auto the service re-advertises the new size, effective from the next session.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L485-L516",
+          "version": "repo-lines-v1:sha256:f577a4f587df1c5447c7278ffa736e44b87b3d747a8f40dbe14cd118888a252f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNDI2ZTU0YzVhM2IyMGI1NzM1YmU1YjVjODE2MGNhOTk2MzhmN2RjYjJiMGU3ZGNiYzdiMTliMGMyNThjMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4OTU1YjJhNTNkNjI0YmQwYWRlNmQ2ZjAxMGVmY2QxYTE0OWM0YTUzOTE4N2Q2ODljODk3YjI0ZDU4YmZjOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNjE3MmVlN2I2N2I4OTM4NjY1ZWY2N2U5ZmRlYTVjNjAyMTRkNWY5NTIyOGNiNWNlMWJjZWM4MjdjNzNhN2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a982357076984be89932461e2d7936eb",
+      "statement": "Audio tuning prefs are applied live without server restart: readAudioConfig builds an AudioConfig (cushion forced to 0 when audio_auto_buffer is on, percentile from ADAPTIVE_PERCENTILES[audio_adaptive_step], Oboe frames, forced software ALAC/AAC, key_priority, low_latency, benchmark_log); audioConfigFlow is debounced 500 ms and fed to AudioRenderer.updateConfig, which pushes it to the native engine via nativeServerAudioConfigure when a handle is attached (and attachEngine pushes the stored config on attach).",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/renderer/AudioRenderer.kt#L16-L62",
+          "version": "repo-lines-v1:sha256:40bba7271b34a9e8bea48ab9520db75c05282571a3dc287d3d13cf50901429f5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxMTg2Y2JkMGYyZTFlNzJhYzBjYjdiMDBmODJiYzhjMTk0ODdiYjRiZjgxZmFkMzJhMjQxZDQ3MTc2NzBlMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0NDkwMTdiNmRiMGQwODJlNWQ2ZjA3MWM3OWY3YjM0ZjZkZmY0YTFhNjViODk4NTI2MTFjMDNmMDE2YmUzMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlZDQ2ZWNiNTgwM2NmNTgzZjliNTI1NzEzYjNkZGNjNGViNjhiM2ViM2UzYTkwY2QwZGVlNjU5NWI1MzBmZGMifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L340-L344",
+          "version": "repo-lines-v1:sha256:183ac89207c4d80d427990592a4483f6b8dc69518045d5c0147ddb1b2d389ee3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI1OWFmMGFlMjFhODk2MDFkNTk0ZDQ5YTA2OTMzZTViMTU0NWJjOTYyN2E0YzRkYWFlYzAzYzlhNmQwYTE0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2VkNjZiMzhlNjZlMWI3MDNkYWI1YTE0YTUxZGMzMjkwYWQwYTJjZWM0ODBlYzI2MmYyMzZjNmY0NGM1MzJmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTRiOGQxMTUxYmUwMjQyYjAxNmQxZWU5MTY1ODY5MzQ5MjE5ZGY1ZDc0NjZhNzQwOTBhZTM2ZDI4M2M3MDJjNyJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AudioPrefs.kt#L10-L21",
+          "version": "repo-lines-v1:sha256:c09dae572b1798af06fe23fbb83461dd63c16da74ad40c8269a0214e4ecc8f3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ODE1NjIxMDFhYmQ1YTE0ZWRiZDFlYjk3Yjg5ZWMyZDI0MDA2MjRiYjViYTI2MWZmMjBiZjM5YTA1Y2NiZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNGI5NjliMDBjMzNhYmM3ODAyNjg3MDhlNmI2M2E2N2E3YmM4ZjMzOGIwYjgwMWQ2YTMxZjA4NjFiOTc5YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NWNiODhiNjljOGY5OTk0OGU2NmNkYjkyM2MxNGI1M2Y0MTQ2NDYwZjMzZTViNDU5ZDEwN2NjZWQyMjRjZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb246decdfda4be98ee0dd531833170e",
+      "statement": "sync_client_volume has a dedicated observer in AirPlayService that updates a volatile flag, ends any client-volume drive and re-applies client volume without restarting the server.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L345-L351",
+          "version": "repo-lines-v1:sha256:bc72174ef93b166997bdc34e88add8191453358a83ec20c6a807db815f9d1fd3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI1OWFmMGFlMjFhODk2MDFkNTk0ZDQ5YTA2OTMzZTViMTU0NWJjOTYyN2E0YzRkYWFlYzAzYzlhNmQwYTE0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWE3MTJjMDAzNzZhYjhhNDdhMTdkNGFmOGI1ZTYyYjBkZmM4YWM2ZjUyNDQxMGZmZDMzYzg0YmJiODM3ODFkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDE5MTdlODNmYTFlMGY0NzVmMzdkZjdlZTkyZTIzZjhmM2U4MmViYmE2NDJiMWMxMDkwN2I5NDAzYmJhNmU1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b31cd8671446451fb26683169d87d6d8",
+      "statement": "Some prefs are consumed on demand rather than via restart or flows: boot_auto_start gates BootReceiver's service start, launch_on_connect is read when a connection arrives, and auto_start/run_in_background/keep_screen_on are read by MainActivity.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/BootReceiver.kt#L10-L27",
+          "version": "repo-lines-v1:sha256:67652dc329205f18cd13bc9579337a9990585e835c6f38d6e76a1ef550add032:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZDYxMGM2NjA4MzhjYjFjNDFhMzVmYjAyMDVjMDVjMWVjMjg1MGY2NWZiMzJjN2U2NTlkZjgzMDYzMDU3MDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0NTRmMjVjNzRjMzQxMTUyZWI5YTRkZmFiNjk0MDUyODY5Y2U4MzBiNDAyY2EzNGNjNGM3MjNhNjc4OWVmYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt#L128-L132",
+          "version": "repo-lines-v1:sha256:61e9fe81c0dc5c49ff2ab7e6481daa3e35a42f9ab9d5f029c5e01222f9dd2db2:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWM0MTE2ZGFjNmYzOGM4MTMyZTI2ZDFlNzRhMzExMGM5OTE2MjNkOWNmMWExNzBiNmI3Yzk4MzNkN2U5YzIwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTRlMmFhMzgyYzM5MmQxMGEyNWNlMDVlYjIwYmUzOTQyZGU2ZjY4OTY4MDlkM2FhZTc1MGJlOTBkMzk4MzExNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQ1MTMxZDUzNTU3MTRiM2RmYjMzNjgwNzQyZmEyNmNlYzNkOGYxZDdiMjEwMTI3NTE3NmNjYWFlYzI5NmJjNCJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt#L200-L205",
+          "version": "repo-lines-v1:sha256:27c96f1e2909952c3f48089b4cf4a538995fd7a8b4ca605059999f19c8f61e3b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU1NjAyZmYwZDRiNmFmNGQyNzcwZjg5OGExM2RkZjFhOGRmYmU4NzcyYzc1NGQ5NmRhNDczYjliMTk5NjEyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTM3ZDVkYjU5Y2RlMTUwZTRlNGU2N2M2OGQ5NWEzMjY1MTA3MjJmOTQwMTY5OTUwOGVmZDZmZTJiNjZmOGU3OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjdjNGFkZjU4ZDMxM2JhOGVmNGI3NGRjN2Q2NTgwNDAwMzlmMTI0YjEzMDFlNjc5YThiZjhiNjJkZTEyNWY3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmU2MTA1ZTQ5YjJmNzFjNzIyYWJhODFhZWVjOGUxNmI2M2VhYThhYWYwNzUwZWY4YTQzNTc5YjZkZGZkMWIxYyJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt#L86-L92",
+          "version": "repo-lines-v1:sha256:11877b62d4b6f044d10944b20fa2070f51dab639836b3d153ee481e4cf1ad485:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjU3NmVjYzAwZGRhOTBjOWU5ZjYwNGUzNzM3MGEzMzcwZjY0YTI0NGY1MjczYjBmMzQ3NjEwNDgzMWI2YWYwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmNlOGQxMzdmYTQ0YWM2NjQ4YjNhNGE2ZjU2ZjUwYmFiYTY3NzM0MTQ1ZDA0NzRhNGU1NTU2OTdmZDI2YmVjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQxZDhhMDM2ZmFiOWU4YWQ1NzJhYTY1YThlY2M5NzA4OTdkZWY3YjdjZDVhOGU1ODk4Yjk1MjA1YzhlYmE3MCJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L1133-L1135",
+          "version": "repo-lines-v1:sha256:c2ffe01af6b138d8d067c89f6338ce552eb78a3fad4da0e292cbd29164e12713:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIyYjg2ZDRhYzFjYjM4NzYxNmExZDExOTgyOTcyNDJhZjcwMTU2YjAyYTBiMTY2OTcwZTE4Nzc2OTQ2M2YyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2YwMWYzYTBjZWM3ZDA1ZDRhNmJkYTk3NGQ4ZDMyZTIyMWQzNWI4ZDg2NDA4ODM5ZjE0ODI4MDU0NTEyYzllZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTlkMzQyZGRmZGZlNTEwNGYxNDdhNzc5ZGM4ZDA4NjBjM2ZiZjUyZmFiNTlhZDBkYjMzMmVkMTY1YmYzODZkMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a3b3f26eb6de47cab0b8a84140cf52f4",
+      "statement": "SettingsScreen reads each pref via viewModel.pref and writes via viewModel.set, passing Pref ranges to numeric fields; audio latency is a switch (on writes 250, off writes -1) plus a 0..1000 slider with 50 ms steps, the adaptive-step slider or the fixed cushion field is shown depending on audio_auto_buffer, launch_on_connect requires overlay permission on Android 10+, and most tuning prefs (decoder, advertising, audio buffering, debug) only appear when developer_options is enabled.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/ui/SettingsScreen.kt#L146-L179",
+          "version": "repo-lines-v1:sha256:20021f08d7f764336b663a78024447eb0dcdf7fb4c670c3473af7482f4f0cfea:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0MWU5YThjNmU1MGMzYzMxZWNlZjQ3MWM1OWJlOGNlZTExMzVjMzIwMWMxNmJmYmVlOWQ2YmFjZDkyNDEwNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwZjdlMTY1MGQ3YTU3NjQwYmM0YzZjYTkxYzVkY2Q3OWQ2ZjFjYjMzMWZiYjc0YWViN2I1YmRkMzg1ZmZjNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlMDA1ZmYxNWNmMWJhMjQ5MjhiZmM2YWI0ZjNhNWQ3NjNiMGZiMWE2YWI2OGU4MmQ4MTBmOGM0MTMzNzE2NjYifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/ui/SettingsScreen.kt#L243-L442",
+          "version": "repo-lines-v1:sha256:646d66cb6de0f99ff524f64eeab2f62f2bba5d7cf87b7eb7fd5b889d6331d477:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwNzEzOTc4MzcxMzRmNmNmOTllZTllODYyYzlhMjg1MmE0YWI0MTMyOGE1ZmRkZmFlMTVjMDg0Y2M3ZThjYWI3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlNmIwNDQ5MTQ2OTcyMmU4MzYzYTk0ZTQwNDQ1MzhlMDEzYTJhMjE3ZTM2YjFlNTY4YmE2MGFjYjdiNGM4ZjJlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiZTg4ODUyZTRhNmJkNWU4ZTE3MDBhMmVmMDM0OTMyZjljNTM4NTU1ODBkZjhmMWM5Y2Q0NjJlYjI5YWFlNjYwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxOWU3NjM1NWNmMTE5OTQ4MGMzZjk5ODM2YjE0ODZjODQxZDg5MWZhYWQ5MDRjNjA4ZTA5MzAyMmQzNzU3YWVlIn0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-21T08:15:36.132Z"
+  }
+}

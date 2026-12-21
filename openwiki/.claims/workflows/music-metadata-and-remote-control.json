@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ceca045105539197f22b109d9c3481c0dfa01153d0b401cf2248d52939d73b95",
+  "claims": [
+    {
+      "id": "claim_a777664552a149ce90f776a7d19baf2e",
+      "statement": "DmapParser decodes big-endian DMAP TLV records (4-byte ASCII tag, 4-byte length): mlit/mcon/mlcl are parsed recursively as containers, a fixed set of tags (e.g. astm) are read as integers into Long, all others as UTF-8 strings; parsing stops and keeps the partial map when a length is negative or exceeds remaining bytes.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/audio/DmapParser.kt#L6-L51",
+          "version": "repo-lines-v1:sha256:a1ad3b3ed5f7aa6f021bee8697529d8f368b00996c00beb593e43c188c7cbc3c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4M2QwZTE5MTNiYmY2ZmE5OWY5MzM5ZWRhNGYwYjcxYTMwNDBkMWU0OGU1M2U2N2E0M2E5NWM2YzE2NTY1N2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczYTUxNDc5NTU1MmQwMDk3YjBkZmQzNzY4NTNhODVlMTE1YTg5OGJhYWVhMDllMWJjZGRmMTQzODY5ZjI5YTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_db74d1ba321e4ddea8ce06b6c33fd2ff",
+      "statement": "TrackInfo.fromDmap flattens nested DMAP maps and maps minm, asar, asal, asgn and astm to title, artist, album, genre and durationMs (defaulting to empty/0), preserving an existing cover bitmap passed in.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/audio/TrackInfo.kt#L5-L39",
+          "version": "repo-lines-v1:sha256:dfb02f9b5b931332983d04f8f0ab3a0888f9994dfdf25282d8ab9bacd2b7c3c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMTkxNWQwOTFhNTY3YmQwMzBmZWViMjNlZDIxZmUxODA4NTExNDAxOWQxYzRmMmM3ODViODZkNjRmNTBjZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiYjQ5MWYwNTAxNDg0NTNlYThlNjBiYzY5NTU2OGQ0MGEyNjJhNzc3YWNlMjE4NmQ5OTk3OTE0MGU0ZWYwMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a19a43c9d2374c68bce9240a44398545",
+      "statement": "AirPlayService handles inbound sender data: onMetadata parses DMAP into TrackInfo (keeping existing cover art, adopting positive duration), onCoverArt decodes the image and stores raw bytes plus bitmap, and onProgress converts RTP timestamps at 44.1 kHz to ms, ignoring non-positive durations and resetting the position extrapolation base; each updates MediaSession metadata/state and refreshes DacpPlayer.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/cpp/android_raop_callbacks.c#L288-L317",
+          "version": "repo-lines-v1:sha256:e387502b4a95ef087b63ad619cb6d4093044f2aecd311c3de979daa3be73d81a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2Njc4NjQ3NDQyYWEwNjU2MjhmYmM2NDk5MGQ0OTM2N2ZiM2Q5YjY0NmRmODFkZTI3NmEwZjgyMjMwZWMyYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4ZGI4N2YzZDdlYzFhNjhiMWM4OTVjNjNlOTMxMDUyZjQwNTUwMmJjMTNjMzAxMzVmYTBjYzgwNDNkODJiNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwNGE3MGY2OWE0MTZlNWUwNTY2OWMzMWQxMGZlODI4OThmZmZhNzk1ZTk5NDkyODViYjZmNGQxODRiOTkxN2YifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L168-L172",
+          "version": "repo-lines-v1:sha256:6a473f6863293f966769cbbdc64ddcd4417ad452621081e3a179c9538f328cb8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFiZWEzMjI0MmI0MWYxNTA0NDAwNzE1MWQ1YmY0MjA0NWMxNWEyMjM1NTdlZDgwOTI3NTQ2Y2YxNzU0OWU1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQxNTQyNTQ2Njg0NjdkMDg0MzIzMmM3YWZmNmNlMjliMmViZmYzNTM4ZGZhYTlmOTlhYWMyYjg2NTcwZjkzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTg4YzY1NjY3ZWUzZTE1Y2U4NWFjMjVmOWE0YzljZmI1OGVlNWU1NmZhOGM2YjZiNzMxMmZhZmE5OWExZGFiZiJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L871-L902",
+          "version": "repo-lines-v1:sha256:54fea446c04fe1dde4cbbe2710ad3e77b2d5f36444fa19789f50d3624cdd45e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0NjQ4M2U5NTc5N2QzMjA1ZTBiYzU3MjUwM2YzYTRlNTMwMzc1YTgwMzVlOTczYTk2MWMzNTUxOGRjNWM5MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmNzE2Y2Y5YjVkMzU5MWE0ZDhiNmRmZTMzNTFjZDU5NmZiZjYyMzIxZWUxODliZWNjYjU5MGY3YzZmN2Y5ZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2MDM2ZjQxMmE5OTBiM2U0MTJkNGFhYjBkNzY0MTBkNTZhMGY5ZTcwMThiMmUxNzUyOWMyYTlmNmVlZGEyMTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d5767c327194232ac50cf5a71ea269a",
+      "statement": "DacpController resolves the sender's control endpoint via NsdManager for service iTunes_Ctrl_<dacpId> of type _dacp._tcp, becomes ready only when host and activeRemote are set, and sends commands as HTTP GET to /ctrl-int/1/<command> with an Active-Remote header and 2s timeouts on a single-thread executor, returning a ListenableFuture that succeeds on 2xx and fails immediately if not ready; resolve failures are only logged with no retry.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/audio/DacpController.kt#L18-L115",
+          "version": "repo-lines-v1:sha256:7d4832ffbed0eb5cd15eae6ed206a8d25f6f1b0a5574eff562c561bc5612b665:eyJzZWxlY3RlZExpbmVDb3VudCI6OTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMjljNTdlY2NhYjU1ODkyOWNlYjVlODQzMWIwNzYwNmVlOWY1ZmVmNDIwM2FkM2U2ZjZhMzc0ODJmNzAxYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwYjIzYWVmNjExZGRjZTI0OGJmMzM0NjY2Mzc4YWVkZTEzZjQzYzRlZmM2NmRiOGVmZTc0YWQzMmVkY2Q3NmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlMTI4ZTkwMTg3Njg4OWMxZGE0OTk2OTRjMDY2YzYxYmQ5N2Y2NTY5MjBiNmM0Njk0Zjg4ZjI0YmRkMzRlNDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e8ac4e2974a4a8b83f189a3b7af3355",
+      "statement": "DacpPlayer is a media3 SimpleBasePlayer that holds no state of its own: it derives its State from a service-provided snapshot (empty commands when inactive; otherwise play/pause/next/previous over a fixed three-item playlist with non-seekable current item and max seek-to-previous position so previous always means previous item), and routes play/pause and next/previous seeks to DacpController.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/audio/DacpPlayer.kt#L15-L100",
+          "version": "repo-lines-v1:sha256:f26e76a331ce6bfe437f83c2c128bf14dd7f1f2fadd262157fd0548846f1d120:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0YjExNWZiMzMzMDhhYzZiNmUwNDE1NDRhNjMxYzRlMzk5YjBiNmI3ZTYxOGRkNTQ4OTY2OWQ3YzNiZGUzNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwMTM4MWNlMTYxYjQyMDVkYTg0MzBkYjE5MGFiOGM5NTdlYWZjNzEwNTE5NTk0NDA4YmZmZmE1NjU3YmJjZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkNTVjOWM5ZmQ1YjI0YWQzZWIxOWYyNTc1ZjYzOTc4ZTRiNTQwMzVjN2UxODk3YzA3ZjE3NDBkODE0MGU0NzgifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L1030-L1032",
+          "version": "repo-lines-v1:sha256:780d59a2686fe3c3ec400ed6d7fd0588d6e76ffb42eecc0860957c969758c466:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzNiYWE0ZWIyNWVjMjBjOGU1ODhhODIzYmQxMjU2ZjQzMGZkOGEyY2NiNTQ3NzkxNDAzNjY1Yzg2Njc2ZjVhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWQ3MTVlYTFiODM4OGZjYTRmYTUzYWQyMzgzMzA5OWNmNWE0ZDU2ZGQwY2QwN2NmM2YyMTlkNmJjMzY4OTU0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODZhZWVjMzg4ODhkZmJmNjQ0YzA3Yzg3NDIxNGFjMmQwODM3ZGY1M2JhZmRhNTE3MGJjNmIzYWVlYWJkM2U5NiJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L228-L246",
+          "version": "repo-lines-v1:sha256:2ecc3812d61eaa16ee37bfd197ccbf4586f72b878926796d38f317fc0f1a260e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NzM0OTcxNTRjMDUyZGZiMWE0NDA0YjdmZmRlNDllZTNkMTRkMDFlMzVhNDUwODRhYjM3M2JjNzYzNmVlODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwMDAxNzhjZDkwNTlmNGI1NjBkNTg3MjJhZTBhNTA5NWU0NjljMmViYzUxMGY1ZGVhYjVhNjBlZjI5NDcxN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzOGNkNzIwN2Q0MDRjNjU1MmFjNjlhNjg5MjRlZTYxYTFjY2NiMzkwNmIzNGVmNGE5N2U0ZDk0NmMzMzEwYmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a39ff41182c4e159fce35761e65b5bf",
+      "statement": "The MediaSession callback, notification action receiver and MainViewModel scan buttons all send DACP commands back to the sender; while HLS video playback is active the session callbacks drive the video player instead, and _updatePlaybackState returns early so the sender's silent audio session cannot overwrite video session state.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L247-L299",
+          "version": "repo-lines-v1:sha256:f4152d335fbc3a17df198bb8f0b1d5c0eadaada77f74197de8d1d02117889ea2:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmMGMxNzc1ZWNkYjk0YjllNjM0ZTc5ZmNjYTY5MTg3NmMzNmI2ZTYxN2FhZDE0YjJhZjkxMzIwYjUxOTYwMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNjZjOTZiMjRlYjRjZDU4ZmQwZjMyYTI5NDQ5MTBkMWRhNWM1NmNiYTNkNzk2NTQ0ODMzYzFlZTM3MTlhZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlODIzNWZlMzUyMzVlYzlkOGMyOWM1YWRjMDA4N2NlNTA0OTIxMjg3ZWNjZmRjMGU2MzBiZjM2ODRiYTYxZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyMjc0MzMyOWIwZGQzYjIyNTFhYjc1ZDNhOThjYTQ0MTQ0NzMxYThjZGE2MDBhNzlmYjY1ZmRlZWU1ZTYxYzEifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L954-L993",
+          "version": "repo-lines-v1:sha256:22bb2645797460096ff2d9a844b6d1a561250d954e5633b76506db5a9225625a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExZmJhZDA5YTllMzA0ZTNhZTkyNTg1ZDY0ZGRhYjU3ZTI3NzZhMTlhYTFlZmNiZGNiMTcwNGQwYzU2YmE1ZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmNzE2Y2Y5YjVkMzU5MWE0ZDhiNmRmZTMzNTFjZDU5NmZiZjYyMzIxZWUxODliZWNjYjU5MGY3YzZmN2Y5ZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5NTJhNDgzNjBlNDMxNTg4MGM5YjkzNzhjNTM0ODNhZDY1YjU3ZWU0NmMwMTg1MzVmYTZjZmFiMzM2MmI3OWIifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/viewmodel/MainViewModel.kt#L84-L89",
+          "version": "repo-lines-v1:sha256:1ba9a7f79d5907d769a6baea0cdd2daa77a489f5839034c8dceac64205cc22d4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzYxMjIyN2IwNjFmOTVlYTBlZWNlZTM1MzlhYjcyNDE5ZTYyMGFmM2MxOWZlYmQ1OWJkMTY1YzAwZjNhNTBjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc4ZmMyNTc1MDgxYzg2MzIwMjM5MzM0MGU1OGYwOWUxYTY0MjQwNGJkMzlmNGY0ZTdlMDAyMGUwMDE4MWY5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTBmYTVkNmViMTVhNGVmYTAwYTdhYzNkOGM4NDMxZGEyMGU4NWE5Zjc1NzhiZmM3YzU2NTk0Njk1YzM2MTcwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzMyZGQ3MWQ1M2U4M2M0NTdjZmI0ZTlmZWY4YzMyOTY4MWMwMjdiNGI2Y2IzZDI3OGFkZGIwYTEzMzM4MDg0OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_63abe9d9a285423a87bcaf55997ecfa9",
+      "statement": "The ongoing foreground notification becomes a media-style notification with title/artist/album, cover art and Prev/Pause/Next broadcast actions only when the service is audio-only and a title exists; otherwise it shows generic or PIN text, and updates are skipped unless server state is RUNNING.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L1143-L1206",
+          "version": "repo-lines-v1:sha256:573838d8fca4ad83cb4c484138a6493a52bd45c828571d209736ec01bcd0cef5:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiNTQzNWQ1Y2I0OGVmMzkzYTM0MzUyOGJhNGRiNWI2ZWJkM2Y2YzRmOTkwNzViYjFhMmQ4OTYyYjBjY2ViMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5ZGRiOTY0ZDQyYTNhOTNmZTE4MWUxZjEwOGMxN2RlNWQ3MGE4M2JkNzc5ZWEwZjA1MTIwY2ViZWMwZjBjNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0MTJlYmM2MTRlNDc4YTNlOWZlMjc1MzE5MzM0YWQ1NDAxOGY0OWJiZWNlMGYzMjU1ZGMwNDgzOWI5NzQ2ZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3eb519be150548458c0009b13b84f4bb",
+      "statement": "Connection and server teardown reset music state: when the last connection is destroyed the service clears track info, cover art, position and duration, calls DacpController.reset (forgetting id, remote and endpoint), ends volume driving, restores the pre-zero server volume and deactivates the MediaSession; onDestroy releases DacpPlayer, receivers, DacpController (shutting down its executor) and the session.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/audio/DacpController.kt#L46-L56",
+          "version": "repo-lines-v1:sha256:d606c6c2a9714ac1519550d7e94e78c035025b149cebf9ecb7cf145154556bd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1MmU5MGE5ZjZlMjhkZmU5YWVjMGM5MWMzZmIyYzRlMjNmNGE0Mjc2ODdmNGY2NWRkZTUxMmRlY2Y0YzA0NjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxNzM2OTdkNjkwN2I0ZWIxMjE1NTU1YmU0NmNkMmI2Y2UwNzAwODEwNzc5ZWMzYzkwYzYxOTE5ZmY1NThlMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExZjM4MWQyMDY5NmQ2YjQ0OTk1Y2NkMjI5M2NlNjE0YjM1Nzg0ODRlMTBjMzQwY2ExNzdhZDQzOGUxMzgxOGIifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L641-L656",
+          "version": "repo-lines-v1:sha256:a5b047b84ccd92199d302de74fde2fd041eab3b641d8df72a41c7dbf4251556d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZDEzMWJhM2E4MTQ3YjczZTZiZTVmNDVhMjgwODM0OWM5NTI1NzZjYmMyYzcxMTQ5ODAzNmQ1NzNkYjMxMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MTE3ZTg0MzZmN2Q2MmQ0OGUyNDZmMjZlMjJkODFkNDczNTAzODAxNzk5MjhjNmRkMmFkZTRiZTg5OTUzMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3NjBiYWJkYWE3ZmVmYzE2MmJlODEzNWIzZTY0ZGFhMWU5ODU2MjNiNWVlZTAxYjg0YmEwMWQwMDE5MmNkMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0NDQ2NDYyMmMyYzU0NjA2NWI2YjMzNGNlNWJlZDI4YmFkZjU0ODY3NzVkNjMzODE2MGY1MGFjYzU3OGZjOGQifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L826-L856",
+          "version": "repo-lines-v1:sha256:f4b2a83c2a2855576f549efab7e2ad738d4a64edaedcbd2f3c8297ea459d6b6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NjFkYzhkNWE2YzFhNWI4NWFiMWMwMGJjMTU1YTkwNzI4NThjY2RlNTljOGQ0OTk5NTRkNWMwZTA5NWRhODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjODhmYzY0MjhhMzJhMGExNDNjNmVjZWIyMTM2Njc4YjdjNWU3ODBhYTVlYTZiMGM1OTA5OThkNmM0MmFkZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5MWU5ZjZkMGQ4ZGE2NmI3Nzc1M2NmYzRhYTk1ZWIwMzgyNTMxOGZjMDRmMzY0MjcxNGZjOWZhOTBhYzM3ZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_098d68133f574f999359e70ae07e9ae9",
+      "statement": "Sender-reported volume in dB is mapped linearly (-144 dB mute, -30 dB = 0, 0 dB = 1); with SYNC_CLIENT_VOLUME off it becomes a software gain 10^(dB/20) applied to audio renderer and video player, while with it on the gain is fixed at 1 and the Android STREAM_MUSIC index is set to match, with pre-zero index remembered and pending-echo counting to ignore self-caused broadcasts.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L1232-L1235",
+          "version": "repo-lines-v1:sha256:cc1a7b554b5d38c0505794911f4deb2e8abcc00d246fe92484967d3e2873110c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBmYzZiYmQ3ZDgwNDMyNjFmOGU3YWEyZTc0NzY1OTViNjdiZTc3N2UxMTk2NjA4ZjI1Mjk2NjliOTNjZTBiOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGU2ODY1MjVlZThhMTczNWU5YTA2NmNmOTE1MDljZDNhZTg0Mzg5ZjZmNTNmMGI3MmY3ZGMyM2NkNTYwZWQ3YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWM1YTJmNzJmNDg3ZWJhYTA1OGNlNjc4MjljOGQ0ZWIxMzAyNjNkMDk2NzBkOTA1MmFiOGRmMTYxNjVlYmJhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5NGQwMmE4MTIxOTQ0ZDE3NmQyNjVlOWJiOWNjNTlmNmFiODkwYmNhZGY4YWVmZGViZGJiYjRmMmVhODQ0NCJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L725-L780",
+          "version": "repo-lines-v1:sha256:5f560deaa98cd5bfe9a0be43bfd9162107cfc9d383371f3691d1eccf60859c9c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmMjgwY2VlY2ExMzE5MGU0NmQyMWY5YzA4ZWZjMGRmYjZlMzFmMzFjNzg4NzQ0ZjlhZWFjZTc0YTUzMWQ2MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzOTNkMTQ2Mjg1YjYxMmY1YzI2NjNlNjI2YmFjNWJkNDQ5NzgzODY0NTgzN2RmMDRmNzY2OWI3ZWY4MjlhN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyN2RlZGRmY2FmMDMxNDFiMjZhYTU0ZjlkM2NlYmRlMGUwZWI1NzA5OGU3MmQwZWEyZjlhNzcyY2ViNTExY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwMWYzOWU4ZmEzOGQ5MTZlNDQ4NDg5NTgzOGQ0NzA2MjVkZDY4MDRkNmRhYzdmYzY3MGU3ODk5ZGQ2YzU5MTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b2cba7953af43348c9050f33b645b20",
+      "statement": "Receiver-to-sender volume sync: a non-exported receiver for VolumeBroadcast.ACTION (android.media.VOLUME_CHANGED_ACTION) reacts to STREAM_MUSIC changes unless they are echoes, sync is off or no connection exists, and drives the sender with stepwise DACP volumeup/volumedown (no absolute command), stopping within 0.033 of target, on direction reversal, after 32 steps or after an 800 ms timeout without sender feedback.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/audio/VolumeBroadcast.kt#L3-L8",
+          "version": "repo-lines-v1:sha256:32a2f7a858c3ad4384164087e2db18350d94a75f45537dd53d4579d110c3cde4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGE5NjI4MWNiZTU3MTk4NTk5MWJiZjE2MGM0ZDBhOGI1NDg5YTY1NDZiYWNkZTA4NDk3ZmMwODMzNDViNzkzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTJmYTM4ODYxYTdmNTBhODVlZDMzZDgzZjU2Y2QyYjVhZDRjMjY0ZjVmYWUyMWE0NTc3MTQwZWI0ZjBjZGEyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L1214-L1218",
+          "version": "repo-lines-v1:sha256:60eba32ddcb3e98cdf870059ae0bd3611c536c626734b11f220b1a095f3a0766:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYzMzAyN2JjMjBiNWJjYzRiMTM5MGI2MzZiMmFjYThiMDg1M2JmNTAyMDRiMDIwOWExN2I4ZjQ4NDA3Yzc4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFmNjgyZTVkN2IwMDYxYmY3YzNlZjBmM2RlZDI5OGJmMWYzNWY2YmQ4ZDlmMTgwNDgxNDlmYTYwZTI0NjNjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc5NDg4YzYwZjA4ODE1NWRiNjIwNWEzMTMzZjUwOTI0MDFjMGJmMTYxNDE5ZDBkOTY5YjMwZjhhMzhkMWY3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWIzMWUxMzY2OTNmYzNmNmRkNTU0ZDFjYTg5M2RjMGJlMjIyMGY2N2IwYzIzZjU4Y2U5ZDM2MjQxYzA3YzZlZSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L301-L316",
+          "version": "repo-lines-v1:sha256:5062c521cb88b08e1486ddc83debaba530f69939e1ab909f0017b5fb3b599343:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyYmUwZTViZjJjODMxOGZiZmZiZTEwZmUxMjIyY2YwODE0ZjMxNzY1ZTk5NDU5YWIzMGM3M2NmMjVkNTQwMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0MjM5OGEwYTY0OWI3ODhmYzU2M2I3OGI1ZWZlY2IxYTM4ZWUxZWRhZjk1MTQ3N2Q3NmU3MmUzZjdkOTFkNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3YjE4MjYzMDk1NzlmNDQ4YTI5MGNiZjY2YTRhMTEyNThkNGFjMTE2NjY2NDE1NTdkNGZjYjE3ZGQ5NjE0ZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjZDk1YjFkMDFhMjdjYTA2ZDRiYThkYzlmOThjOTcxMzU1OWVlYTJmODczNWE0NTI0NTQ2NTZmOTBkMjU4ZTMifQ"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L782-L817",
+          "version": "repo-lines-v1:sha256:bbc493e308cf21ffb442d430f03f12bbf1357c2d76524b15ba113303f11b53f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1MWY0M2IwNzM2YWVjYTI0NzdhZDI1MTBjOGFlYjE3NmIxYmZkZjJiOGQzZjMzNTI1Yzg0YjRkOGViNWJjNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlMDVkMGVmMmZkNDg4MmJmOThiMTliYzBmYmFmZjk4ZWVmMjIyNWU4ZWVjZmViZTc1ODZkMDU1N2Y2NzEzMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxYTNmZjYyYTAxYTE3MjQ1MGM1MDUxMWZkZTY5NGUxOTc2YmYyOWYxNWQ0NDBlMDgyZDkyZTdmYmY1OGExODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_31b953b42c1d4e53b5a96044ba9498b7",
+      "statement": "The UI consumes the DacpPlayer through MainViewModel.dacpPlayer for the audio mini controller and now-playing screen (progress, previous/play-pause/next, hold-to-scan rewind/fast-forward), while GestureStates also listens to VolumeBroadcast.ACTION to refresh its volume indicator.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/ui/MainScreen.kt#L873-L991",
+          "version": "repo-lines-v1:sha256:e8b6949205aacc0a90e8c9c78bd35d58838baa8d5f5ca004ecac38292441edbd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyZThkOTc5YTNiYjY1ODNmMjliYWJmZWZiZTRjOGI1MDBjMTA3MTliYzk3ODg4MDc2MjE5YWFmNzU1M2QwMzhiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1NTIyYzQyY2QxOWM2ZDAzZDgwOGM0NTI3MjA1NTI4MjViN2VhMWM1YjQ5MWIyMTg1MTFjYWM3NDE1Y2Y5ZDliIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxOWU3NjM1NWNmMTE5OTQ4MGMzZjk5ODM2YjE0ODZjODQxZDg5MWZhYWQ5MDRjNjA4ZTA5MzAyMmQzNzU3YWVlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0ZGJhOGJmMTExZmU4MjYxNGMwMDBhOWZjNzAyMDMwNWFjZDY4MjEyMGRmZGYzZDc2YjZmYWY5NThjOWZiNTdjIn0"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/ui/gestures/GestureStates.kt#L163-L172",
+          "version": "repo-lines-v1:sha256:99748e25bf4e113d132b0dd57a425b2300111d9a839cc1240859e06c8c0e3bbb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiM2YyMjQxYTlmMTA2NjdhODk2YTJiMDk1NGE2YzMzYjA1NDQ4ODhkMzBjYTUzMjZlNThkMjRhM2MzM2M0NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzMDhjYjRmNzY0ZTQwYzdhODcyMDdmOWQ1ZjYwY2ZmNDcxNGFkZjc5Y2QxYzViNWMxY2FjMDEzOGNjNDg1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiZTRhY2Q5YTllZmMwNjk0YmJlY2IzMjFiODZmYjZlMzZkMGM1OWRhNjU0OTIwZWE1NjAxNDc1MjExMzRmMGMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-21T08:15:36.132Z"
+  }
+}
