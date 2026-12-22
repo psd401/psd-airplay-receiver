@@ -575,6 +575,8 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
         _durationMs.value = 0
         _serverState.value = ServerState.STOPPED
         _connectionCount.value = 0
+        // PSD: the senders went with the server, so the next start begins with none connected and nothing launched
+        _launchFor(PsdLaunch.Event.ALL_DISCONNECTED)
         _clientVol = null
         _clientVolDriveEnd()
         _applyClientVol()
@@ -1137,7 +1139,10 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
     private val _psdLaunch = PsdLaunch()
 
     private fun _launchFor(event: PsdLaunch.Event) {
-        if (_psdLaunch.shouldLaunch(event, shouldLaunchOnConnect())) launchMainActivity()
+        if (!_psdLaunch.shouldLaunch(event, shouldLaunchOnConnect())) return
+        // PSD: names what brought the screen over Home, for the reboot check on a panel (T-226)
+        Log.i(TAG, "PSD: raising the receiver screen for $event (${_connectionCount.value} connected)")
+        launchMainActivity()
     }
 
     private fun _buildMediaNotification(): Notification {
