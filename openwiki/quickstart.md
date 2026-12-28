@@ -3,9 +3,6 @@ type: quickstart
 title: Quickstart
 description: Entry point for the PSD401 AirPlay receiver, a Kotlin Android app over UxPlay through JNI that runs on classroom panels. It covers how to build and test, the repo rules, and a task-to-page routing map.
 tags: [quickstart, airplay, psd401, android, uxplay, routing]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-21T08:15:36.132Z
 sources:
   - id: openwiki-source-e63bde7e93caef957f70314b
     resource: repo://.github/workflows/psd-ci.yml

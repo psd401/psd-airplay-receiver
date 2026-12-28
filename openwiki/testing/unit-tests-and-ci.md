@@ -3,9 +3,6 @@ type: testing guide
 title: Unit Tests and CI
 description: How the fork's JVM unit tests for the Psd* classes work, the test-first rule, and the GitHub workflows (psd-ci, security-scan, claude-review, openwiki, manual apk) with SHA pinning and Dependabot.
 tags: [testing, ci, github-actions, unit-tests, dependabot, psd-fork]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-21T08:15:36.132Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
