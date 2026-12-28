@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e6ffa1c8c3afd3a564734548fc4bd7a7da54f3c0228d8c1212bed93ac3e2d482",
+  "pageVersion": "sha256:26811346cdd7500717dcf29ccd1bc76046688657aab0b16b8d0f81033c002845",
   "claims": [
     {
       "id": "claim_89d2176478d34b498b6c8e754c888129",
@@ -179,10 +179,52 @@
           "version": "repo-lines-v1:sha256:f4fb188d041d5dbf5b383fd1202db6ec5e79e40f4839305cb73ba85968f86819:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzYwMDdkOWZkY2VlNTMzODUxMTRjY2YwYjQyYzlmZTgyMmZkNWU2MWIzMmZmYTZlZmI4OWY1MzZhZGZkM2Y5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjQyZTkzNDE3ZGI5MDgzMjFlZWJiOTVmYWIwZDFjZjY0MThlYzM2NTZhNmE2NWQ3ZWYzMGFiMjVhOGE0MjU0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzJhMTRjZjkxMzAxMjQxZjA0NGUyNzQ0NWM1ZDIxNGNjNjc5OThlMDg1NDM4NzZhYzU2OTQ2NDdlY2JjNzI1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjUyODlkOTFmYjIyY2FlYzllZDBhM2ZlNGQxNGJlM2JkZjE3OTA5NGM2ZDMzMzA1YzhhODA1MzIyYzc3ODBhYyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_6ec5c06d59ab4c8399c88c714b2a229b",
+      "statement": "The fork's upstream sync procedure merges upstream jqssun/android-airplay-server main into a branch off the fork's main and opens a PR; main is never rebased or force-pushed, and submodules under app/src/main/cpp/third_party are never edited or committed.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L25-L31",
+          "version": "repo-lines-v1:sha256:2285c6bafc66488cfecb018d4c02991949e45885a33fe7a0c0beb9633269628c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTI0YjA4N2M0YzA0MjJmYTg0NDUxNDY4MDg5YThhYzczYzBmYjFhYzRjYTg3OGZlMmU0MzUwOWY0ODZhYmI2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA3YTE1YTUzYWJmOGRmODU4NWIwOTcyNzMyM2NiODc0YmJjYTIyMWRhYzU4N2RjOWIyY2I4ZTRlNmM2ZGEwOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQzMjg4ZTZkNDcwMjNkNTI3NjY5MTAyMjc5NmJjN2E0N2VlZTU4OTYwNWNhOTNhMTQxNjUxNWI4Mzc3YTMzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmE5YjE1ODk1N2Q4OTBmNTJjN2Y0MmNlMjdmMDA2N2Q4YjdjMmI0ZmY1MmU2NjRmNmRjZmUzMjA3ZTQyM2YxZiJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L5-L11",
+          "version": "repo-lines-v1:sha256:5d8a96543ec07fc159ccac586b683f98c02cbb3cb93dc574510d9e5079598dc0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmNjMzQ0Y2VjYTVmMDgwOWUyZGUyNzRjN2YwY2Y2YTk1ZDY5NmMwYmY3ZmIyYmRmZmUzMzQ0ZDY3YjI5OWY2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI0N2VjZTMwYTRlZWVmODY0NGQwYWU2YWU3MDc3NzIzODQzNDI4YzliYjhkNmM3NjE2MDk0MWZiMDE0MWE2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGYzMjBmZTU4OTM2NjgzMzgyNzY3YmI0YjM5MDRmN2E5NzBlNWE3NjNmMWVlMmU0Y2Q0ODBkYWE1MDYxNzBkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzU2OGRiOTFlM2I5ODIwOGFjOThkNDBmYmRjYzkwODhjMTc4ZDhmNmVjZDdiNTJhZDI4NzU1NTliZGVmNjZhMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e3b9c001b1224800b590aeabe6db56db",
+      "statement": "The PSD legacy-pairing switch is documented as experimental and off by default: bit 27 (supports legacy pairing, mask 0x08000000) is dropped only when persist.psd401.airplay.legacy_pairing is 0 and the README says it stays off until an iPhone and an iPad each pass 10 clean mirror cycles with it on; with Require PIN the bit stays on.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L5-L5",
+          "version": "repo-lines-v1:sha256:77704b6c6f5eeb2fb3bcdfcf10ea069dea739bad8073ceec58fd53e397b433a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc3MDRiNmM2ZjVlZWIyZmIzYmNkZmNmMTBlYTA2OWRlYTczOWJhZDgwNzNjZWVjNThmZDUzZTM5N2I0MzNhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc3MDRiNmM2ZjVlZWIyZmIzYmNkZmNmMTBlYTA2OWRlYTczOWJhZDgwNzNjZWVjNThmZDUzZTM5N2I0MzNhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjUzY2FmZGZhZDc3ZWQ3ZTY2MmM1N2MwNmY5NWJlNTFhMjUxMGUzZjQzNDk5NzgyZWE3NzM0NzRkNjdjYWI2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTIwNWQ3OGU3Y2Y1OTEyMTllM2MwMTgwYjI1ZGRiNDRiOGRmNzEzYzQ1N2ZmNTg5NTFlYmFkNDkyOGZkMzFjNSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt#L430-L436",
+          "version": "repo-lines-v1:sha256:90b1610f145da53e0505f401a13eecbfb1dbc50e423eedb9f5ab51372bdf0169:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzI2NjhkM2M1ODZlOTVhNzEyZDhlOWQ1NmYzY2FhMTNiZTAwMjYxNzg4ZTQ3ODVmNTJiMDhjZThlZmVlZmUxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTUyNDBmNGE5MzlhNzMyZTJlNmRhZGYzOWQ1YTdiY2VlMWI1ZmJlODIxYzBlOGQ3YzRhMGFmNjRhMTVlMzgwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjZiNTg0YTMwOGQ4OWYzNTJiMDQzYWM0OTJmYjIxZmM5YTkyMmJkMDRmMDhlMTFjYTU5MTA4NTJmNmUyMzc0OSJ9"
+        },
+        {
+          "resource": "repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdPairingTest.kt#L35-L40",
+          "version": "repo-lines-v1:sha256:6f9808fae82bea534283404dc433f30f60b0ec8c4387f2d81fd337e2b85813d2:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDEyY2U5NDBlY2IzNGY0NjMyZjcyNDgyNjQwZTM4N2E3ZTE5NDdiYWU4YzUyNzZkNmJlYzY2NGI5ZTgyOTg3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQ4MzIxMTk4NWNkOTgxNzUzODk4M2EzYWI3YjdjMDUyNzZjOTUwOTkyMGZiMTcwYmI1MjI3MzY1NTFjMTk5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e87668e288a044b18019c0669a8e0dda",
+      "statement": "The README's Systems section records this fork in the district's PSD Atlas under the name psd-airplay-receiver as a link to an external record, so the wiki refers to the registration without reproducing the internal reference.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L7-L11",
+          "version": "repo-lines-v1:sha256:b499a232823c46046b982edb2da530f94403ca31330576b97dbd9100eb3cf905:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY2YWMwMGEwYzcwYTE2Njg5ZTU2YzhjNmY5MTUwN2Y4ZmEyMzlhZDEyMjMyYjRiYzY4MTk0Mzc2ZjA1YTUyOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTE3YmE5MmNhNGJlNjRmNDE2Yjg3OTQ5NjlkODVkZDAyZjYxODY4M2E5ZTNjZTgyYmU0N2I1ZTMyOTk1ZDI1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTAzMzRkNTg2NWUxMGQ0MzIwYTMyYTQxZmY5M2I1N2VjMjRkYzhkMmMzZTMwYWIwYjEzMDc2NGJlN2U3MjQ5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjM1MWMzM2FhMDZlZjhiNzUxOTUyN2YyMTIzOGM5NWRmYTk0Zjg5MDBhM2U2ZmUwNjRmNWVmMjhhMDcxOWYyOCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-21T08:15:36.132Z"
+    "at": "2026-12-28T08:15:07.903Z"
   }
 }

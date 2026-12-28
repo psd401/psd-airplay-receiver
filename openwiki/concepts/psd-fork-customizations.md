@@ -5,7 +5,7 @@ description: Catalog of the PSD401-specific additions to the upstream android-ai
 tags: [psd, fork, upstream-merge, customizations, airplay, uxplay, invariants]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-21T08:15:36.132Z
+    at: 2026-12-28T08:15:07.903Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -37,12 +37,23 @@ sources:
     resource: repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdBootTest.kt
   - id: openwiki-source-9c8d02d0b855a49efefe3493
     resource: repo://app/src/test/kotlin/io/github/jqssun/airplay/PsdPairingTest.kt
-generated: { by: "openwiki/0.7.2", at: "2026-12-21T08:15:36.132Z" }
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+generated: { by: "openwiki/0.7.2", at: "2026-12-28T08:15:07.903Z" }
 ---
 
 # PSD Fork Customizations
 
-This repository is PSD401's fork of [jqssun/android-airplay-server](https://github.com/jqssun/android-airplay-server). It is a Kotlin Android app over the UxPlay C library through JNI, run on Promethean ActivPanel classroom panels. Everything PSD-specific is meant to be a small, separable layer on top of upstream, so that merging upstream `main` into a branch off the fork's `main` stays cheap.
+This repository is PSD401's fork of [jqssun/android-airplay-server](https://github.com/jqssun/android-airplay-server). It is a Kotlin Android app over the UxPlay C library through JNI, run on Promethean ActivPanel classroom panels. Everything PSD-specific is meant to be a small, separable layer on top of upstream, so that merging upstream `main` into a branch off the fork's `main` stays cheap. The README's Systems section records this fork in the district's PSD Atlas under the name `psd-airplay-receiver`; see [Systems registration](#systems-registration).
+
+## Upstream sync rules
+
+The sync procedure is set by `AGENTS.md`:
+
+- Sync by merging upstream `jqssun/android-airplay-server` `main` into a branch off the fork's `main`, then open a PR. Never rebase or force-push `main`.
+- Keep PSD changes small and in their own `Psd*` files so merges stay clean.
+- Never edit or commit inside a submodule under `app/src/main/cpp/third_party/`. UxPlay changes go in numbered patches instead (see the next section).
+- Work through PRs to `main`; `psd-ci`, `security-scan` and `claude-review` run on every PR.
 
 ## Design rule: separate files, thin hooks
 
@@ -92,7 +103,16 @@ Hooks: `AirPlayService._launchFor(event)` calls `shouldLaunch` and, on true, `la
 
 `PsdPairing.advertiseLegacyPairing(prop, requirePin)` is true unless the property `persist.psd401.airplay.legacy_pairing` trims to exactly `0`. Unset, empty or any other value keeps upstream's advertisement. When a PIN is required the bit always stays on, because PIN pairing needs `pair-setup-pin` and `pair-verify`, and UxPlay does the same with `-pin`.
 
-Hook: in `_startServer`, after the mirror and audio features are set, `AirPlayService` calls `NativeBridge.nativeSetFeature(nativeHandle, PsdPairing.LEGACY_PAIRING_BIT, false)` only when the function returns false. With the property unset no call is made, so the advertised feature set is unchanged from upstream. The property is read through `PsdName.prop`, the shared `getprop` helper. See [Legacy Pairing Switch](legacy-pairing-switch.md).
+Hook: in `_startServer`, after the mirror and audio features are set, `AirPlayService` calls `NativeBridge.nativeSetFeature(nativeHandle, PsdPairing.LEGACY_PAIRING_BIT, false)` only when the function returns false, and logs `Advertising without legacy pairing`. With the property unset no call is made, so the advertised feature set is unchanged from upstream. The property is read through `PsdName.prop`, the shared `getprop` helper.
+
+The switch is documented in the README as **experimental**:
+
+- Bit 27 is the "supports legacy pairing" feature, mask `0x08000000`. With the bit off, a sender skips `/pair-setup` and `/pair-verify` and connects faster, as Promethean's stock receiver does.
+- To try it on a rooted panel, run `adb shell su 0 setprop persist.psd401.airplay.legacy_pairing 0` and restart the receiver. Unset or any other value keeps the upstream feature set.
+- "Require PIN" keeps the bit on, because PIN entry needs pairing.
+- It is **off by default** until an iPhone and an iPad each pass 10 clean mirror cycles with it on.
+
+See [Legacy Pairing Switch](legacy-pairing-switch.md) for the full behaviour.
 
 ### PsdBoot: boot guard
 
@@ -158,3 +178,7 @@ Some additions cannot live in a new file, so they are the spots most likely to c
 ## Tests
 
 Each addition has a JVM test class under `app/src/test/kotlin/io/github/jqssun/airplay/`: `PsdNameTest` (resolution order, blanks, MAC validation, `wlan0` file read), `PsdLaunchTest` (once per connected period), `PsdPairingTest` (only `0` drops the bit, PIN keeps it, mask value `0x08000000`), `PsdBootTest` (load success and `UnsatisfiedLinkError`), and `PsdConnectionLogTest` (summary and fail lines, plus the no-device-name checks).
+
+## Systems registration
+
+The README's Systems section says the district's PSD Atlas, its system map, holds the record for what this repo runs. The entry is `psd-airplay-receiver`, for this app. The README links to that record rather than repeating it here, so the page does not reproduce the internal reference.
